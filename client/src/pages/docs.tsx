@@ -626,6 +626,9 @@ contract PrivateVoting {
   ];
 
   const currentSection = sections.find(s => s.id === activeSection);
+  const currentIndex = sections.findIndex(s => s.id === activeSection);
+  const previousSection = currentIndex > 0 ? sections[currentIndex - 1] : null;
+  const nextSection = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
@@ -705,6 +708,34 @@ contract PrivateVoting {
         {/* Content */}
         <main className="flex-1 px-4 sm:px-6 lg:px-12 py-8 max-w-4xl">
           {currentSection?.content}
+          
+          {/* Navigation Buttons */}
+          <div className="flex items-center justify-between mt-12 pt-8 border-t border-white/10">
+            {previousSection ? (
+              <Button
+                variant="outline"
+                onClick={() => setActiveSection(previousSection.id)}
+                data-testid="button-previous-section"
+              >
+                <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                <span className="hidden sm:inline">Previous: </span>
+                <span>{previousSection.title}</span>
+              </Button>
+            ) : (
+              <div />
+            )}
+            
+            {nextSection && (
+              <Button
+                onClick={() => setActiveSection(nextSection.id)}
+                data-testid="button-next-section"
+              >
+                <span className="hidden sm:inline">Next: </span>
+                <span>{nextSection.title}</span>
+                <ChevronRight className="h-4 w-4 ml-2" />
+              </Button>
+            )}
+          </div>
         </main>
       </div>
 
