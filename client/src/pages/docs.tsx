@@ -638,21 +638,31 @@ contract PrivateVoting {
               <span className="text-lg font-bold">ZKEncrypt Docs</span>
             </Link>
 
-            <div className="flex items-center gap-4">
-              <Link href="/" data-testid="link-docs-home">
+            <div className="flex items-center gap-2 sm:gap-4">
+              <Link href="/" data-testid="link-docs-home" className="hidden sm:block">
                 <Button variant="ghost" size="sm" data-testid="button-back-home">
                   <Home className="h-4 w-4 mr-2" />
                   Home
                 </Button>
               </Link>
-              <Link href="/dapp" data-testid="link-docs-dapp">
+              <Link href="/" data-testid="link-docs-home-mobile" className="sm:hidden">
+                <Button variant="ghost" size="icon" data-testid="button-back-home-mobile">
+                  <Home className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/dapp" data-testid="link-docs-dapp" className="hidden sm:block">
                 <Button size="sm" data-testid="button-enter-dapp">
                   Enter DApp
                 </Button>
               </Link>
+              <Link href="/dapp" data-testid="link-docs-dapp-mobile" className="sm:hidden">
+                <Button size="sm" data-testid="button-enter-dapp-mobile">
+                  <span className="text-xs">DApp</span>
+                </Button>
+              </Link>
               <Button
                 variant="ghost"
-                size="sm"
+                size="icon"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="lg:hidden"
                 data-testid="button-mobile-menu"
