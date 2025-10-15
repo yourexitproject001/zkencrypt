@@ -88,10 +88,11 @@ export default function DApp() {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3" data-testid="link-home">
               <img src={logoImage} alt="ZKEncrypt" className="h-8 w-8" />
-              <span className="text-lg font-bold">ZKEncrypt Network</span>
+              <span className="text-lg font-bold hidden sm:inline">ZKEncrypt Network</span>
+              <span className="text-lg font-bold sm:hidden">ZKEncrypt</span>
             </Link>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               {account ? (
                 <>
                   {!isCorrectNetwork && (
@@ -100,12 +101,24 @@ export default function DApp() {
                       variant="destructive"
                       size="sm"
                       data-testid="button-switch-network"
+                      className="hidden sm:flex"
                     >
                       <AlertCircle className="h-4 w-4 mr-2" />
                       Switch to BSC
                     </Button>
                   )}
-                  <Badge variant="outline" className="gap-2" data-testid="badge-network">
+                  {!isCorrectNetwork && (
+                    <Button 
+                      onClick={switchToBSC}
+                      variant="destructive"
+                      size="icon"
+                      data-testid="button-switch-network-mobile"
+                      className="sm:hidden"
+                    >
+                      <AlertCircle className="h-4 w-4" />
+                    </Button>
+                  )}
+                  <Badge variant="outline" className="gap-2 hidden sm:flex" data-testid="badge-network">
                     <Network className="h-3 w-3" />
                     {chainId === 56 ? 'BSC Mainnet' : `Chain ${chainId}`}
                   </Badge>
@@ -114,20 +127,43 @@ export default function DApp() {
                     variant="outline"
                     size="sm"
                     data-testid="button-disconnect-wallet"
+                    className="hidden sm:flex"
                   >
                     <Wallet className="h-4 w-4 mr-2" />
                     {formatAddress(account)}
                   </Button>
+                  <Button 
+                    onClick={disconnectWallet}
+                    variant="outline"
+                    size="icon"
+                    data-testid="button-disconnect-wallet-mobile"
+                    className="sm:hidden"
+                  >
+                    <Wallet className="h-4 w-4" />
+                  </Button>
                 </>
               ) : (
-                <Button 
-                  onClick={connectWallet}
-                  disabled={isConnecting}
-                  data-testid="button-connect-wallet"
-                >
-                  <Wallet className="h-4 w-4 mr-2" />
-                  {isConnecting ? 'Connecting...' : 'Connect Wallet'}
-                </Button>
+                <>
+                  <Button 
+                    onClick={connectWallet}
+                    disabled={isConnecting}
+                    data-testid="button-connect-wallet"
+                    className="hidden sm:flex"
+                  >
+                    <Wallet className="h-4 w-4 mr-2" />
+                    {isConnecting ? 'Connecting...' : 'Connect Wallet'}
+                  </Button>
+                  <Button 
+                    onClick={connectWallet}
+                    disabled={isConnecting}
+                    size="sm"
+                    data-testid="button-connect-wallet-mobile"
+                    className="sm:hidden"
+                  >
+                    <Wallet className="h-4 w-4 mr-1" />
+                    <span className="text-xs">{isConnecting ? 'Connecting...' : 'Connect'}</span>
+                  </Button>
+                </>
               )}
             </div>
           </div>
@@ -345,7 +381,10 @@ export default function DApp() {
                   <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
                       <div className="text-sm text-gray-400 mb-1">Connected Wallet</div>
-                      <div className="font-mono text-sm" data-testid="text-wallet-address">{account}</div>
+                      <div className="font-mono text-sm break-all sm:break-normal" data-testid="text-wallet-address">
+                        <span className="hidden sm:inline">{account}</span>
+                        <span className="sm:hidden">{formatAddress(account)}</span>
+                      </div>
                     </div>
                     <div>
                       <div className="text-sm text-gray-400 mb-1">Network</div>
