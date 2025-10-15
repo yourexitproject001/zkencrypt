@@ -49,12 +49,12 @@ export default function Docs() {
       icon: Book,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">About ZKEncrypt Network</h1>
-          <p className="text-lg text-gray-400">
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">About ZKEncrypt Network</h1>
+          <p className="text-base sm:text-lg text-gray-400">
             ZKEncrypt Network is a revolutionary blockchain infrastructure that brings Fully Homomorphic Encryption (FHE) to decentralized applications on BSC Mainnet.
           </p>
           
-          <h2 className="text-2xl font-semibold mt-8">What is FHE?</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">What is FHE?</h2>
           <p className="text-gray-400">
             Fully Homomorphic Encryption allows computation on encrypted data without ever decrypting it. This groundbreaking technology enables:
           </p>
@@ -65,13 +65,13 @@ export default function Docs() {
             <li>Encrypted DeFi transactions that maintain complete privacy</li>
           </ul>
 
-          <h2 className="text-2xl font-semibold mt-8">Our Mission</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Our Mission</h2>
           <p className="text-gray-400">
             To democratize privacy-preserving computation on the blockchain, making FHE accessible to developers and users worldwide while maintaining the highest standards of security and performance.
           </p>
 
           <Card className="p-6 mt-8 bg-primary/10 border-primary/20">
-            <h3 className="text-xl font-semibold mb-3">Key Features</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Key Features</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <h4 className="font-semibold text-primary mb-2 flex items-center gap-2">
@@ -108,19 +108,19 @@ export default function Docs() {
       icon: FileText,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Background & Research</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Background & Research</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">The Privacy Problem in Blockchain</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">The Privacy Problem in Blockchain</h2>
           <p className="text-gray-400">
             Traditional blockchain technology faces a fundamental challenge: transparency versus privacy. While transparency ensures trustlessness and verifiability, it compromises user privacy by exposing all transaction data publicly.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-8">FHE: A Breakthrough Solution</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">FHE: A Breakthrough Solution</h2>
           <p className="text-gray-400">
             Fully Homomorphic Encryption (FHE) represents a paradigm shift in cryptography. First theorized in the 1970s and made practical in 2009 by Craig Gentry, FHE allows arbitrary computations on encrypted data without decryption.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-8">Academic Foundation</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Academic Foundation</h2>
           <p className="text-gray-400">Our implementation builds upon:</p>
           <ul className="list-disc list-inside space-y-2 text-gray-400 ml-4">
             <li>BGV Scheme (Brakerski-Gentry-Vaikuntanathan, 2012)</li>
@@ -129,7 +129,7 @@ export default function Docs() {
             <li>Lattice-based cryptography for quantum resistance</li>
           </ul>
 
-          <h2 className="text-2xl font-semibold mt-8">Real-World Applications</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Real-World Applications</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <Card className="p-4">
               <h3 className="font-semibold mb-2">Healthcare</h3>
@@ -157,12 +157,12 @@ export default function Docs() {
       icon: Shield,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Product Overview</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Product Overview</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">Core Components</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Core Components</h2>
           
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">1. ZKEncrypt Protocol</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">1. ZKEncrypt Protocol</h3>
             <p className="text-gray-400">
               The foundational layer providing FHE primitives and cryptographic operations on BSC Mainnet.
             </p>
@@ -175,7 +175,7 @@ export default function Docs() {
           </Card>
 
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">2. Developer SDK</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">2. Developer SDK</h3>
             <p className="text-gray-400">
               Comprehensive toolkit for building privacy-preserving dApps with ease.
             </p>
@@ -188,13 +188,13 @@ export default function Docs() {
           </Card>
 
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">3. HTTPZ Protocol</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">3. HTTPZ Protocol</h3>
             <p className="text-gray-400">
               Secure communication layer for encrypted data transmission between clients and blockchain.
             </p>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Technical Specifications</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Technical Specifications</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
             <Card className="p-4">
               <div className="text-2xl font-bold text-primary">256-bit</div>
@@ -218,11 +218,11 @@ export default function Docs() {
       icon: Users,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Use Cases</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Use Cases</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">DeFi Applications</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">DeFi Applications</h2>
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Private DEX Trading</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Private DEX Trading</h3>
             <p className="text-gray-400">
               Trade cryptocurrencies without revealing portfolio positions, trading strategies, or transaction amounts to the public.
             </p>
@@ -234,30 +234,30 @@ export default function Docs() {
           </Card>
 
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Confidential Lending</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Confidential Lending</h3>
             <p className="text-gray-400">
               Borrow and lend assets while keeping collateral amounts, interest rates, and liquidation thresholds private.
             </p>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Gaming & NFTs</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Gaming & NFTs</h2>
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Private Gaming Assets</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Private Gaming Assets</h3>
             <p className="text-gray-400">
               On-chain games with hidden information (card games, strategy games) where player moves remain encrypted until reveal.
             </p>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Enterprise Solutions</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Enterprise Solutions</h2>
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Supply Chain Privacy</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Supply Chain Privacy</h3>
             <p className="text-gray-400">
               Track goods and verify authenticity without exposing sensitive business data to competitors.
             </p>
           </Card>
 
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Private Voting & Governance</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Private Voting & Governance</h3>
             <p className="text-gray-400">
               DAO governance with encrypted votes, preventing vote buying and ensuring true democratic participation.
             </p>
@@ -271,16 +271,16 @@ export default function Docs() {
       icon: Users,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Governance</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Governance</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">Decentralized Governance Model</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Decentralized Governance Model</h2>
           <p className="text-gray-400">
             ZKEncrypt Network is governed by its community of token holders through a transparent and inclusive DAO structure.
           </p>
 
-          <h2 className="text-2xl font-semibold mt-8">Governance Token</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Governance Token</h2>
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">ZKE Token</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">ZKE Token</h3>
             <p className="text-gray-400">The native governance token enables:</p>
             <ul className="list-disc list-inside space-y-2 text-gray-400 ml-4 mt-3">
               <li>Voting on protocol upgrades and parameter changes</li>
@@ -290,7 +290,7 @@ export default function Docs() {
             </ul>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Proposal Process</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Proposal Process</h2>
           <div className="space-y-4 mt-4">
             <Card className="p-4">
               <h3 className="font-semibold mb-2">1. Discussion Phase (7 days)</h3>
@@ -306,7 +306,7 @@ export default function Docs() {
             </Card>
           </div>
 
-          <h2 className="text-2xl font-semibold mt-8">Voting Power</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Voting Power</h2>
           <p className="text-gray-400">
             1 ZKE token = 1 vote. Minimum 100,000 ZKE required to create proposals. Quorum requirement: 10% of total supply.
           </p>
@@ -319,9 +319,9 @@ export default function Docs() {
       icon: Users,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Community</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Community</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">Join Our Community</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Join Our Community</h2>
           <p className="text-gray-400">
             Connect with developers, researchers, and enthusiasts building the future of privacy-preserving blockchain technology.
           </p>
@@ -332,7 +332,7 @@ export default function Docs() {
                 <div className="p-3 bg-primary/20 rounded-lg">
                   <Users className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold">Telegram</h3>
+                <h3 className="text-lg sm:text-xl font-semibold break-words">Telegram</h3>
               </div>
               <p className="text-gray-400 mb-4">Join our main community channel for discussions, updates, and support.</p>
               <a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" data-testid="link-join-telegram">
@@ -348,7 +348,7 @@ export default function Docs() {
                 <div className="p-3 bg-primary/20 rounded-lg">
                   <Users className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold">Discord</h3>
+                <h3 className="text-lg sm:text-xl font-semibold break-words">Discord</h3>
               </div>
               <p className="text-gray-400 mb-4">Developer-focused community for technical discussions and collaboration.</p>
               <a href="https://discord.gg/zkencrypt" target="_blank" rel="noopener noreferrer" data-testid="link-join-discord">
@@ -360,9 +360,9 @@ export default function Docs() {
             </Card>
           </div>
 
-          <h2 className="text-2xl font-semibold mt-8">Contributor Program</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Contributor Program</h2>
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Get Rewarded</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Get Rewarded</h3>
             <p className="text-gray-400">Contribute to the ecosystem and earn ZKE tokens:</p>
             <ul className="list-disc list-inside space-y-2 text-gray-400 ml-4 mt-3">
               <li>Bug bounties for security researchers</li>
@@ -380,9 +380,9 @@ export default function Docs() {
       icon: Code,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Developer Guide</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Developer Guide</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">Quick Start</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Quick Start</h2>
           <Card className="p-6 mt-4 bg-black/50">
             <h3 className="text-lg font-semibold mb-3">Installation</h3>
             <pre className="bg-black/50 p-4 rounded-lg overflow-x-auto">
@@ -421,7 +421,7 @@ const decrypted = await zke.decrypt(result);`}
             </pre>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Smart Contract Integration</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Smart Contract Integration</h2>
           <Card className="p-6 mt-4 bg-black/50">
             <h3 className="text-lg font-semibold mb-3">Solidity Example</h3>
             <pre className="bg-black/50 p-4 rounded-lg overflow-x-auto">
@@ -446,7 +446,7 @@ contract PrivateVoting {
             </pre>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">API Reference</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">API Reference</h2>
           <div className="space-y-3 mt-4">
             <Card className="p-4">
               <h3 className="font-semibold">encrypt(data: string): Promise&lt;EncryptedData&gt;</h3>
@@ -470,17 +470,17 @@ contract PrivateVoting {
       icon: Lock,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">Security & Privacy</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">Security & Privacy</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">Cryptographic Guarantees</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Cryptographic Guarantees</h2>
           <Card className="p-6 mt-4 bg-gradient-to-br from-primary/10 to-transparent border-primary/20">
-            <h3 className="text-xl font-semibold mb-3">256-bit Security Level</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">256-bit Security Level</h3>
             <p className="text-gray-400">
               Our FHE implementation provides computational security equivalent to 256-bit symmetric encryption, ensuring protection against both classical and quantum adversaries.
             </p>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Security Features</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Security Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <Card className="p-6">
               <h3 className="font-semibold mb-3 flex items-center gap-2">
@@ -508,9 +508,9 @@ contract PrivateVoting {
             </Card>
           </div>
 
-          <h2 className="text-2xl font-semibold mt-8">Audit Reports</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Audit Reports</h2>
           <Card className="p-6 mt-4">
-            <h3 className="text-xl font-semibold mb-3">Independent Security Audits</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Independent Security Audits</h3>
             <ul className="space-y-3">
               <li className="flex items-center gap-3">
                 <div className="h-2 w-2 bg-primary rounded-full"></div>
@@ -527,9 +527,9 @@ contract PrivateVoting {
             </ul>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Bug Bounty Program</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Bug Bounty Program</h2>
           <Card className="p-6 mt-4 bg-gradient-to-br from-primary/10 to-transparent border-primary/20">
-            <h3 className="text-xl font-semibold mb-3">Up to $500,000 in Rewards</h3>
+            <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Up to $500,000 in Rewards</h3>
             <p className="text-gray-400 mb-4">
               Help us maintain the highest security standards. Report vulnerabilities and earn rewards based on severity.
             </p>
@@ -561,9 +561,9 @@ contract PrivateVoting {
       icon: FileText,
       content: (
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold">FAQ & Resources</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">FAQ & Resources</h1>
           
-          <h2 className="text-2xl font-semibold mt-8">Frequently Asked Questions</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Frequently Asked Questions</h2>
           
           <Card className="p-6 mt-4">
             <h3 className="text-lg font-semibold mb-2">What makes ZKEncrypt different from other privacy solutions?</h3>
@@ -593,7 +593,7 @@ contract PrivateVoting {
             </p>
           </Card>
 
-          <h2 className="text-2xl font-semibold mt-8">Additional Resources</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Additional Resources</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <Card className="p-4 hover-elevate cursor-pointer" data-testid="card-whitepaper">
               <h3 className="font-semibold mb-2 flex items-center gap-2">
@@ -710,29 +710,31 @@ contract PrivateVoting {
           {currentSection?.content}
           
           {/* Navigation Buttons */}
-          <div className="flex items-center justify-between mt-12 pt-8 border-t border-white/10">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 mt-12 pt-8 border-t border-white/10">
             {previousSection ? (
               <Button
                 variant="outline"
                 onClick={() => setActiveSection(previousSection.id)}
                 data-testid="button-previous-section"
+                className="flex-1 sm:flex-initial justify-start sm:justify-center"
               >
-                <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                <ChevronRight className="h-4 w-4 mr-2 rotate-180 flex-shrink-0" />
                 <span className="hidden sm:inline">Previous: </span>
-                <span>{previousSection.title}</span>
+                <span className="truncate">{previousSection.title}</span>
               </Button>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
             
             {nextSection && (
               <Button
                 onClick={() => setActiveSection(nextSection.id)}
                 data-testid="button-next-section"
+                className="flex-1 sm:flex-initial justify-end sm:justify-center"
               >
                 <span className="hidden sm:inline">Next: </span>
-                <span>{nextSection.title}</span>
-                <ChevronRight className="h-4 w-4 ml-2" />
+                <span className="truncate">{nextSection.title}</span>
+                <ChevronRight className="h-4 w-4 ml-2 flex-shrink-0" />
               </Button>
             )}
           </div>
