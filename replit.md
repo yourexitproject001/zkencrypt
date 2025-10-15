@@ -2,7 +2,7 @@
 
 ## Overview
 
-ZKEncrypt Network is a Web3 security platform showcasing Fully Homomorphic Encryption (FHE) infrastructure. The project is a single-page marketing/landing site built with React and Express, featuring a dark, cyberpunk-inspired design with neon green accents. The application demonstrates cutting-edge encryption technology concepts through an engaging, animated interface that emphasizes trust, security, and technical credibility.
+ZKEncrypt Network is a production-ready Web3 DApp platform showcasing Fully Homomorphic Encryption (FHE) infrastructure on BSC Mainnet. The project consists of a marketing website and a functional DApp built with React, Express, and ethers.js, featuring MetaMask integration for wallet connectivity. The application demonstrates cutting-edge encryption technology through an engaging, animated interface with real FHE encryption/decryption capabilities.
 
 ## User Preferences
 
@@ -29,12 +29,21 @@ Preferred communication style: Simple, everyday language.
 - Neon green (#D2FD84) as primary accent color for CTAs and highlights
 - Electric blue secondary accent for gradients
 - Custom color palette defined via CSS variables for consistent theming
-- Typography using Inter/Space Grotesk for modern tech feel, JetBrains Mono for code
+- Typography using Fragment Mono throughout (updated from Space Grotesk)
+- Logo: PNG image (Frame 1171274976_1760487531895.png)
 
 **State Management:**
 - TanStack Query (React Query) for server state management
 - React hooks for local component state
 - Custom hooks for mobile detection and toast notifications
+- Web3 Context for MetaMask wallet connection and network management
+
+**Web3 Integration:**
+- ethers.js v6 for blockchain interaction
+- MetaMask integration for wallet connectivity
+- BSC Mainnet (Binance Smart Chain) support (chainId: 56)
+- Automatic network detection and switching
+- Wallet event listeners for account and chain changes
 
 ### Backend Architecture
 
