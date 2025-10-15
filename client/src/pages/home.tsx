@@ -659,7 +659,6 @@ const result = await client.compute(
               <h3 className="font-semibold mb-4">Community</h3>
               <ul className="space-y-3 text-gray-400">
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-discord">Discord</a></li>
-                <li><a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-telegram">Telegram</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-forum">Forum</a></li>
               </ul>
             </div>
@@ -690,9 +689,7 @@ const result = await client.compute(
             </div>
 
             <div className="flex gap-6">
-              <a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" data-testid="link-telegram-social">
-                <Send className="h-5 w-5" />
-              </a>
+              {/* Social links removed as requested */}
             </div>
           </div>
         </div>
