@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Web3Provider } from "@/contexts/Web3Context";
 import Home from "@/pages/home";
 import DApp from "@/pages/dapp";
+import Docs from "@/pages/docs";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -13,6 +14,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home}/>
       <Route path="/dapp" component={DApp}/>
+      <Route path="/docs" component={Docs}/>
       <Route component={NotFound} />
     </Switch>
   );

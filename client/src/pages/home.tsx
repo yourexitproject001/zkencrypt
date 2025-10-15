@@ -254,10 +254,12 @@ export default function Home() {
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="gap-2 text-lg border-primary text-primary" data-testid="button-read-docs">
-                Read Documentation
-                <ChevronRight className="h-5 w-5" />
-              </Button>
+              <Link href="/docs">
+                <Button size="lg" variant="outline" className="gap-2 text-lg border-primary text-primary" data-testid="button-read-docs">
+                  Read Documentation
+                  <ChevronRight className="h-5 w-5" />
+                </Button>
+              </Link>
             </motion.div>
           </motion.div>
         </div>
