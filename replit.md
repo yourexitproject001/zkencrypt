@@ -1,0 +1,137 @@
+# ZKEncrypt Network - Replit Project Guide
+
+## Overview
+
+ZKEncrypt Network is a Web3 security platform showcasing Fully Homomorphic Encryption (FHE) infrastructure. The project is a single-page marketing/landing site built with React and Express, featuring a dark, cyberpunk-inspired design with neon green accents. The application demonstrates cutting-edge encryption technology concepts through an engaging, animated interface that emphasizes trust, security, and technical credibility.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Framework & Build System:**
+- React 18 with TypeScript for type-safe component development
+- Vite as the build tool and development server for fast HMR (Hot Module Replacement)
+- Wouter for lightweight client-side routing (single-page application)
+- Framer Motion for sophisticated animations and transitions
+
+**UI Component Library:**
+- shadcn/ui component system with Radix UI primitives
+- Tailwind CSS for utility-first styling with custom design tokens
+- "New York" style variant configured for modern, clean aesthetics
+- Extensive component library including dialogs, dropdowns, forms, cards, and more
+
+**Design System:**
+- Dark mode primary with cyberpunk/crypto-tech aesthetic
+- Neon green (#D2FD84) as primary accent color for CTAs and highlights
+- Electric blue secondary accent for gradients
+- Custom color palette defined via CSS variables for consistent theming
+- Typography using Inter/Space Grotesk for modern tech feel, JetBrains Mono for code
+
+**State Management:**
+- TanStack Query (React Query) for server state management
+- React hooks for local component state
+- Custom hooks for mobile detection and toast notifications
+
+### Backend Architecture
+
+**Server Framework:**
+- Express.js running on Node.js with ESM module support
+- TypeScript for type safety across the stack
+- Vite middleware integration in development for seamless full-stack development
+
+**Development vs Production:**
+- Development: Vite dev server with HMR, runtime error overlay, and Replit-specific plugins
+- Production: Pre-built static assets served by Express with esbuild bundling
+
+**API Structure:**
+- RESTful API pattern with `/api` prefix for all endpoints
+- Modular route registration system (routes.ts)
+- Centralized error handling middleware
+- Request/response logging for API routes only
+
+### Data Storage Solutions
+
+**Current Implementation:**
+- In-memory storage using JavaScript Map for user data
+- IStorage interface pattern for abstraction and future extensibility
+- User schema defined with Drizzle ORM for PostgreSQL compatibility
+
+**Database Configuration:**
+- Drizzle ORM configured for PostgreSQL (via @neondatabase/serverless)
+- Schema-first approach with Drizzle-Zod for runtime validation
+- Migration system ready (drizzle-kit with `db:push` script)
+- Connection string via DATABASE_URL environment variable
+
+**Planned Schemas:**
+- Newsletter subscriptions with email validation
+- Contact form submissions with validation rules
+- User authentication system (template included but not implemented)
+
+### External Dependencies
+
+**Third-Party UI Libraries:**
+- Radix UI: Comprehensive set of accessible, unstyled component primitives (@radix-ui/react-*)
+- Framer Motion: Animation library for smooth, performant transitions
+- Lucide React: Icon library for consistent iconography
+- Embla Carousel: Touch-friendly carousel/slider component
+- CMDK: Command palette/search component
+- Vaul: Drawer/bottom sheet component
+
+**Development Tools:**
+- Replit-specific plugins: Cartographer, Dev Banner, Runtime Error Modal
+- ESBuild: Fast JavaScript bundler for production builds
+- TSX: TypeScript execution for development server
+- Drizzle Kit: Database migration and introspection tool
+
+**CSS & Styling:**
+- Tailwind CSS with PostCSS and Autoprefixer
+- Class Variance Authority (CVA): Type-safe component variant management
+- clsx & tailwind-merge: Utility for conditional className composition
+
+**Database & Session:**
+- @neondatabase/serverless: Neon PostgreSQL serverless driver
+- connect-pg-simple: PostgreSQL session store (configured but not actively used)
+
+**Form Handling:**
+- React Hook Form: Performant form library with minimal re-renders
+- @hookform/resolvers: Schema validation integration
+- Zod: TypeScript-first schema validation
+
+**Utility Libraries:**
+- date-fns: Modern date utility library
+- nanoid: Secure, URL-friendly unique ID generator
+
+### Key Architectural Decisions
+
+**Monorepo Structure:**
+- Shared schema definitions between client and server (`/shared`)
+- Type safety across the full stack via TypeScript path aliases
+- Centralized configuration for components, Tailwind, and build tools
+
+**Component Organization:**
+- Atomic design pattern with reusable UI components in `/client/src/components/ui`
+- Page-level components in `/client/src/pages`
+- Custom hooks in `/client/src/hooks`
+- Utility functions in `/client/src/lib`
+
+**Styling Philosophy:**
+- Dark-first design system with high contrast for accessibility
+- Consistent spacing using Tailwind's spacing scale (4, 8, 12, 16, 20, 24, 32)
+- Elevation system with hover and active states (`hover-elevate`, `active-elevate-2`)
+- Border treatments using CSS custom properties for theming flexibility
+
+**Performance Optimizations:**
+- Static asset pre-building for production
+- Code splitting via dynamic imports (Replit plugins only in development)
+- Optimized re-renders through React Query caching
+- Minimal dependency footprint where possible
+
+**Future Extensibility:**
+- Storage interface pattern allows easy swap from in-memory to PostgreSQL
+- Newsletter and contact form schemas ready for backend implementation
+- Authentication system template present but inactive
+- Migration system configured for schema evolution
