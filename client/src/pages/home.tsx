@@ -70,7 +70,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-black text-white overflow-x-hidden">
       {/* Navigation Header */}
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-lg">
         <nav className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -664,6 +664,7 @@ const result = await client.compute(
               <h3 className="font-semibold mb-4">Community</h3>
               <ul className="space-y-3 text-gray-400">
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-discord">Discord</a></li>
+                <li><a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-telegram">Telegram</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-forum">Forum</a></li>
               </ul>
             </div>
