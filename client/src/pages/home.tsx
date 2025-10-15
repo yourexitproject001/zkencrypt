@@ -21,10 +21,10 @@ import {
   Bot,
   Cpu,
   Gamepad2,
-  Github,
-  Twitter,
-  Send
+  Send,
+  Play
 } from "lucide-react";
+import logoImage from "@assets/Frame 1171274976_1760487531895.png";
 
 // Animation variants
 const fadeInUp = {
@@ -58,6 +58,15 @@ const scaleIn = {
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHeroHovered, setIsHeroHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+    const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+    setMousePosition({ x, y });
+  };
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -66,8 +75,8 @@ export default function Home() {
         <nav className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center gap-2">
-              <Shield className="h-8 w-8 text-primary" data-testid="icon-logo" />
+            <div className="flex items-center gap-3">
+              <img src={logoImage} alt="ZKEncrypt Network" className="h-10 w-10" data-testid="img-logo" />
               <span className="text-xl font-bold" data-testid="text-logo">ZKEncrypt Network</span>
             </div>
 
@@ -116,13 +125,100 @@ export default function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+      <section 
+        className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden"
+        onMouseMove={handleMouseMove}
+        onMouseEnter={() => setIsHeroHovered(true)}
+        onMouseLeave={() => setIsHeroHovered(false)}
+      >
         {/* Animated Gradient Background */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-1/2 -right-1/2 w-full h-full bg-gradient-radial from-primary/20 via-transparent to-transparent blur-3xl animate-pulse-slow"></div>
           <div className="absolute -bottom-1/2 -left-1/2 w-full h-full bg-gradient-radial from-blue-500/10 via-transparent to-transparent blur-3xl"></div>
           {/* Grid Pattern */}
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+          
+          {/* Interactive 3D Visualization Elements */}
+          <div className="absolute inset-0">
+            {/* Floating Data Blocks - Encryption Process Visualization */}
+            <motion.div
+              className="absolute top-20 left-10 w-20 h-20 border-2 border-primary/30 rounded-lg cursor-pointer hover:border-primary/60 transition-colors"
+              animate={{
+                x: isHeroHovered ? mousePosition.x * 30 : 0,
+                y: isHeroHovered ? mousePosition.y * 30 : 0,
+                rotateX: isHeroHovered ? mousePosition.y * 20 : 0,
+                rotateY: isHeroHovered ? mousePosition.x * 20 : 0,
+                scale: isHeroHovered ? 1.1 : 1,
+              }}
+              whileHover={{ scale: 1.3, borderColor: "rgba(210, 253, 132, 0.8)" }}
+              transition={{ type: "spring", stiffness: 150, damping: 20 }}
+            >
+              <div className="absolute inset-2 bg-primary/10 rounded-md"></div>
+            </motion.div>
+
+            <motion.div
+              className="absolute top-40 right-20 w-16 h-16 border-2 border-primary/40 rounded-lg cursor-pointer hover:border-primary/70 transition-colors"
+              animate={{
+                x: isHeroHovered ? mousePosition.x * -40 : 0,
+                y: isHeroHovered ? mousePosition.y * 40 : 0,
+                rotateY: isHeroHovered ? mousePosition.x * -30 : 0,
+                scale: isHeroHovered ? 1.15 : 1,
+              }}
+              whileHover={{ scale: 1.4, borderColor: "rgba(210, 253, 132, 0.9)" }}
+              transition={{ type: "spring", stiffness: 140, damping: 18 }}
+            >
+              <div className="absolute inset-2 bg-primary/20 rounded-md"></div>
+            </motion.div>
+
+            <motion.div
+              className="absolute bottom-32 left-1/4 w-24 h-24 border-2 border-primary/20 rounded-lg cursor-pointer hover:border-primary/50 transition-colors"
+              animate={{
+                x: isHeroHovered ? mousePosition.x * 25 : 0,
+                y: isHeroHovered ? mousePosition.y * -25 : 0,
+                rotateZ: isHeroHovered ? mousePosition.x * 15 : 0,
+                scale: isHeroHovered ? 1.08 : 1,
+              }}
+              whileHover={{ scale: 1.35, borderColor: "rgba(210, 253, 132, 0.7)" }}
+              transition={{ type: "spring", stiffness: 160, damping: 22 }}
+            >
+              <div className="absolute inset-2 bg-primary/15 rounded-md"></div>
+            </motion.div>
+
+            {/* Interactive Encryption Flow Lines */}
+            <motion.div
+              className="absolute top-1/3 right-1/3 w-40 h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent rounded-full"
+              animate={{
+                x: isHeroHovered ? mousePosition.x * 50 : 0,
+                opacity: isHeroHovered ? 1 : 0.5,
+                scaleX: isHeroHovered ? 1.5 : 1,
+              }}
+              transition={{ type: "spring", stiffness: 100, damping: 15 }}
+            />
+
+            <motion.div
+              className="absolute bottom-1/3 left-1/4 w-32 h-1 bg-gradient-to-r from-transparent via-primary/40 to-transparent rounded-full"
+              animate={{
+                x: isHeroHovered ? mousePosition.x * -40 : 0,
+                opacity: isHeroHovered ? 1 : 0.4,
+                scaleX: isHeroHovered ? 1.4 : 1,
+              }}
+              transition={{ type: "spring", stiffness: 120, damping: 18 }}
+            />
+
+            {/* Interactive Lock Icon Visualization */}
+            <motion.div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10 cursor-pointer"
+              animate={{
+                scale: isHeroHovered ? 1.2 + Math.abs(mousePosition.x) * 0.3 : 1,
+                rotate: isHeroHovered ? mousePosition.x * 10 : 0,
+                opacity: isHeroHovered ? 0.2 : 0.1,
+              }}
+              whileHover={{ opacity: 0.3, scale: 1.5 }}
+              transition={{ type: "spring", stiffness: 100, damping: 20 }}
+            >
+              <Lock className="h-32 w-32 text-primary" />
+            </motion.div>
+          </div>
         </div>
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
@@ -324,33 +420,91 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Partnership & Funding */}
+      {/* Demo Playground */}
       <section id="about" className="py-20 lg:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="text-5xl lg:text-6xl font-bold text-primary mb-4" data-testid="text-funding">$12.5M</div>
-            <h2 className="text-2xl lg:text-3xl font-semibold mb-4">Raised in Funding</h2>
-            <p className="text-gray-400">Backed by industry-leading investors and research grants</p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
-            {["Binance Labs", "Cogitent", "Hashkey", "Animoca Brands", "Chainlink", "Ethereum Foundation"].map((investor) => (
-              <div 
-                key={investor} 
-                className="p-6 text-center text-gray-500 hover:text-primary transition-colors font-semibold"
-                data-testid={`text-investor-${investor.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                {investor}
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 text-center">
-            <p className="text-gray-400 max-w-3xl mx-auto">
-              Partnering with industry leaders such as Zama, ZKEncrypt Network is accelerating the adoption of FHE technology. 
-              First to implement TFHE-rs v1.0.0 in real-world applications with multiple open-source FHE-Rust codebases.
+          <motion.div 
+            className="text-center mb-16"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-demo-title">
+              Demo <span className="text-primary">Playground</span>
+            </h2>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+              Test FHE encryption in real-time. Experience how data remains encrypted during computation.
             </p>
-          </div>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={scaleIn}
+          >
+            <Card className="p-8 lg:p-12 max-w-4xl mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Input Section */}
+                <div>
+                  <h3 className="text-xl font-semibold mb-4 text-primary">Input Data</h3>
+                  <textarea
+                    placeholder="Enter your sensitive data here..."
+                    className="w-full h-32 px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-white resize-none"
+                    data-testid="input-demo-data"
+                  />
+                  <div className="mt-4 flex gap-3">
+                    <Button variant="default" className="gap-2" data-testid="button-encrypt">
+                      <Lock className="h-4 w-4" />
+                      Encrypt
+                    </Button>
+                    <Button variant="outline" className="gap-2 border-primary text-primary" data-testid="button-compute">
+                      <Zap className="h-4 w-4" />
+                      Compute
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Output Section */}
+                <div>
+                  <h3 className="text-xl font-semibold mb-4 text-primary">Encrypted Output</h3>
+                  <div className="w-full h-32 px-4 py-3 bg-white/5 border border-primary/30 rounded-lg overflow-auto">
+                    <code className="text-sm text-gray-400 font-mono" data-testid="text-demo-output">
+                      0x4a7b3f9e2d1c8b5a...
+                    </code>
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-4">
+                    <div className="p-3 bg-white/5 rounded-lg">
+                      <div className="text-xs text-gray-400 mb-1">Encryption Time</div>
+                      <div className="text-sm font-semibold text-primary">0.12s</div>
+                    </div>
+                    <div className="p-3 bg-white/5 rounded-lg">
+                      <div className="text-xs text-gray-400 mb-1">Security Level</div>
+                      <div className="text-sm font-semibold text-primary">128-bit</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 p-4 bg-primary/10 border border-primary/20 rounded-lg">
+                <div className="flex items-start gap-3">
+                  <ShieldCheck className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                  <p className="text-sm text-gray-300">
+                    This demo uses ZKEncrypt's HTTPZ protocol to perform computations on encrypted data without ever decrypting it. 
+                    Your data remains secure throughout the entire process.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 text-center">
+                <Button variant="outline" className="gap-2 border-primary text-primary" data-testid="button-try-advanced">
+                  <Play className="h-4 w-4" />
+                  Try Advanced Demo
+                </Button>
+              </div>
+            </Card>
+          </motion.div>
         </div>
       </section>
 
@@ -442,9 +596,9 @@ export default function Home() {
                   <Code className="h-5 w-5" />
                   View Documentation
                 </Button>
-                <Button size="lg" variant="outline" className="gap-2 border-primary text-primary" data-testid="button-github">
-                  <Github className="h-5 w-5" />
-                  GitHub
+                <Button size="lg" variant="outline" className="gap-2 border-primary text-primary" data-testid="button-learn-more">
+                  <Code className="h-5 w-5" />
+                  Learn More
                 </Button>
               </div>
             </div>
@@ -505,8 +659,7 @@ const result = await client.compute(
               <h3 className="font-semibold mb-4">Community</h3>
               <ul className="space-y-3 text-gray-400">
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-discord">Discord</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-twitter-footer">Twitter</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-telegram">Telegram</a></li>
+                <li><a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-telegram">Telegram</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-forum">Forum</a></li>
               </ul>
             </div>
@@ -532,18 +685,12 @@ const result = await client.compute(
           {/* Bottom Bar */}
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <Shield className="h-6 w-6 text-primary" />
-              <span className="text-sm text-gray-400">© 2024 ZKEncrypt Network. All rights reserved.</span>
+              <img src={logoImage} alt="ZKEncrypt" className="h-6 w-6" />
+              <span className="text-sm text-gray-400">© 2025 ZKEncrypt Network. All rights reserved.</span>
             </div>
 
             <div className="flex gap-6">
-              <a href="#" className="text-gray-400 hover:text-primary transition-colors" data-testid="link-twitter-social">
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-primary transition-colors" data-testid="link-github-social">
-                <Github className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-primary transition-colors" data-testid="link-telegram-social">
+              <a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" data-testid="link-telegram-social">
                 <Send className="h-5 w-5" />
               </a>
             </div>
