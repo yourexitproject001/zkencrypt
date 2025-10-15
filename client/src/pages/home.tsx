@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { 
@@ -247,10 +248,12 @@ export default function Home() {
               className="flex flex-col sm:flex-row gap-4 justify-center"
               variants={fadeInUp}
             >
-              <Button size="lg" variant="default" className="gap-2 text-lg" data-testid="button-get-started">
-                Get Started
-                <ArrowRight className="h-5 w-5" />
-              </Button>
+              <Link href="/dapp">
+                <Button size="lg" variant="default" className="gap-2 text-lg" data-testid="button-enter-network">
+                  Enter Network
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
+              </Link>
               <Button size="lg" variant="outline" className="gap-2 text-lg border-primary text-primary" data-testid="button-read-docs">
                 Read Documentation
                 <ChevronRight className="h-5 w-5" />
@@ -596,10 +599,12 @@ export default function Home() {
                   <Code className="h-5 w-5" />
                   View Documentation
                 </Button>
-                <Button size="lg" variant="outline" className="gap-2 border-primary text-primary" data-testid="button-learn-more">
-                  <Code className="h-5 w-5" />
-                  Learn More
-                </Button>
+                <Link href="/dapp">
+                  <Button size="lg" variant="outline" className="gap-2 border-primary text-primary" data-testid="button-enter-network-cta">
+                    <Code className="h-5 w-5" />
+                    Enter Network
+                  </Button>
+                </Link>
               </div>
             </div>
 
