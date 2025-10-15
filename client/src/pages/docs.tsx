@@ -74,25 +74,25 @@ export default function Docs() {
             <h3 className="text-lg sm:text-xl font-semibold mb-3 break-words">Key Features</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <h4 className="font-semibold text-primary mb-2 flex items-center gap-2 break-words">
+                <h4 className="text-sm sm:text-base font-semibold text-primary mb-2 flex items-center gap-2 break-words">
                   <Zap className="h-4 w-4" /> High Performance
                 </h4>
                 <p className="text-sm text-gray-400">Optimized FHE operations with minimal overhead</p>
               </div>
               <div>
-                <h4 className="font-semibold text-primary mb-2 flex items-center gap-2 break-words">
+                <h4 className="text-sm sm:text-base font-semibold text-primary mb-2 flex items-center gap-2 break-words">
                   <Lock className="h-4 w-4" /> Maximum Security
                 </h4>
                 <p className="text-sm text-gray-400">Military-grade encryption for all operations</p>
               </div>
               <div>
-                <h4 className="font-semibold text-primary mb-2 flex items-center gap-2 break-words">
+                <h4 className="text-sm sm:text-base font-semibold text-primary mb-2 flex items-center gap-2 break-words">
                   <Network className="h-4 w-4" /> Cross-Chain
                 </h4>
                 <p className="text-sm text-gray-400">Interoperable with major blockchain networks</p>
               </div>
               <div>
-                <h4 className="font-semibold text-primary mb-2 flex items-center gap-2 break-words">
+                <h4 className="text-sm sm:text-base font-semibold text-primary mb-2 flex items-center gap-2 break-words">
                   <Users className="h-4 w-4" /> Developer Friendly
                 </h4>
                 <p className="text-sm text-gray-400">Comprehensive SDK and documentation</p>
@@ -132,19 +132,19 @@ export default function Docs() {
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Real-World Applications</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">Healthcare</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">Healthcare</h3>
               <p className="text-sm text-gray-400">Secure analysis of medical records without exposing patient data</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">Finance</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">Finance</h3>
               <p className="text-sm text-gray-400">Private portfolio management and risk assessment</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">Voting</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">Voting</h3>
               <p className="text-sm text-gray-400">Transparent yet private electoral systems</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">AI/ML</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">AI/ML</h3>
               <p className="text-sm text-gray-400">Privacy-preserving machine learning on sensitive datasets</p>
             </Card>
           </div>
@@ -293,15 +293,15 @@ export default function Docs() {
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Proposal Process</h2>
           <div className="space-y-4 mt-4">
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">1. Discussion Phase (7 days)</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">1. Discussion Phase (7 days)</h3>
               <p className="text-sm text-gray-400">Community discusses proposals in governance forum</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">2. Voting Phase (5 days)</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">2. Voting Phase (5 days)</h3>
               <p className="text-sm text-gray-400">Token holders cast votes on-chain</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold mb-2 break-words">3. Execution (48 hours timelock)</h3>
+              <h3 className="text-sm sm:text-base font-semibold mb-2 break-words">3. Execution (48 hours timelock)</h3>
               <p className="text-sm text-gray-400">Passed proposals are queued for execution</p>
             </Card>
           </div>
@@ -449,15 +449,15 @@ contract PrivateVoting {
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">API Reference</h2>
           <div className="space-y-3 mt-4">
             <Card className="p-4">
-              <h3 className="font-semibold break-words">encrypt(data: string): Promise&lt;EncryptedData&gt;</h3>
+              <h3 className="text-sm sm:text-base font-semibold break-words">encrypt(data: string): Promise&lt;EncryptedData&gt;</h3>
               <p className="text-sm text-gray-400 mt-2">Encrypts plaintext data using FHE</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold break-words">decrypt(encrypted: EncryptedData): Promise&lt;string&gt;</h3>
+              <h3 className="text-sm sm:text-base font-semibold break-words">decrypt(encrypted: EncryptedData): Promise&lt;string&gt;</h3>
               <p className="text-sm text-gray-400 mt-2">Decrypts FHE-encrypted data</p>
             </Card>
             <Card className="p-4">
-              <h3 className="font-semibold break-words">compute(data: EncryptedData, fn: Function): Promise&lt;EncryptedData&gt;</h3>
+              <h3 className="text-sm sm:text-base font-semibold break-words">compute(data: EncryptedData, fn: Function): Promise&lt;EncryptedData&gt;</h3>
               <p className="text-sm text-gray-400 mt-2">Performs homomorphic computation on encrypted data</p>
             </Card>
           </div>
@@ -483,25 +483,25 @@ contract PrivateVoting {
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Security Features</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <Card className="p-6">
-              <h3 className="font-semibold mb-3 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-3 flex items-center gap-2 break-words">
                 <Lock className="h-4 w-4 text-primary" /> End-to-End Encryption
               </h3>
               <p className="text-sm text-gray-400">Data remains encrypted throughout its entire lifecycle, from client to blockchain to computation</p>
             </Card>
             <Card className="p-6">
-              <h3 className="font-semibold mb-3 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-3 flex items-center gap-2 break-words">
                 <Shield className="h-4 w-4 text-primary" /> Zero-Knowledge Proofs
               </h3>
               <p className="text-sm text-gray-400">Verify computation correctness without revealing underlying data</p>
             </Card>
             <Card className="p-6">
-              <h3 className="font-semibold mb-3 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-3 flex items-center gap-2 break-words">
                 <Lock className="h-4 w-4 text-primary" /> Quantum Resistance
               </h3>
               <p className="text-sm text-gray-400">Lattice-based cryptography secure against quantum computer attacks</p>
             </Card>
             <Card className="p-6">
-              <h3 className="font-semibold mb-3 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-3 flex items-center gap-2 break-words">
                 <CheckCircle className="h-4 w-4 text-primary" /> Formal Verification
               </h3>
               <p className="text-sm text-gray-400">Smart contracts mathematically proven correct</p>
@@ -596,25 +596,25 @@ contract PrivateVoting {
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Additional Resources</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             <Card className="p-4 hover-elevate cursor-pointer" data-testid="card-whitepaper">
-              <h3 className="font-semibold mb-2 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-2 flex items-center gap-2 break-words">
                 <Book className="h-4 w-4 text-primary" /> Whitepaper
               </h3>
               <p className="text-sm text-gray-400">Technical specification and cryptographic details</p>
             </Card>
             <Card className="p-4 hover-elevate cursor-pointer" data-testid="card-github">
-              <h3 className="font-semibold mb-2 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-2 flex items-center gap-2 break-words">
                 <Code className="h-4 w-4 text-primary" /> GitHub
               </h3>
               <p className="text-sm text-gray-400">Open-source code repositories</p>
             </Card>
             <Card className="p-4 hover-elevate cursor-pointer" data-testid="card-tutorials">
-              <h3 className="font-semibold mb-2 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-2 flex items-center gap-2 break-words">
                 <FileText className="h-4 w-4 text-primary" /> Tutorials
               </h3>
               <p className="text-sm text-gray-400">Step-by-step guides for common use cases</p>
             </Card>
             <Card className="p-4 hover-elevate cursor-pointer" data-testid="card-forum">
-              <h3 className="font-semibold mb-2 flex items-center gap-2 break-words">
+              <h3 className="text-sm sm:text-base font-semibold mb-2 flex items-center gap-2 break-words">
                 <Users className="h-4 w-4 text-primary" /> Forum
               </h3>
               <p className="text-sm text-gray-400">Community discussions and support</p>
