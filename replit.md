@@ -56,18 +56,26 @@ Preferred communication style: Simple, everyday language.
 
 **DApp Features (client/src/pages/dapp.tsx):**
 - Tab-based navigation with 5 feature sections:
-  1. FHE Encryption: Encrypt/decrypt data using homomorphic encryption
-  2. x402 Payments: Send privacy-preserving micropayments with ZK-proof verification
-  3. AI Oracle: Query encrypted AI oracles with pay-per-inference model
-  4. Private Swap: Execute shielded DeFi swaps with FHE-encrypted amounts
-  5. Receipts: View payment history with ZK-verified receipts
+  1. FHE Encryption: Encrypt/decrypt data using Solana-native hex encoding (no EVM-style 0x prefix)
+  2. x402 Payments: Send privacy-preserving micropayments with Solana address validation and ZK-proof verification
+  3. AI Oracle: Query encrypted AI oracles with dynamically generated Solana addresses in responses
+  4. Private Swap: Execute shielded DeFi swaps with user-input receive addresses (Solana or EVM format)
+  5. Receipts: View payment history with recipient addresses and Solana-style transaction signatures
 - Real-time stats tracking with localStorage persistence (payments, oracle calls, swaps, fees saved)
-- Production-ready validation: Solana address format, amount limits, input sanitization
+- Production-ready validation:
+  - Solana addresses: base58 format, 32-44 characters
+  - EVM addresses: 0x prefix + 40 hex characters (for USDC/USDT/SOL flexibility)
+  - Amount limits: positive numbers up to 1,000,000
+  - Input sanitization and error messages
+- Payment history tracking:
+  - Recipient addresses stored and displayed for all transactions
+  - Solana-style transaction signatures (base36 encoding, no 0x prefix)
+  - Address formatting for readability (shortened display for long addresses)
 - Robust error handling with user-friendly messages
 - Defensive localStorage parsing with graceful fallbacks
 - Functional state updates to prevent race conditions
 - Mobile-first responsive design with breakwords and flexible layouts
-- Interactive demo mode with clear user messaging
+- Unified Connect Wallet button in navbar (responsive: "Connect Wallet" on desktop, "Connect" on mobile)
 
 ### Backend Architecture
 
