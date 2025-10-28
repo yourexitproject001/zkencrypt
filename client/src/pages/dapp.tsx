@@ -26,8 +26,7 @@ import {
   Receipt,
   TrendingUp,
   DollarSign,
-  Cpu,
-  Info
+  Cpu
 } from 'lucide-react';
 import { Link } from 'wouter';
 import logoImage from '@assets/Frame 1171274976_1760487531895.png';
@@ -39,6 +38,7 @@ interface PaymentHistoryItem {
   type: string;
   status: string;
   timestamp: string;
+  recipient?: string; // Optional recipient address
 }
 
 interface DAppStats {
@@ -58,6 +58,26 @@ const isValidSolanaAddress = (address: string): boolean => {
 const isValidAmount = (amount: string): boolean => {
   const num = parseFloat(amount);
   return !isNaN(num) && num > 0 && num < 1000000;
+};
+
+const isValidEVMAddress = (address: string): boolean => {
+  // Basic EVM address validation (0x prefix + 40 hex characters)
+  const evmAddressRegex = /^0x[a-fA-F0-9]{40}$/;
+  return evmAddressRegex.test(address);
+};
+
+// Helper function to generate fake Solana-style addresses for demo
+const generateSolanaStyleAddress = (): string => {
+  const chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let result = '';
+  for (let i = 0; i < 44; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return result;
+};
+
+const formatSolanaAddress = (address: string): string => {
+  return `${address.slice(0, 4)}...${address.slice(-4)}`;
 };
 
 export default function DApp() {
@@ -118,6 +138,7 @@ export default function DApp() {
   // Private Transaction state
   const [swapAmount, setSwapAmount] = useState('');
   const [swapToken, setSwapToken] = useState('USDC');
+  const [receiveAddress, setReceiveAddress] = useState('');
   const [isProcessingSwap, setIsProcessingSwap] = useState(false);
   const [swapSuccess, setSwapSuccess] = useState(false);
   const [swapError, setSwapError] = useState('');
@@ -157,7 +178,8 @@ export default function DApp() {
   const addToHistory = (item: Omit<PaymentHistoryItem, 'id' | 'timestamp'>) => {
     const newItem: PaymentHistoryItem = {
       ...item,
-      id: `0x${Math.random().toString(16).slice(2, 10)}...${Math.random().toString(16).slice(2, 6)}`,
+      // Generate Solana-style transaction signature (base58-like format)
+      id: `${Math.random().toString(36).slice(2, 10)}...${Math.random().toString(36).slice(2, 6)}`,
       timestamp: 'Just now'
     };
     setPaymentHistory(prev => [newItem, ...prev].slice(0, 10)); // Keep last 10
@@ -174,7 +196,7 @@ export default function DApp() {
     const hexString = Array.from(data)
       .map(byte => byte.toString(16).padStart(2, '0'))
       .join('');
-    setEncrypted(`0x${hexString}`);
+    setEncrypted(hexString); // No 0x prefix for Solana
     setIsEncrypting(false);
   };
 
@@ -184,7 +206,8 @@ export default function DApp() {
     setIsDecrypting(true);
     await new Promise(resolve => setTimeout(resolve, 1500));
     try {
-      const hex = encrypted.replace('0x', '');
+      // Support both with and without 0x prefix for backward compatibility
+      const hex = encrypted.replace(/^0x/, '');
       const bytes = new Uint8Array(
         hex.match(/.{1,2}/g)?.map(byte => parseInt(byte, 16)) || []
       );
@@ -232,11 +255,12 @@ export default function DApp() {
         feesSaved: prev.feesSaved + fee
       }));
 
-      // Add to history
+      // Add to history with recipient address
       addToHistory({
         amount: `${paymentAmount} SOL`,
         type: 'x402 Micropayment',
-        status: 'Verified'
+        status: 'Verified',
+        recipient: recipient
       });
 
       setPaymentSuccess(true);
@@ -271,11 +295,14 @@ export default function DApp() {
     try {
       await new Promise(resolve => setTimeout(resolve, 2500));
       
+      const solanaAddr1 = generateSolanaStyleAddress();
+      const solanaAddr2 = generateSolanaStyleAddress();
+      
       const results = [
-        'Encrypted ML prediction: 0x8f3a...b2c1 (Probability: 94.7%)',
+        `Encrypted ML prediction: ${formatSolanaAddress(solanaAddr1)} (Probability: 94.7%)`,
         'FHE Oracle response: Market sentiment positive, confidence: 87%',
         'Privacy-preserved data: Transaction valid, ZK-proof verified',
-        'Encrypted computation result: 0x4c7e...d9f3 (Status: Verified)'
+        `Encrypted computation result: ${formatSolanaAddress(solanaAddr2)} (Status: Verified)`
       ];
       
       setOracleResult(results[Math.floor(Math.random() * results.length)]);
@@ -314,6 +341,18 @@ export default function DApp() {
       setSwapError('Invalid swap amount');
       return;
     }
+
+    if (!receiveAddress) {
+      setSwapError('Please enter receive address');
+      return;
+    }
+
+    // Validate receive address - accept both Solana and EVM formats for flexibility
+    const isValidAddress = isValidSolanaAddress(receiveAddress) || isValidEVMAddress(receiveAddress);
+    if (!isValidAddress) {
+      setSwapError('Invalid receive address. Must be valid Solana or EVM address format');
+      return;
+    }
     
     setIsProcessingSwap(true);
     
@@ -330,17 +369,19 @@ export default function DApp() {
         feesSaved: prev.feesSaved + feeSaved
       }));
 
-      // Add to history
+      // Add to history with recipient address
       addToHistory({
         amount: `${swapAmount} ${swapToken}`,
         type: 'Private Swap',
-        status: 'Verified'
+        status: 'Verified',
+        recipient: receiveAddress
       });
 
       setSwapSuccess(true);
       setTimeout(() => {
         setSwapSuccess(false);
         setSwapAmount('');
+        setReceiveAddress('');
       }, 3000);
     } catch (error) {
       setSwapError('Swap failed. Please try again.');
@@ -415,28 +456,16 @@ export default function DApp() {
                   </Button>
                 </>
               ) : (
-                <>
-                  <Button 
-                    onClick={connectWallet}
-                    disabled={isConnecting}
-                    size="sm"
-                    data-testid="button-connect-wallet"
-                    className="hidden sm:flex"
-                  >
-                    <Wallet className="h-4 w-4 mr-2" />
-                    {isConnecting ? 'Connecting...' : 'Connect Wallet'}
-                  </Button>
-                  <Button 
-                    onClick={connectWallet}
-                    disabled={isConnecting}
-                    size="sm"
-                    data-testid="button-connect-wallet-mobile"
-                    className="sm:flex text-xs px-3"
-                  >
-                    <Wallet className="h-3 w-3 mr-1" />
-                    {isConnecting ? 'Connecting...' : 'Connect'}
-                  </Button>
-                </>
+                <Button 
+                  onClick={connectWallet}
+                  disabled={isConnecting}
+                  size="sm"
+                  data-testid="button-connect-wallet"
+                >
+                  <Wallet className="h-4 w-4 mr-2" />
+                  <span className="hidden sm:inline">{isConnecting ? 'Connecting...' : 'Connect Wallet'}</span>
+                  <span className="sm:hidden">{isConnecting ? 'Connecting...' : 'Connect'}</span>
+                </Button>
               )}
             </div>
           </div>
@@ -492,26 +521,6 @@ export default function DApp() {
           ) : (
             // DApp Interface
             <div className="space-y-6 sm:space-y-8">
-              {/* Demo Info Banner */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                <Card className="border-primary/30 bg-primary/5">
-                  <CardContent className="p-4">
-                    <div className="flex items-start gap-3">
-                      <Info className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                      <div className="flex-1">
-                        <h3 className="text-sm font-semibold mb-1">Interactive Demo Mode</h3>
-                        <p className="text-xs text-gray-400 break-words">
-                          This is a production-ready demonstration of x402 micropayment integration concepts. All features simulate real-world FHE encryption, ZK-proof verification, and Solana transactions with proper validation and state management. Stats are tracked locally for demo purposes.
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
               {/* Stats Overview */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -938,6 +947,24 @@ export default function DApp() {
                           </div>
                         </div>
 
+                        <div className="space-y-2">
+                          <label className="text-xs sm:text-sm font-medium">Receive Address (Solana or EVM)</label>
+                          <Input
+                            type="text"
+                            placeholder="Enter your receiving address"
+                            value={receiveAddress}
+                            onChange={(e) => {
+                              setReceiveAddress(e.target.value);
+                              setSwapError('');
+                            }}
+                            className="font-mono text-xs sm:text-sm"
+                            data-testid="input-receive-address"
+                          />
+                          <p className="text-[10px] sm:text-xs text-gray-400 break-words">
+                            Accepts both Solana (base58) and EVM (0x...) address formats
+                          </p>
+                        </div>
+
                         {swapError && (
                           <div className="flex items-center gap-2 text-xs sm:text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-lg p-3">
                             <AlertCircle className="h-4 w-4 flex-shrink-0" />
@@ -959,8 +986,10 @@ export default function DApp() {
                               <span className="font-mono break-words">{swapAmount || '0.00'} {swapToken}</span>
                             </div>
                             <div className="flex justify-between">
-                              <span className="text-gray-400 break-words">You Receive:</span>
-                              <span className="font-mono text-primary break-words">0x7f3a...b2c1 (Encrypted)</span>
+                              <span className="text-gray-400 break-words">Receive To:</span>
+                              <span className="font-mono text-primary break-words break-all">
+                                {receiveAddress ? formatAddress(receiveAddress) : 'Enter address'}
+                              </span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-gray-400 break-words">x402 Fee:</span>
@@ -984,7 +1013,7 @@ export default function DApp() {
 
                         <Button 
                           onClick={handlePrivateSwap}
-                          disabled={!swapAmount || isProcessingSwap}
+                          disabled={!swapAmount || !receiveAddress || isProcessingSwap}
                           className="w-full"
                           data-testid="button-execute-swap"
                         >
@@ -1044,6 +1073,11 @@ export default function DApp() {
                                     <div className="text-[10px] sm:text-xs text-gray-400 font-mono break-all">
                                       Receipt: {payment.id}
                                     </div>
+                                    {payment.recipient && (
+                                      <div className="text-[10px] sm:text-xs text-gray-400 font-mono break-all">
+                                        To: {payment.recipient.length > 20 ? formatAddress(payment.recipient) : payment.recipient}
+                                      </div>
+                                    )}
                                   </div>
                                   <div className="flex items-center gap-3 sm:gap-4">
                                     <div className="text-right">
