@@ -1,58 +1,44 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { BrowserProvider, JsonRpcSigner } from 'ethers';
 
 interface Web3ContextType {
   account: string | null;
-  signer: JsonRpcSigner | null;
-  provider: BrowserProvider | null;
-  chainId: number | null;
+  signer: any | null;
+  provider: any | null;
+  chainId: string | null;
   isConnecting: boolean;
   isCorrectNetwork: boolean;
   connectWallet: () => Promise<void>;
   disconnectWallet: () => void;
-  switchToBSC: () => Promise<void>;
+  switchToSolana: () => Promise<void>;
 }
 
 const Web3Context = createContext<Web3ContextType | undefined>(undefined);
 
-const BSC_MAINNET_CONFIG = {
-  chainId: '0x38', // 56 in hex
-  chainName: 'BNB Smart Chain Mainnet',
-  nativeCurrency: {
-    name: 'BNB',
-    symbol: 'BNB',
-    decimals: 18
-  },
-  rpcUrls: ['https://bsc-dataseed1.binance.org'],
-  blockExplorerUrls: ['https://bscscan.com']
-};
-
 export function Web3Provider({ children }: { children: ReactNode }) {
   const [account, setAccount] = useState<string | null>(null);
-  const [signer, setSigner] = useState<JsonRpcSigner | null>(null);
-  const [provider, setProvider] = useState<BrowserProvider | null>(null);
-  const [chainId, setChainId] = useState<number | null>(null);
+  const [signer, setSigner] = useState<any | null>(null);
+  const [provider, setProvider] = useState<any | null>(null);
+  const [chainId, setChainId] = useState<string | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
 
-  const isCorrectNetwork = chainId === 56; // BSC Mainnet
+  const isCorrectNetwork = chainId === 'mainnet-beta'; // Solana Mainnet
 
   const connectWallet = async () => {
-    if (!window.ethereum) {
-      alert('Please install MetaMask to use this DApp');
+    // Check for Solana wallet (Phantom, Solflare, etc.)
+    if (!window.solana) {
+      alert('Please install a Solana wallet (Phantom, Solflare) to use this DApp');
       return;
     }
 
     try {
       setIsConnecting(true);
-      const browserProvider = new BrowserProvider(window.ethereum);
-      const accounts = await browserProvider.send('eth_requestAccounts', []);
-      const walletSigner = await browserProvider.getSigner();
-      const network = await browserProvider.getNetwork();
-
-      setProvider(browserProvider);
-      setSigner(walletSigner);
-      setAccount(accounts[0]);
-      setChainId(Number(network.chainId));
+      const response = await window.solana.connect();
+      const publicKey = response.publicKey.toString();
+      
+      setProvider(window.solana);
+      setSigner(window.solana);
+      setAccount(publicKey);
+      setChainId('mainnet-beta');
     } catch (error) {
       console.error('Failed to connect wallet:', error);
     } finally {
@@ -60,58 +46,42 @@ export function Web3Provider({ children }: { children: ReactNode }) {
     }
   };
 
-  const disconnectWallet = () => {
+  const disconnectWallet = async () => {
+    if (window.solana) {
+      await window.solana.disconnect();
+    }
     setAccount(null);
     setSigner(null);
     setProvider(null);
     setChainId(null);
   };
 
-  const switchToBSC = async () => {
-    if (!window.ethereum) return;
-
-    try {
-      await window.ethereum.request({
-        method: 'wallet_switchEthereumChain',
-        params: [{ chainId: BSC_MAINNET_CONFIG.chainId }],
-      });
-    } catch (switchError: any) {
-      if (switchError.code === 4902) {
-        try {
-          await window.ethereum.request({
-            method: 'wallet_addEthereumChain',
-            params: [BSC_MAINNET_CONFIG],
-          });
-        } catch (addError) {
-          console.error('Failed to add BSC network:', addError);
-        }
-      } else {
-        console.error('Failed to switch network:', switchError);
-      }
+  const switchToSolana = async () => {
+    // Solana wallets typically don't need network switching in the same way as EVM
+    // This function exists for API compatibility
+    if (!window.solana) {
+      alert('Please install a Solana wallet to use this DApp');
+      return;
     }
   };
 
   useEffect(() => {
-    if (!window.ethereum) return;
+    if (!window.solana) return;
 
-    const handleAccountsChanged = (accounts: string[]) => {
-      if (accounts.length === 0) {
-        disconnectWallet();
+    const handleAccountChanged = (publicKey: any) => {
+      if (publicKey) {
+        setAccount(publicKey.toString());
       } else {
-        setAccount(accounts[0]);
+        disconnectWallet();
       }
     };
 
-    const handleChainChanged = (chainIdHex: string) => {
-      setChainId(parseInt(chainIdHex, 16));
-    };
-
-    window.ethereum.on('accountsChanged', handleAccountsChanged);
-    window.ethereum.on('chainChanged', handleChainChanged);
+    window.solana.on('accountChanged', handleAccountChanged);
+    window.solana.on('disconnect', disconnectWallet);
 
     return () => {
-      window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
-      window.ethereum.removeListener('chainChanged', handleChainChanged);
+      window.solana.removeListener('accountChanged', handleAccountChanged);
+      window.solana.removeListener('disconnect', disconnectWallet);
     };
   }, []);
 
@@ -126,7 +96,7 @@ export function Web3Provider({ children }: { children: ReactNode }) {
         isCorrectNetwork,
         connectWallet,
         disconnectWallet,
-        switchToBSC,
+        switchToSolana,
       }}
     >
       {children}
@@ -144,6 +114,6 @@ export function useWeb3() {
 
 declare global {
   interface Window {
-    ethereum?: any;
+    solana?: any;
   }
 }

@@ -77,8 +77,8 @@ export default function Home() {
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <img src={logoImage} alt="ZKEncrypt Network" className="h-10 w-10" data-testid="img-logo" />
-              <span className="text-xl font-bold" data-testid="text-logo">ZKEncrypt Network</span>
+              <img src={logoImage} alt="ZKEncrypt AI" className="h-10 w-10" data-testid="img-logo" />
+              <span className="text-xl font-bold" data-testid="text-logo">ZKEncrypt AI</span>
             </div>
 
             {/* Desktop Navigation */}
@@ -242,7 +242,7 @@ export default function Home() {
               data-testid="text-hero-subtitle"
               variants={fadeInUp}
             >
-              ZKEncrypt Network is revolutionizing Web3 and AI security with the first FHE (Fully Homomorphic Encryption) infrastructure, enabling true end-to-end encryption without compromise.
+              ZKEncrypt AI is revolutionizing AI security with FHE (Fully Homomorphic Encryption) infrastructure for AI agents, enabling privacy-preserving computation with x402 micropayments on Solana.
             </motion.p>
             <motion.div 
               className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -254,12 +254,12 @@ export default function Home() {
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
-              <Link href="/docs">
+              <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="outline" className="gap-2 text-lg border-primary text-primary" data-testid="button-read-docs">
                   Read Documentation
                   <ChevronRight className="h-5 w-5" />
                 </Button>
-              </Link>
+              </a>
             </motion.div>
           </motion.div>
         </div>
@@ -369,6 +369,84 @@ export default function Home() {
                 <p className="text-gray-400">Leading advancements in cross-chain security, fair consensus, and privacy-preserving AI for the future of Web3.</p>
               </Card>
             </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* x402 Integration Section */}
+      <section className="py-20 lg:py-32 bg-gradient-to-b from-black to-primary/5">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <motion.div 
+            className="text-center mb-16"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-x402-title">
+              Powered by <span className="text-primary">x402</span> Micropayments
+            </h2>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+              Privacy gateway for AI agents with secure micropayments on Solana. Pay per encrypted computation with verifiable receipts via ZK proofs.
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+          >
+            <motion.div variants={fadeInUp}>
+              <Card className="p-6 hover-elevate h-full border-primary/30" data-testid="card-x402-agents">
+                <Bot className="h-10 w-10 text-primary mb-4" />
+                <h3 className="text-lg font-semibold mb-3">Encrypted Agent Economies</h3>
+                <p className="text-sm text-gray-400">AI agents pay for access to FHE-secured oracles or ML models on-chain with micropayments under $0.01</p>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeInUp}>
+              <Card className="p-6 hover-elevate h-full border-primary/30" data-testid="card-x402-micropayments">
+                <Coins className="h-10 w-10 text-primary mb-4" />
+                <h3 className="text-lg font-semibold mb-3">Shielded Micropayments</h3>
+                <p className="text-sm text-gray-400">DeFi apps use x402 for private swaps where FHE encrypts amounts before settlement on Solana</p>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeInUp}>
+              <Card className="p-6 hover-elevate h-full border-primary/30" data-testid="card-x402-privacy">
+                <ShieldCheck className="h-10 w-10 text-primary mb-4" />
+                <h3 className="text-lg font-semibold mb-3">Hybrid Privacy Rails</h3>
+                <p className="text-sm text-gray-400">Combine x402 with ZK-SNARKs for encrypted receipts that are verifiable yet blinded</p>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeInUp}>
+              <Card className="p-6 hover-elevate h-full border-primary/30" data-testid="card-x402-scalability">
+                <Cpu className="h-10 w-10 text-primary mb-4" />
+                <h3 className="text-lg font-semibold mb-3">Solana Scalability</h3>
+                <p className="text-sm text-gray-400">Built on Solana for 50k+ TPS scalability, enabling high-throughput encrypted operations</p>
+              </Card>
+            </motion.div>
+          </motion.div>
+
+          <motion.div 
+            className="mt-12 text-center"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <Card className="p-8 bg-gradient-to-r from-primary/10 to-blue-500/10 border-primary/20">
+              <div className="flex items-center justify-center gap-3 mb-4">
+                <Zap className="h-6 w-6 text-primary" />
+                <h3 className="text-xl font-semibold">Open-Source Monetization</h3>
+              </div>
+              <p className="text-gray-400 max-w-3xl mx-auto">
+                x402 middleware integrated into ZKEncrypt allows developers to monetize confidential API calls, with pay-per-inference models for the encrypted web. Revenue streams benefit the ecosystem with transparent fee structures.
+              </p>
+            </Card>
           </motion.div>
         </div>
       </section>
@@ -575,7 +653,7 @@ export default function Home() {
             Enter the <span className="text-primary">Network</span>
           </h2>
           <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
-            Join the revolution in encrypted computing. Experience the future of Web3 and AI security with ZKEncrypt Network.
+            Join the revolution in encrypted computing. Experience the future of AI security with ZKEncrypt AI and x402 micropayments on Solana.
           </p>
           <Button size="lg" variant="default" className="gap-2 text-lg" data-testid="button-join-network">
             Join the Network
@@ -597,10 +675,12 @@ export default function Home() {
                 Build the next generation of secure, privacy-preserving applications.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" variant="default" className="gap-2" data-testid="button-view-docs">
-                  <Code className="h-5 w-5" />
-                  View Documentation
-                </Button>
+                <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" variant="default" className="gap-2" data-testid="button-view-docs">
+                    <Code className="h-5 w-5" />
+                    View Documentation
+                  </Button>
+                </a>
                 <Link href="/dapp">
                   <Button size="lg" variant="outline" className="gap-2 border-primary text-primary" data-testid="button-enter-network-cta">
                     <Code className="h-5 w-5" />
@@ -665,9 +745,7 @@ const result = await client.compute(
             <div>
               <h3 className="font-semibold mb-4">Community</h3>
               <ul className="space-y-3 text-gray-400">
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-discord">Discord</a></li>
-                <li><a href="https://t.me/ZKEncrypt_Network" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-telegram">Telegram</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-forum">Forum</a></li>
+                <li><a href="https://x.com/ZKEncrypt_AI" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-twitter">Twitter</a></li>
               </ul>
             </div>
 
@@ -692,8 +770,8 @@ const result = await client.compute(
           {/* Bottom Bar */}
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="flex items-center gap-2">
-              <img src={logoImage} alt="ZKEncrypt" className="h-6 w-6" />
-              <span className="text-sm text-gray-400">© 2025 ZKEncrypt Network. All rights reserved.</span>
+              <img src={logoImage} alt="ZKEncrypt AI" className="h-6 w-6" />
+              <span className="text-sm text-gray-400">© 2025 ZKEncrypt AI. All rights reserved.</span>
             </div>
 
             <div className="flex gap-6">

@@ -1,8 +1,8 @@
-# ZKEncrypt Network - Replit Project Guide
+# ZKEncrypt AI - Replit Project Guide
 
 ## Overview
 
-ZKEncrypt Network is a production-ready Web3 DApp platform showcasing Fully Homomorphic Encryption (FHE) infrastructure on BSC Mainnet. The project consists of a marketing website and a functional DApp built with React, Express, and ethers.js, featuring MetaMask integration for wallet connectivity. The application demonstrates cutting-edge encryption technology through an engaging, animated interface with real FHE encryption/decryption capabilities.
+ZKEncrypt AI is a production-ready Web3 DApp platform showcasing Fully Homomorphic Encryption (FHE) infrastructure for AI agents on Solana. The project consists of a marketing website and a functional DApp built with React, Express, featuring Solana wallet integration (Phantom, Solflare). The application demonstrates cutting-edge encryption technology with x402 micropayments through an engaging, animated interface with real FHE encryption/decryption capabilities.
 
 ## User Preferences
 
@@ -26,24 +26,33 @@ Preferred communication style: Simple, everyday language.
 
 **Design System:**
 - Dark mode primary with cyberpunk/crypto-tech aesthetic
-- Neon green (#D2FD84) as primary accent color for CTAs and highlights
+- Neon green (#D2FD84 / HSL 81 97% 76%) as primary accent color for CTAs and highlights
 - Electric blue secondary accent for gradients
 - Custom color palette defined via CSS variables for consistent theming
-- Typography using Fragment Mono throughout (updated from Space Grotesk)
+- Typography using Roboto throughout (clean, modern sans-serif)
 - Logo: PNG image (Frame 1171274976_1760487531895.png)
 
 **State Management:**
 - TanStack Query (React Query) for server state management
 - React hooks for local component state
 - Custom hooks for mobile detection and toast notifications
-- Web3 Context for MetaMask wallet connection and network management
+- Web3 Context for Solana wallet connection and network management
 
 **Web3 Integration:**
-- ethers.js v6 for blockchain interaction
-- MetaMask integration for wallet connectivity
-- BSC Mainnet (Binance Smart Chain) support (chainId: 56)
-- Automatic network detection and switching
-- Wallet event listeners for account and chain changes
+- Solana wallet integration for blockchain interaction
+- Phantom, Solflare, and other Solana wallet support
+- Solana Mainnet (mainnet-beta) connectivity
+- Automatic wallet connection and account detection
+- Wallet event listeners for account changes and disconnection
+
+**x402 Micropayments Integration:**
+- Privacy gateway for AI agents with encrypted computation payments
+- Micropayments under $0.01 for high-throughput operations on Solana (50k+ TPS)
+- Encrypted Agent Economies: AI agents pay for FHE-secured oracles and ML models
+- Shielded Micropayments: DeFi apps use x402 for private swaps with encrypted amounts
+- Hybrid Privacy Rails: x402 combined with ZK-SNARKs for verifiable yet blinded receipts
+- Open-source monetization through pay-per-inference models
+- Revenue streams benefit ecosystem with transparent fee structures
 
 ### Backend Architecture
 

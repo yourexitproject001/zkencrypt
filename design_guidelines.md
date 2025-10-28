@@ -1,4 +1,4 @@
-# ZKEncrypt Network - Design Guidelines
+# ZKEncrypt AI - Design Guidelines
 
 ## Design Approach
 
@@ -68,8 +68,8 @@ Drawing inspiration from leading Web3 and security-focused platforms (Ethereum.o
 
 **Hero Section**:
 - Full-bleed dark background with animated gradient overlay (neon green radial)
-- Large headline with "ZKEncrypt Network" prominently featured
-- Subheadline explaining FHE infrastructure value proposition
+- Large headline with "ZKEncrypt AI" prominently featured
+- Subheadline explaining FHE infrastructure for AI agents with x402 micropayments
 - Dual CTA buttons: Primary (neon green fill) + Secondary (outline with blur backdrop)
 - Animated grid pattern or data encryption visualization in background
 - Suggested height: 85vh desktop, auto-height mobile

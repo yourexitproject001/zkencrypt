@@ -29,7 +29,7 @@ export default function DApp() {
     isCorrectNetwork, 
     connectWallet, 
     disconnectWallet, 
-    switchToBSC 
+    switchToSolana 
   } = useWeb3();
 
   const [plaintext, setPlaintext] = useState('');
@@ -87,9 +87,9 @@ export default function DApp() {
         <nav className="mx-auto max-w-7xl px-6 py-4">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3" data-testid="link-home">
-              <img src={logoImage} alt="ZKEncrypt" className="h-8 w-8" />
-              <span className="text-lg font-bold hidden sm:inline">ZKEncrypt Network</span>
-              <span className="text-lg font-bold sm:hidden">ZKEncrypt</span>
+              <img src={logoImage} alt="ZKEncrypt AI" className="h-8 w-8" />
+              <span className="text-lg font-bold hidden sm:inline">ZKEncrypt AI</span>
+              <span className="text-lg font-bold sm:hidden">ZKEncrypt AI</span>
             </Link>
 
             <div className="flex items-center gap-2 sm:gap-4">
@@ -97,19 +97,19 @@ export default function DApp() {
                 <>
                   {!isCorrectNetwork && (
                     <Button 
-                      onClick={switchToBSC}
+                      onClick={switchToSolana}
                       variant="destructive"
                       size="sm"
                       data-testid="button-switch-network"
                       className="hidden sm:flex"
                     >
                       <AlertCircle className="h-4 w-4 mr-2" />
-                      Switch to BSC
+                      Switch to Solana
                     </Button>
                   )}
                   {!isCorrectNetwork && (
                     <Button 
-                      onClick={switchToBSC}
+                      onClick={switchToSolana}
                       variant="destructive"
                       size="icon"
                       data-testid="button-switch-network-mobile"
@@ -120,7 +120,7 @@ export default function DApp() {
                   )}
                   <Badge variant="outline" className="gap-2 hidden sm:flex" data-testid="badge-network">
                     <Network className="h-3 w-3" />
-                    {chainId === 56 ? 'BSC Mainnet' : `Chain ${chainId}`}
+                    {chainId === 'mainnet-beta' ? 'Solana Mainnet' : `Network: ${chainId || 'Unknown'}`}
                   </Badge>
                   <Button 
                     onClick={disconnectWallet}
@@ -181,9 +181,9 @@ export default function DApp() {
               className="flex flex-col items-center justify-center min-h-[60vh] text-center"
             >
               <Shield className="h-24 w-24 text-primary mb-6" />
-              <h1 className="text-4xl font-bold mb-4">Welcome to ZKEncrypt Network</h1>
+              <h1 className="text-4xl font-bold mb-4">Welcome to ZKEncrypt AI</h1>
               <p className="text-xl text-gray-400 mb-8 max-w-2xl">
-                Connect your MetaMask wallet to access fully homomorphic encryption on BSC Mainnet
+                Connect your Solana wallet to access fully homomorphic encryption with x402 micropayments on Solana
               </p>
               <Button 
                 size="lg" 
@@ -192,7 +192,7 @@ export default function DApp() {
                 data-testid="button-connect-wallet-hero"
               >
                 <Wallet className="h-5 w-5 mr-2" />
-                {isConnecting ? 'Connecting...' : 'Connect MetaMask'}
+                {isConnecting ? 'Connecting...' : 'Connect Wallet'}
               </Button>
             </motion.div>
           ) : !isCorrectNetwork ? (
@@ -205,15 +205,15 @@ export default function DApp() {
               <AlertCircle className="h-24 w-24 text-destructive mb-6" />
               <h1 className="text-4xl font-bold mb-4">Wrong Network</h1>
               <p className="text-xl text-gray-400 mb-8 max-w-2xl">
-                Please switch to BSC Mainnet to use the ZKEncrypt Network DApp
+                Please switch to Solana Mainnet to use the ZKEncrypt AI DApp
               </p>
               <Button 
                 size="lg" 
-                onClick={switchToBSC}
+                onClick={switchToSolana}
                 data-testid="button-switch-network-hero"
               >
                 <Network className="h-5 w-5 mr-2" />
-                Switch to BSC Mainnet
+                Switch to Solana Mainnet
               </Button>
             </motion.div>
           ) : (
@@ -264,7 +264,7 @@ export default function DApp() {
                     <Zap className="h-4 w-4 text-primary" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">0 BNB</div>
+                    <div className="text-2xl font-bold">0 SOL</div>
                     <p className="text-xs text-gray-400">Through optimization</p>
                   </CardContent>
                 </Card>
@@ -285,7 +285,7 @@ export default function DApp() {
                       Encrypt Data
                     </CardTitle>
                     <CardDescription>
-                      Encrypt your data using FHE technology on BSC Mainnet
+                      Encrypt your data using FHE technology with x402 on Solana
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
@@ -391,7 +391,7 @@ export default function DApp() {
                       <div className="flex items-center gap-2">
                         <Badge variant="outline" className="gap-1" data-testid="badge-network-name">
                           <Network className="h-3 w-3" />
-                          BSC Mainnet
+                          Solana Mainnet
                         </Badge>
                       </div>
                     </div>

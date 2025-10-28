@@ -76,9 +76,9 @@
   --chart-4: 30 90% 35%;
   --chart-5: 340 80% 35%;
 
-  --font-sans: Fragment Mono, monospace;
-  --font-serif: Fragment Mono, monospace;
-  --font-mono: Fragment Mono, monospace;
+  --font-sans: Roboto, sans-serif;
+  --font-serif: Roboto, sans-serif;
+  --font-mono: Roboto, sans-serif;
   --radius: .5rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.08);

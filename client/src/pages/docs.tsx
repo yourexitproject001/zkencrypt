@@ -49,9 +49,9 @@ export default function Docs() {
       icon: Book,
       content: (
         <div className="space-y-6">
-          <h1 className="text-3xl sm:text-4xl font-bold break-words">About ZKEncrypt Network</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold break-words">About ZKEncrypt AI</h1>
           <p className="text-base sm:text-lg text-gray-400">
-            ZKEncrypt Network is a revolutionary blockchain infrastructure that brings Fully Homomorphic Encryption (FHE) to decentralized applications on BSC Mainnet.
+            ZKEncrypt AI is a revolutionary FHE infrastructure for AI agents, enabling privacy-preserving computation with x402 micropayments on Solana.
           </p>
           
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">What is FHE?</h2>
@@ -275,7 +275,7 @@ export default function Docs() {
           
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Decentralized Governance Model</h2>
           <p className="text-gray-400">
-            ZKEncrypt Network is governed by its community of token holders through a transparent and inclusive DAO structure.
+            ZKEncrypt AI is governed by its community of token holders through a transparent and inclusive DAO structure.
           </p>
 
           <h2 className="text-xl sm:text-2xl font-semibold mt-8 break-words">Governance Token</h2>
