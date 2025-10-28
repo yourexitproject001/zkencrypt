@@ -26,6 +26,7 @@ import {
   Play
 } from "lucide-react";
 import logoImage from "@assets/Frame 1171274976_1760487531895.png";
+import solanaLogo from "@assets/solana-logo_1761634555055.png";
 
 // Animation variants
 const fadeInUp = {
@@ -91,10 +92,12 @@ export default function Home() {
 
             {/* CTA Button */}
             <div className="hidden md:block">
-              <Button variant="default" className="gap-2" data-testid="button-enter-network">
-                Enter Network
-                <ArrowRight className="h-4 w-4" />
-              </Button>
+              <Link href="/dapp">
+                <Button variant="default" className="gap-2" data-testid="button-enter-network">
+                  Enter Network
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -115,10 +118,12 @@ export default function Home() {
                 <a href="#technology" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-technology">Technology</a>
                 <a href="#use-cases" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-use-cases">Use Cases</a>
                 <a href="#about" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-about">About</a>
-                <Button variant="default" className="w-full gap-2" data-testid="button-mobile-enter-network">
-                  Enter Network
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                <Link href="/dapp">
+                  <Button variant="default" className="w-full gap-2" data-testid="button-mobile-enter-network">
+                    Enter Network
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
               </div>
             </div>
           )}
@@ -424,7 +429,7 @@ export default function Home() {
 
             <motion.div variants={fadeInUp}>
               <Card className="p-6 hover-elevate h-full border-primary/30" data-testid="card-x402-scalability">
-                <Cpu className="h-10 w-10 text-primary mb-4" />
+                <img src={solanaLogo} alt="Solana" className="h-10 w-10 mb-4" />
                 <h3 className="text-lg font-semibold mb-3">Solana Scalability</h3>
                 <p className="text-sm text-gray-400">Built on Solana for 50k+ TPS scalability, enabling high-throughput encrypted operations</p>
               </Card>
@@ -581,10 +586,12 @@ export default function Home() {
               </div>
 
               <div className="mt-6 text-center">
-                <Button variant="outline" className="gap-2 border-primary text-primary" data-testid="button-try-advanced">
-                  <Play className="h-4 w-4" />
-                  Try Advanced Demo
-                </Button>
+                <Link href="/dapp">
+                  <Button variant="outline" className="gap-2 border-primary text-primary" data-testid="button-try-advanced">
+                    <Play className="h-4 w-4" />
+                    Try Advanced Demo
+                  </Button>
+                </Link>
               </div>
             </Card>
           </motion.div>
@@ -655,10 +662,12 @@ export default function Home() {
           <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
             Join the revolution in encrypted computing. Experience the future of AI security with ZKEncrypt AI and x402 micropayments on Solana.
           </p>
-          <Button size="lg" variant="default" className="gap-2 text-lg" data-testid="button-join-network">
-            Join the Network
-            <ArrowRight className="h-5 w-5" />
-          </Button>
+          <Link href="/dapp">
+            <Button size="lg" variant="default" className="gap-2 text-lg" data-testid="button-join-network">
+              Join the Network
+              <ArrowRight className="h-5 w-5" />
+            </Button>
+          </Link>
         </div>
       </section>
 
@@ -734,8 +743,8 @@ const result = await client.compute(
             <div>
               <h3 className="font-semibold mb-4">Resources</h3>
               <ul className="space-y-3 text-gray-400">
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-documentation">Documentation</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-whitepaper">Whitepaper</a></li>
+                <li><a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-documentation">Documentation</a></li>
+                <li><a href="https://explorer.web3privacy.info/project/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-whitepaper">Web3Privacy Now</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-research">Research</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-github-footer">GitHub</a></li>
               </ul>
