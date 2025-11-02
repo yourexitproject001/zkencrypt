@@ -86,7 +86,7 @@ Preferred communication style: Simple, everyday language.
 
 **FHE Endpoints Page (client/src/pages/fhe.tsx):**
 - Comprehensive API documentation for production FHE endpoints
-- Base URL: https://fhe.zkencrypt.ai
+- Base URL: https://zk-labs.network/fhe
 - Authentication guide with API key header format
 - Three main API endpoints with full documentation:
   1. POST /encrypt - Encrypt data using FHE

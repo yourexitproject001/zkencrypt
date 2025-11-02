@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function FHEEndpoints() {
-  const baseUrl = "https://fhe.zkencrypt.ai";
+  const baseUrl = "https://zk-labs.network/fhe";
 
   return (
     <div className="min-h-screen bg-black text-white">
