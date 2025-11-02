@@ -31,6 +31,13 @@ Preferred communication style: Simple, everyday language.
 - Custom color palette defined via CSS variables for consistent theming
 - Typography using Roboto throughout (clean, modern sans-serif)
 - Logo: PNG image (Frame 1171274976_1760487531895.png)
+- Three.js animated background with privacy-themed visual effects:
+  - Rotating grid with neon green accent (#00ff88)
+  - 1000-particle system with additive blending
+  - Network connection lines representing encrypted data flow
+  - Floating hexagonal torus rings symbolizing encryption/security
+  - Graceful fallback to CSS gradient for non-WebGL environments
+  - Proper memory management with full resource disposal on unmount
 
 **State Management:**
 - TanStack Query (React Query) for server state management
