@@ -1,13 +1,35 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 export function ThreeBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [webGLSupported, setWebGLSupported] = useState(true);
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const container = containerRef.current;
+    
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ 
+        antialias: true, 
+        alpha: true,
+        failIfMajorPerformanceCaveat: false
+      });
+    } catch (error) {
+      console.warn('WebGL not supported, skipping 3D background');
+      setWebGLSupported(false);
+      return;
+    }
+
+    const context = renderer.getContext();
+    if (!context) {
+      console.warn('Could not get WebGL context');
+      setWebGLSupported(false);
+      return;
+    }
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       75,
@@ -16,10 +38,6 @@ export function ThreeBackground() {
       1000
     );
     
-    const renderer = new THREE.WebGLRenderer({ 
-      antialias: true, 
-      alpha: true 
-    });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -151,13 +169,29 @@ export function ThreeBackground() {
       cancelAnimationFrame(animationId);
       
       scene.traverse((object) => {
-        if (object instanceof THREE.Mesh) {
-          object.geometry.dispose();
-          if (object.material instanceof THREE.Material) {
-            object.material.dispose();
+        if (object instanceof THREE.Mesh || 
+            object instanceof THREE.Points || 
+            object instanceof THREE.LineSegments ||
+            object instanceof THREE.GridHelper) {
+          if (object.geometry) {
+            object.geometry.dispose();
+          }
+          if (object.material) {
+            if (Array.isArray(object.material)) {
+              object.material.forEach(material => material.dispose());
+            } else if (object.material instanceof THREE.Material) {
+              object.material.dispose();
+            }
           }
         }
       });
+      
+      particlesGeometry.dispose();
+      particlesMaterial.dispose();
+      lineGeometry.dispose();
+      lineMaterial.dispose();
+      hexGeometry.dispose();
+      hexMaterial.dispose();
       
       renderer.dispose();
       
@@ -166,6 +200,15 @@ export function ThreeBackground() {
       }
     };
   }, []);
+
+  if (!webGLSupported) {
+    return (
+      <div
+        className="fixed inset-0 -z-10 pointer-events-none bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950"
+        style={{ opacity: 0.4 }}
+      />
+    );
+  }
 
   return (
     <div
