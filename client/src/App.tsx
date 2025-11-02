@@ -8,6 +8,7 @@ import { ThreeBackground } from "@/components/ThreeBackground";
 import Home from "@/pages/home";
 import DApp from "@/pages/dapp";
 import Docs from "@/pages/docs";
+import FHEEndpoints from "@/pages/fhe";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/" component={Home}/>
       <Route path="/dapp" component={DApp}/>
       <Route path="/docs" component={Docs}/>
+      <Route path="/fhe" component={FHEEndpoints}/>
       <Route component={NotFound} />
     </Switch>
   );
