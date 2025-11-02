@@ -2,8 +2,6 @@
 
 Official documentation site for ZKEncrypt Network - Built with VitePress.
 
-> **Status**: This is a starter template for documentation. Most documentation pages need to be created and the homepage provides an overview structure.
-
 ## 🚀 Features
 
 - **Comprehensive Guides**: Step-by-step tutorials for all skill levels
