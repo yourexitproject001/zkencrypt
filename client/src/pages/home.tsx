@@ -746,7 +746,7 @@ const result = await client.compute(
                 <li><a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-documentation">Documentation</a></li>
                 <li><a href="https://explorer.web3privacy.info/project/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-whitepaper">Web3Privacy Now</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-research">Research</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-github-footer">GitHub</a></li>
+                <li><a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-github-footer">GitHub</a></li>
               </ul>
             </div>
 
