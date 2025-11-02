@@ -84,6 +84,22 @@ Preferred communication style: Simple, everyday language.
 - Mobile-first responsive design with breakwords and flexible layouts
 - Unified Connect Wallet button in navbar (responsive: "Connect Wallet" on desktop, "Connect" on mobile)
 
+**FHE Endpoints Page (client/src/pages/fhe.tsx):**
+- Comprehensive API documentation for production FHE endpoints
+- Base URL: https://fhe.zkencrypt.ai
+- Authentication guide with API key header format
+- Three main API endpoints with full documentation:
+  1. POST /encrypt - Encrypt data using FHE
+  2. POST /decrypt - Decrypt FHE-encrypted data
+  3. POST /compute - Perform homomorphic operations (add, sub, mul, div, eq, lt, gt, lte, gte, and, or, xor)
+- Supported encryption types (euint8, euint16, euint32, euint64, ebool)
+- Request/response examples with code snippets
+- Rate limiting tiers (Free: 1K req/day, Pro: 100K req/day, Enterprise: Unlimited)
+- Error code documentation (400, 401, 429, 500)
+- Mobile-responsive design with tabs for each endpoint
+- Links to DApp, SDK, and examples in footer CTA section
+- Accessible via /fhe route and footer Resources link
+
 ### Backend Architecture
 
 **Server Framework:**
