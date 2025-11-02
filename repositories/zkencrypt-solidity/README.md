@@ -2,14 +2,18 @@
 
 Solidity smart contract library for ZKEncrypt Network - Build privacy-preserving decentralized applications with Fully Homomorphic Encryption (FHE).
 
-## 🚀 Features
+> **Status**: This is a starter template library with mock FHE operations. Production implementation requires integration with actual FHE coprocessors or precompiles.
 
-- **FHE Operations**: Perform computations on encrypted data on-chain
-- **Confidential ERC20**: Privacy-preserving token standard
-- **Private Auctions**: Sealed-bid auctions with encrypted bids
-- **Encrypted Voting**: Privacy-preserving DAO governance
-- **Confidential DeFi**: Build private lending, swaps, and more
-- **Access Control**: Fine-grained encrypted data access management
+## 🚀 Features (Planned)
+
+> **Note**: This library provides mock FHE operations. Production use requires actual FHE coprocessor integration.
+
+- **FHE Operations**: Mock homomorphic operations provided, needs real FHE backend
+- **Confidential ERC20**: Base contract structure in place, needs FHE integration
+- **Private Auctions**: Planned, not yet implemented
+- **Encrypted Voting**: Planned, not yet implemented
+- **Confidential DeFi**: Planned, not yet implemented
+- **Access Control**: Planned, not yet implemented
 
 ## 📦 Installation
 

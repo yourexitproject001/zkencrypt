@@ -2,6 +2,8 @@
 
 Command-line interface for ZKEncrypt Network - Manage your FHE operations, payments, and more from the terminal.
 
+> **Status**: This is a starter template CLI with command structure and documentation. Command implementations need to be completed before use.
+
 ## 🚀 Installation
 
 ### NPM
