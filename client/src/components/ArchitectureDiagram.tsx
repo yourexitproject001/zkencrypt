@@ -1,88 +1,94 @@
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import { Button } from "@/components/ui/button";
 import { ZoomIn, ZoomOut, Maximize2 } from "lucide-react";
-import { SiSolana, SiEthereum, SiPolygon } from "react-icons/si";
 
-interface Layer {
+interface Box {
   id: number;
-  title: string;
-  description: string;
-  color: string;
-  components?: Array<{
-    name: string;
-    icon?: any;
-    color?: string;
-  }>;
+  name: string;
+  subtitle?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
-const architectureLayers: Layer[] = [
-  {
-    id: 1,
-    title: "Layer 1: Privacy Mixer Frontend",
-    description: "Multi-chain wallet interfaces for privacy-preserving transactions",
-    color: "#8b5cf6",
-    components: [
-      { name: "Solana", icon: SiSolana, color: "#14F195" },
-      { name: "Ethereum", icon: SiEthereum, color: "#627EEA" },
-      { name: "Polygon", icon: SiPolygon, color: "#8247E5" },
-      { name: "Arbitrum", color: "#28A0F0" },
-    ],
-  },
-  {
-    id: 2,
-    title: "Layer 2: Zero-Knowledge Proof Engine",
-    description: "Privacy guarantees using ZK-SNARKs and ring signatures",
-    color: "#3b82f6",
-    components: [
-      { name: "ZK-SNARKs" },
-      { name: "Ring Signatures" },
-      { name: "Merkle Trees" },
-      { name: "Commitment Schemes" },
-    ],
-  },
-  {
-    id: 3,
-    title: "Layer 3: Cross-Chain Bridge Layer",
-    description: "Secure asset transfers across multiple blockchain networks",
-    color: "#06b6d4",
-    components: [
-      { name: "Wormhole" },
-      { name: "LayerZero" },
-      { name: "Axelar" },
-      { name: "Router Protocol" },
-    ],
-  },
-  {
-    id: 4,
-    title: "Layer 4: FHE Computation Layer",
-    description: "Fully Homomorphic Encryption for private AI computations",
-    color: "#10b981",
-    components: [
-      { name: "AES-256-GCM" },
-      { name: "FHE Engine (Future)" },
-      { name: "x402 Payments" },
-      { name: "AI Oracle" },
-    ],
-  },
+const flowBoxes: Box[] = [
+  // Row 1 - Wallet inputs (left side)
+  { id: 1, name: "Solana Wallet", subtitle: "SPL Tokens", x: 50, y: 80, width: 160, height: 90 },
+  { id: 2, name: "Ethereum Wallet", subtitle: "ERC-20", x: 50, y: 200, width: 160, height: 90 },
+  { id: 3, name: "Polygon Wallet", subtitle: "MATIC", x: 50, y: 320, width: 160, height: 90 },
+  
+  // Row 2 - Processing center
+  { id: 4, name: "Privacy Mixer\nFrontend", x: 280, y: 100, width: 180, height: 100 },
+  { id: 5, name: "Message\nRouter", x: 280, y: 240, width: 140, height: 80 },
+  
+  // Row 3 - Encryption layer (left-center)
+  { id: 6, name: "Encrypt Message by\nApplying ZK-Proof", x: 70, y: 460, width: 200, height: 100 },
+  { id: 7, name: "AES-256-GCM\nEncryption", x: 70, y: 600, width: 160, height: 90 },
+  
+  // Row 4 - Bridge layer (center-right)
+  { id: 8, name: "ZK-SNARKs\nProof Engine", x: 500, y: 100, width: 170, height: 100 },
+  { id: 9, name: "Cross-Chain\nBridge", x: 480, y: 240, width: 160, height: 90 },
+  { id: 10, name: "Wormhole", subtitle: "Bridge Protocol", x: 480, y: 360, width: 140, height: 80 },
+  
+  // Row 5 - Payment & execution (right side)
+  { id: 11, name: "X402 Protocol", subtitle: "Micropayments", x: 720, y: 80, width: 160, height: 100 },
+  { id: 12, name: "Payment\nExecution", x: 720, y: 220, width: 140, height: 90 },
+  
+  // Row 6 - Final output (bottom center)
+  { id: 13, name: "Transaction\nExecuted", x: 380, y: 520, width: 200, height: 100 },
+  { id: 14, name: "FHE Computation\nLayer", x: 380, y: 660, width: 180, height: 90 },
+];
+
+const connections = [
+  // Wallets to Frontend
+  { from: 1, to: 4 },
+  { from: 2, to: 4 },
+  { from: 3, to: 5 },
+  
+  // Frontend to processing
+  { from: 4, to: 5 },
+  { from: 4, to: 8 },
+  
+  // Message router flows
+  { from: 5, to: 6 },
+  { from: 5, to: 9 },
+  
+  // Encryption flow
+  { from: 6, to: 7 },
+  { from: 6, to: 13 },
+  
+  // ZK and Bridge
+  { from: 8, to: 9 },
+  { from: 9, to: 10 },
+  { from: 9, to: 13 },
+  
+  // Payment flow
+  { from: 8, to: 11 },
+  { from: 11, to: 12 },
+  { from: 12, to: 13 },
+  
+  // Final execution
+  { from: 10, to: 13 },
+  { from: 13, to: 14 },
 ];
 
 interface ZoomableArchitectureDiagramProps {
-  activeLayer?: number;
+  activeBox?: number;
 }
 
-export function ZoomableArchitectureDiagram({ activeLayer }: ZoomableArchitectureDiagramProps) {
-  const svgWidth = 1200;
-  const svgHeight = 1600;
-  const layerHeight = 300;
-  const layerSpacing = 100;
-  const startY = 50;
+export function ZoomableArchitectureDiagram({ activeBox }: ZoomableArchitectureDiagramProps) {
+  const svgWidth = 950;
+  const svgHeight = 850;
+
+  const getBoxById = (id: number) => flowBoxes.find(b => b.id === id);
 
   return (
-    <div className="relative w-full h-[600px] bg-gradient-to-br from-gray-900 via-black to-gray-900 rounded-lg border border-gray-800 overflow-hidden">
+    <div className="relative w-full h-[750px] bg-gradient-to-br from-zinc-900 via-black to-zinc-900 rounded-lg border border-green-500/30 overflow-hidden shadow-xl shadow-green-500/10">
       <TransformWrapper
-        initialScale={1}
+        initialScale={0.9}
         minScale={0.5}
-        maxScale={3}
+        maxScale={2.5}
         centerOnInit
         wheel={{ step: 0.1 }}
         doubleClick={{ disabled: false }}
@@ -96,7 +102,7 @@ export function ZoomableArchitectureDiagram({ activeLayer }: ZoomableArchitectur
                 onClick={() => zoomIn()}
                 size="icon"
                 variant="outline"
-                className="bg-black/80 border-green-500/30 hover:bg-green-500/20 hover:border-green-500"
+                className="bg-black/80 border-green-500/50 hover:bg-green-500/20 hover:border-green-400"
                 data-testid="button-zoom-in"
               >
                 <ZoomIn className="h-4 w-4 text-green-400" />
@@ -105,7 +111,7 @@ export function ZoomableArchitectureDiagram({ activeLayer }: ZoomableArchitectur
                 onClick={() => zoomOut()}
                 size="icon"
                 variant="outline"
-                className="bg-black/80 border-green-500/30 hover:bg-green-500/20 hover:border-green-500"
+                className="bg-black/80 border-green-500/50 hover:bg-green-500/20 hover:border-green-400"
                 data-testid="button-zoom-out"
               >
                 <ZoomOut className="h-4 w-4 text-green-400" />
@@ -114,7 +120,7 @@ export function ZoomableArchitectureDiagram({ activeLayer }: ZoomableArchitectur
                 onClick={() => resetTransform()}
                 size="icon"
                 variant="outline"
-                className="bg-black/80 border-green-500/30 hover:bg-green-500/20 hover:border-green-500"
+                className="bg-black/80 border-green-500/50 hover:bg-green-500/20 hover:border-green-400"
                 data-testid="button-zoom-reset"
               >
                 <Maximize2 className="h-4 w-4 text-green-400" />
@@ -122,10 +128,10 @@ export function ZoomableArchitectureDiagram({ activeLayer }: ZoomableArchitectur
             </div>
 
             {/* Instructions */}
-            <div className="absolute bottom-4 left-4 z-10 bg-black/80 border border-green-500/30 rounded-lg px-4 py-2">
+            <div className="absolute bottom-4 left-4 z-10 bg-black/90 border border-green-500/30 rounded-lg px-4 py-2">
               <p className="text-xs text-gray-400">
-                <span className="text-green-400 font-semibold">Zoom:</span> Mouse wheel or buttons • 
-                <span className="text-green-400 font-semibold ml-2">Pan:</span> Click and drag
+                <span className="text-green-400 font-semibold">Zoom:</span> Mouse wheel • 
+                <span className="text-green-400 font-semibold ml-2">Pan:</span> Drag
               </p>
             </div>
 
@@ -141,156 +147,149 @@ export function ZoomableArchitectureDiagram({ activeLayer }: ZoomableArchitectur
                 className="cursor-move"
               >
                 <defs>
-                  {/* Gradient definitions */}
-                  {architectureLayers.map((layer) => (
-                    <linearGradient
-                      key={`gradient-${layer.id}`}
-                      id={`gradient-${layer.id}`}
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="0%"
-                    >
-                      <stop offset="0%" stopColor={layer.color} stopOpacity="0.3" />
-                      <stop offset="100%" stopColor={layer.color} stopOpacity="0.1" />
-                    </linearGradient>
-                  ))}
+                  {/* Glow filter */}
+                  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                    <feMerge>
+                      <feMergeNode in="coloredBlur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
 
-                  {/* Arrow marker */}
+                  {/* Arrow markers */}
                   <marker
-                    id="arrowhead"
-                    markerWidth="10"
-                    markerHeight="10"
-                    refX="9"
+                    id="arrow-normal"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="7"
                     refY="3"
                     orient="auto"
-                    markerUnits="strokeWidth"
+                  >
+                    <path d="M0,0 L0,6 L8,3 z" fill="#4a5568" />
+                  </marker>
+                  
+                  <marker
+                    id="arrow-active"
+                    markerWidth="10"
+                    markerHeight="10"
+                    refX="8"
+                    refY="3"
+                    orient="auto"
                   >
                     <path d="M0,0 L0,6 L9,3 z" fill="#10b981" />
                   </marker>
                 </defs>
 
-                {/* Draw layers */}
-                {architectureLayers.map((layer, index) => {
-                  const y = startY + index * (layerHeight + layerSpacing);
-                  const isActive = activeLayer === layer.id;
+                {/* Title */}
+                <text
+                  x={svgWidth / 2}
+                  y="35"
+                  fill="#10b981"
+                  fontSize="32"
+                  fontWeight="bold"
+                  textAnchor="middle"
+                  className="select-none"
+                  style={{ filter: "url(#glow)" }}
+                >
+                  ZKEncrypt Privacy Mixer
+                </text>
+                <text
+                  x={svgWidth / 2}
+                  y="58"
+                  fill="#AAAAAA"
+                  fontSize="14"
+                  textAnchor="middle"
+                  className="select-none"
+                >
+                  Multi-chain Privacy Flow with Zero-Knowledge Proofs
+                </text>
+
+                {/* Draw connection lines */}
+                {connections.map((conn, idx) => {
+                  const fromBox = getBoxById(conn.from);
+                  const toBox = getBoxById(conn.to);
+                  
+                  if (!fromBox || !toBox) return null;
+
+                  // Calculate connection points (center of boxes)
+                  const fromX = fromBox.x + fromBox.width / 2;
+                  const fromY = fromBox.y + fromBox.height / 2;
+                  const toX = toBox.x + toBox.width / 2;
+                  const toY = toBox.y + toBox.height / 2;
+
+                  const isActive = activeBox === fromBox.id || activeBox === toBox.id;
+
+                  // Create curved path for more natural flow
+                  const midX = (fromX + toX) / 2;
+                  const midY = (fromY + toY) / 2;
+                  
+                  return (
+                    <path
+                      key={`conn-${idx}`}
+                      d={`M ${fromX} ${fromY} Q ${midX} ${midY} ${toX} ${toY}`}
+                      fill="none"
+                      stroke={isActive ? "#10b981" : "#4a5568"}
+                      strokeWidth={isActive ? 2.5 : 1.5}
+                      strokeDasharray="6,4"
+                      markerEnd={isActive ? "url(#arrow-active)" : "url(#arrow-normal)"}
+                      opacity={isActive ? 1 : 0.4}
+                      className="transition-all duration-300"
+                    />
+                  );
+                })}
+
+                {/* Draw boxes */}
+                {flowBoxes.map((box) => {
+                  const isActive = activeBox === box.id;
 
                   return (
-                    <g key={layer.id}>
-                      {/* Connection arrow to next layer */}
-                      {index < architectureLayers.length - 1 && (
-                        <line
-                          x1={svgWidth / 2}
-                          y1={y + layerHeight}
-                          x2={svgWidth / 2}
-                          y2={y + layerHeight + layerSpacing}
-                          stroke="#10b981"
-                          strokeWidth="3"
-                          markerEnd="url(#arrowhead)"
-                          opacity={isActive ? 1 : 0.5}
-                        />
-                      )}
-
-                      {/* Layer container */}
+                    <g key={box.id}>
+                      {/* Box background with gradient */}
                       <rect
-                        x="100"
-                        y={y}
-                        width={svgWidth - 200}
-                        height={layerHeight}
-                        fill={`url(#gradient-${layer.id})`}
-                        stroke={isActive ? "#10b981" : layer.color}
-                        strokeWidth={isActive ? 4 : 2}
-                        rx="12"
-                        opacity={isActive ? 1 : 0.8}
+                        x={box.x}
+                        y={box.y}
+                        width={box.width}
+                        height={box.height}
+                        fill="rgba(20, 20, 20, 0.95)"
+                        stroke={isActive ? "#10b981" : "#555555"}
+                        strokeWidth={isActive ? 2.5 : 1.5}
+                        rx="10"
                         className="transition-all duration-300"
+                        style={isActive ? { filter: "url(#glow)" } : {}}
                       />
 
-                      {/* Layer title */}
-                      <text
-                        x="120"
-                        y={y + 40}
-                        fill="#fff"
-                        fontSize="24"
-                        fontWeight="bold"
-                        className="select-none"
-                      >
-                        {layer.title}
-                      </text>
+                      {/* Box name - handle multi-line */}
+                      {box.name.split('\n').map((line, lineIdx) => (
+                        <text
+                          key={`name-${box.id}-${lineIdx}`}
+                          x={box.x + box.width / 2}
+                          y={box.y + (box.subtitle ? 35 : 45) + lineIdx * 18}
+                          fill={isActive ? "#10b981" : "#FFFFFF"}
+                          fontSize="14"
+                          fontWeight="600"
+                          textAnchor="middle"
+                          className="select-none"
+                        >
+                          {line}
+                        </text>
+                      ))}
 
-                      {/* Layer description */}
-                      <text
-                        x="120"
-                        y={y + 70}
-                        fill="#9ca3af"
-                        fontSize="16"
-                        className="select-none"
-                      >
-                        {layer.description}
-                      </text>
-
-                      {/* Components */}
-                      {layer.components && (
-                        <g>
-                          {layer.components.map((component, compIndex) => {
-                            const componentX = 120 + compIndex * 240;
-                            const componentY = y + 110;
-
-                            return (
-                              <g key={component.name}>
-                                {/* Component box */}
-                                <rect
-                                  x={componentX}
-                                  y={componentY}
-                                  width="220"
-                                  height="140"
-                                  fill="rgba(0,0,0,0.6)"
-                                  stroke={component.color || layer.color}
-                                  strokeWidth="2"
-                                  rx="8"
-                                />
-
-                                {/* Component name */}
-                                <text
-                                  x={componentX + 110}
-                                  y={componentY + 80}
-                                  fill={component.color || "#10b981"}
-                                  fontSize="18"
-                                  fontWeight="600"
-                                  textAnchor="middle"
-                                  className="select-none"
-                                >
-                                  {component.name}
-                                </text>
-
-                                {/* Icon placeholder circle */}
-                                <circle
-                                  cx={componentX + 110}
-                                  cy={componentY + 40}
-                                  r="20"
-                                  fill={component.color || layer.color}
-                                  opacity="0.3"
-                                />
-                              </g>
-                            );
-                          })}
-                        </g>
+                      {/* Subtitle */}
+                      {box.subtitle && (
+                        <text
+                          x={box.x + box.width / 2}
+                          y={box.y + box.height - 20}
+                          fill="#888888"
+                          fontSize="11"
+                          textAnchor="middle"
+                          className="select-none"
+                        >
+                          {box.subtitle}
+                        </text>
                       )}
                     </g>
                   );
                 })}
-
-                {/* Title at top */}
-                <text
-                  x={svgWidth / 2}
-                  y="30"
-                  fill="#10b981"
-                  fontSize="28"
-                  fontWeight="bold"
-                  textAnchor="middle"
-                  className="select-none"
-                >
-                  ZKEncrypt Privacy Mixer Architecture
-                </text>
               </svg>
             </TransformComponent>
           </>
