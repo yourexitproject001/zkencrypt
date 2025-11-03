@@ -114,6 +114,22 @@ Preferred communication style: Simple, everyday language.
 - Links to DApp, SDK, and examples in footer CTA section
 - Accessible via /fhe route and footer Resources link
 
+**Privacy Mixer Architecture Page (client/src/pages/mixer.tsx):**
+- Visual interactive diagram of Privacy Mixer architecture
+- Four-layer architecture visualization:
+  1. Frontend Layer: Multichain wallet support (Solana, Ethereum, Polygon, Arbitrum)
+  2. Orchestration Layer: ZK Circuit, FHE Service, x402 Payments
+  3. Bridge Layer: Wormhole, LayerZero, Axelar, Chainlink CCIP
+  4. Destination Layer: 8 supported chains at launch
+- Animated flow simulation showing transaction path through all layers
+- Performance metrics display (<5s proofs, <10m transfers, 99%+ success rate)
+- Interactive hover effects on all components
+- Framer Motion animations for smooth transitions
+- Gradient color-coded components matching tech stack
+- Mobile-responsive grid layouts
+- CTA buttons for documentation and beta waitlist
+- Accessible via /mixer route and navigation menu
+
 ### Backend Architecture
 
 **Server Framework:**

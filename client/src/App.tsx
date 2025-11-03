@@ -9,6 +9,7 @@ import Home from "@/pages/home";
 import DApp from "@/pages/dapp";
 import Docs from "@/pages/docs";
 import FHEEndpoints from "@/pages/fhe";
+import PrivacyMixer from "@/pages/mixer";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/dapp" component={DApp}/>
       <Route path="/docs" component={Docs}/>
       <Route path="/fhe" component={FHEEndpoints}/>
+      <Route path="/mixer" component={PrivacyMixer}/>
       <Route component={NotFound} />
     </Switch>
   );
