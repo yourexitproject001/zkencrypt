@@ -21,7 +21,7 @@ export default function FHEEndpoints() {
             FHE API Endpoints
           </h1>
           <p className="text-lg text-gray-400 break-words">
-            Production-ready Fully Homomorphic Encryption endpoints for privacy-preserving computation on Solana.
+            AES-256-GCM authenticated encryption API mockup. This is NOT true FHE - it's a production-ready encryption service designed to be replaced with actual FHE libraries (TFHE-rs, Microsoft SEAL, Sunscreen FHE).
           </p>
         </div>
 
@@ -49,21 +49,18 @@ export default function FHEEndpoints() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-gray-400 break-words">
-                All API requests require an API key in the Authorization header.
+                All API requests require an API key in the X-API-Key header.
               </p>
               <div className="bg-zinc-800 p-4 rounded">
                 <code className="text-sm" data-testid="text-auth-header">
-                  Authorization: Bearer YOUR_API_KEY
+                  X-API-Key: YOUR_API_KEY
                 </code>
               </div>
-              <p className="text-sm text-gray-500 break-words">
-                Get your API key from the{" "}
-                <Link href="/dapp">
-                  <span className="text-primary hover:underline cursor-pointer" data-testid="link-dapp">
-                    DApp dashboard
-                  </span>
-                </Link>
-              </p>
+              <div className="bg-amber-900/20 border border-amber-600/30 p-3 rounded">
+                <p className="text-xs text-amber-500 break-words">
+                  ⚠️ Demo Mode: For demonstration purposes, any non-empty API key is accepted. Production deployments must implement proper API key validation and rate limiting.
+                </p>
+              </div>
             </CardContent>
           </Card>
         </div>
@@ -80,16 +77,20 @@ export default function FHEEndpoints() {
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl break-words">POST /encrypt</CardTitle>
                 <CardDescription className="break-words">
-                  Encrypt data using Fully Homomorphic Encryption
+                  Encrypt data using AES-256-GCM authenticated encryption
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
+                <div className="bg-amber-900/20 border border-amber-600/30 p-3 rounded mb-4">
+                  <p className="text-xs text-amber-500 break-words">
+                    ⚠️ NOT TRUE FHE: This endpoint uses symmetric AES-256-GCM encryption, not homomorphic encryption. It's a production-ready mockup designed for replacement with actual FHE libraries.
+                  </p>
+                </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-semibold mb-2 break-words">Request Body</h3>
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
 {`{
   "data": "Sensitive information",
-  "publicKey": "YOUR_PUBLIC_KEY",
   "encryptionType": "euint32"
 }`}
                   </pre>
@@ -100,10 +101,31 @@ export default function FHEEndpoints() {
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
 {`{
   "success": true,
-  "ciphertext": "0x1a2b3c4d...",
-  "encryptionType": "euint32",
-  "timestamp": 1704067200000
+  "result": {
+    "ciphertext": "a1b2c3d4...",
+    "encryptionType": "euint32",
+    "iv": "1234567890abcdef...",
+    "authTag": "fedcba0987654321...",
+    "keyId": "fhe_1730608123_abc123..."
+  },
+  "note": "Data encrypted using AES-256-GCM..."
 }`}
+                  </pre>
+                  <p className="text-xs text-gray-500 mt-2 break-words">
+                    Note: You must save the entire response object (ciphertext, iv, authTag, keyId) to decrypt the data later.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-base sm:text-lg font-semibold mb-2 break-words">Example Request</h3>
+                  <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
+{`curl -X POST ${baseUrl}/encrypt \\
+  -H "Content-Type: application/json" \\
+  -H "X-API-Key: your-api-key" \\
+  -d '{
+    "data": "Secret message",
+    "encryptionType": "euint32"
+  }'`}
                   </pre>
                 </div>
 
@@ -114,17 +136,18 @@ export default function FHEEndpoints() {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_API_KEY'
+    'X-API-Key': 'YOUR_API_KEY'
   },
   body: JSON.stringify({
     data: 'Sensitive information',
-    publicKey: 'YOUR_PUBLIC_KEY',
     encryptionType: 'euint32'
   })
 });
 
-const result = await response.json();
-console.log(result.ciphertext);`}
+const { result } = await response.json();
+// Save the entire result object for decryption
+console.log(result.ciphertext);
+console.log(result.keyId);`}
                   </pre>
                 </div>
               </CardContent>
@@ -136,17 +159,23 @@ console.log(result.ciphertext);`}
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl break-words">POST /decrypt</CardTitle>
                 <CardDescription className="break-words">
-                  Decrypt FHE-encrypted data using your private key
+                  Decrypt AES-256-GCM encrypted data using server-side key derivation
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
+                <div className="bg-amber-900/20 border border-amber-600/30 p-3 rounded mb-4">
+                  <p className="text-xs text-amber-500 break-words">
+                    ⚠️ Requires all metadata from encryption: You must provide ciphertext, iv, authTag, and keyId from the encrypt response.
+                  </p>
+                </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-semibold mb-2 break-words">Request Body</h3>
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
 {`{
-  "ciphertext": "0x1a2b3c4d...",
-  "privateKey": "YOUR_PRIVATE_KEY",
-  "encryptionType": "euint32"
+  "ciphertext": "a1b2c3d4...",
+  "iv": "1234567890abcdef...",
+  "authTag": "fedcba0987654321...",
+  "keyId": "fhe_1730608123_abc123..."
 }`}
                   </pre>
                 </div>
@@ -156,8 +185,7 @@ console.log(result.ciphertext);`}
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
 {`{
   "success": true,
-  "data": "Sensitive information",
-  "timestamp": 1704067200000
+  "plaintext": "Sensitive information"
 }`}
                   </pre>
                 </div>
@@ -169,17 +197,18 @@ console.log(result.ciphertext);`}
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_API_KEY'
+    'X-API-Key': 'YOUR_API_KEY'
   },
   body: JSON.stringify({
-    ciphertext: '0x1a2b3c4d...',
-    privateKey: 'YOUR_PRIVATE_KEY',
-    encryptionType: 'euint32'
+    ciphertext: encryptResult.ciphertext,
+    iv: encryptResult.iv,
+    authTag: encryptResult.authTag,
+    keyId: encryptResult.keyId
   })
 });
 
-const result = await response.json();
-console.log(result.data);`}
+const { plaintext } = await response.json();
+console.log(plaintext);`}
                   </pre>
                 </div>
               </CardContent>
@@ -191,21 +220,32 @@ console.log(result.data);`}
               <CardHeader>
                 <CardTitle className="text-xl sm:text-2xl break-words">POST /compute</CardTitle>
                 <CardDescription className="break-words">
-                  Perform homomorphic operations on encrypted data
+                  Perform operations on encrypted data (DEMO: decrypts server-side, NOT true homomorphic computation)
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
+                <div className="bg-red-900/20 border border-red-600/30 p-3 rounded mb-4">
+                  <p className="text-xs text-red-400 break-words">
+                    ⚠️ NOT HOMOMORPHIC: This endpoint decrypts data, computes in plaintext, and re-encrypts. True FHE would compute directly on ciphertext without decryption. This is a mockup for demonstration purposes only.
+                  </p>
+                </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-semibold mb-2 break-words">Request Body</h3>
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
 {`{
   "operation": "add",
-  "operands": [
-    "0x1a2b3c4d...",
-    "0x5e6f7g8h..."
-  ],
-  "publicKey": "YOUR_PUBLIC_KEY",
-  "encryptionType": "euint32"
+  "operand1": {
+    "ciphertext": "...",
+    "iv": "...",
+    "authTag": "...",
+    "keyId": "..."
+  },
+  "operand2": {
+    "ciphertext": "...",
+    "iv": "...",
+    "authTag": "...",
+    "keyId": "..."
+  }
 }`}
                   </pre>
                 </div>
@@ -226,32 +266,43 @@ console.log(result.data);`}
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
 {`{
   "success": true,
-  "result": "0x9i0j1k2l...",
+  "result": {
+    "ciphertext": "...",
+    "iv": "...",
+    "authTag": "...",
+    "keyId": "..."
+  },
   "operation": "add",
-  "timestamp": 1704067200000
+  "note": "This is a mockup. Real FHE computes on encrypted data without decryption."
 }`}
                   </pre>
+                  <p className="text-xs text-gray-500 mt-2 break-words">
+                    Note: The result is re-encrypted after server-side plaintext computation. This is NOT true homomorphic encryption.
+                  </p>
                 </div>
 
                 <div>
                   <h3 className="text-base sm:text-lg font-semibold mb-2 break-words">Code Example</h3>
                   <pre className="bg-zinc-800 p-4 rounded overflow-x-auto text-sm">
-{`const response = await fetch('${baseUrl}/compute', {
+{`// IMPORTANT: This decrypts on server, computes in plaintext,
+// then re-encrypts. NOT true homomorphic computation!
+
+const response = await fetch('${baseUrl}/compute', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': 'Bearer YOUR_API_KEY'
+    'X-API-Key': 'YOUR_API_KEY'
   },
   body: JSON.stringify({
     operation: 'add',
-    operands: ['0x1a2b3c4d...', '0x5e6f7g8h...'],
-    publicKey: 'YOUR_PUBLIC_KEY',
-    encryptionType: 'euint32'
+    operand1: encryptedValue1, // Full encryption metadata
+    operand2: encryptedValue2  // Full encryption metadata
   })
 });
 
-const result = await response.json();
-console.log(result.result);`}
+const { result } = await response.json();
+// Result is re-encrypted, requires decryption to read
+console.log(result.ciphertext);`}
                   </pre>
                 </div>
               </CardContent>

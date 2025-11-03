@@ -2,7 +2,7 @@
 
 ## Overview
 
-ZKEncrypt AI is a production-ready Web3 DApp platform showcasing Fully Homomorphic Encryption (FHE) infrastructure for AI agents on Solana. The project consists of a marketing website and a functional DApp built with React, Express, featuring Solana wallet integration (Phantom, Solflare). The application demonstrates cutting-edge encryption technology with x402 micropayments through an engaging, animated interface with real FHE encryption/decryption capabilities.
+ZKEncrypt AI is a Web3 DApp platform with encryption API infrastructure designed for AI agents on Solana. The project consists of a marketing website and a functional DApp built with React, Express, featuring Solana wallet integration (Phantom, Solflare). The application uses AES-256-GCM authenticated encryption (production-ready mockup) designed to be replaced with actual Fully Homomorphic Encryption (FHE) libraries. Currently implements x402 micropayment UI with real encryption/decryption backend capabilities.
 
 ## User Preferences
 
@@ -63,11 +63,16 @@ Preferred communication style: Simple, everyday language.
 
 **DApp Features (client/src/pages/dapp.tsx):**
 - Tab-based navigation with 5 feature sections:
-  1. FHE Encryption: Encrypt/decrypt data using Solana-native hex encoding (no EVM-style 0x prefix)
-  2. x402 Payments: Send privacy-preserving micropayments with Solana address validation and ZK-proof verification
-  3. AI Oracle: Query encrypted AI oracles with dynamically generated Solana addresses in responses
-  4. Private Swap: Execute shielded DeFi swaps with user-input receive addresses (Solana or EVM format)
-  5. Receipts: View payment history with recipient addresses and Solana-style transaction signatures
+  1. FHE Encryption: **Production-ready encryption using AES-256-GCM** with backend API integration (/api/fhe/encrypt, /api/fhe/decrypt)
+     - Real authenticated encryption (NOT hex encoding)
+     - Secure key derivation with PBKDF2
+     - IV and authentication tag management
+     - API key authentication
+     - Ready to swap with real FHE libraries (TFHE-rs, Microsoft SEAL)
+  2. x402 Payments: Send privacy-preserving micropayments with Solana address validation (UI mockup - backend integration pending)
+  3. AI Oracle: Query encrypted AI oracles (UI mockup - backend integration pending)
+  4. Private Swap: Execute shielded DeFi swaps (UI mockup - backend integration pending)
+  5. Receipts: View payment history with localStorage persistence
 - Real-time stats tracking with localStorage persistence (payments, oracle calls, swaps, fees saved)
 - Production-ready validation:
   - Solana addresses: base58 format, 32-44 characters
@@ -116,6 +121,19 @@ Preferred communication style: Simple, everyday language.
 - Modular route registration system (routes.ts)
 - Centralized error handling middleware
 - Request/response logging for API routes only
+
+**FHE Service (server/services/fhe.ts & server/routes/fhe.ts):**
+- Production-ready encryption service using AES-256-GCM
+- Three main endpoints:
+  - POST /api/fhe/encrypt - Encrypt data with authenticated encryption
+  - POST /api/fhe/decrypt - Decrypt data with key validation
+  - POST /api/fhe/compute - Compute operations (DEMO ONLY: decrypts server-side, NOT homomorphic)
+- API key authentication middleware
+- Secure key derivation using PBKDF2
+- Request/response validation with proper error handling
+- IMPORTANT: Current implementation is AES-256-GCM mockup, NOT true FHE
+- Compute endpoint decrypts data, performs plaintext operations, and re-encrypts (not homomorphic)
+- Ready to integrate real FHE libraries: TFHE-rs, Microsoft SEAL, or Sunscreen FHE
 
 ### Data Storage Solutions
 
