@@ -2,7 +2,15 @@
 
 ## Overview
 
-ZKEncrypt AI is a Web3 DApp platform with encryption API infrastructure designed for AI agents on Solana. The project consists of a marketing website and a functional DApp built with React, Express, featuring Solana wallet integration (Phantom, Solflare). The application uses AES-256-GCM authenticated encryption (production-ready mockup) designed to be replaced with actual Fully Homomorphic Encryption (FHE) libraries. Currently implements x402 micropayment UI with real encryption/decryption backend capabilities.
+ZKEncrypt AI is a Web3 DApp platform with encryption API infrastructure designed for AI agents on Solana. The project consists of a marketing website and a functional DApp built with React, Express, featuring Solana wallet integration (Phantom, Solflare). 
+
+**Current Implementation Status:**
+- **Encryption**: AES-256-GCM authenticated encryption (production-ready mockup, NOT true FHE)
+- **Backend**: Real encryption/decryption API endpoints using symmetric cryptography
+- **FHE Integration**: Architecture ready for replacement with actual FHE libraries (TFHE-rs, Microsoft SEAL, Sunscreen FHE)
+- **x402 Payments**: UI mockup (backend integration pending)
+- **AI Oracle**: UI mockup (backend integration pending)
+- **Private Swaps**: UI mockup (backend integration pending)
 
 ## User Preferences
 
@@ -90,16 +98,17 @@ Preferred communication style: Simple, everyday language.
 - Unified Connect Wallet button in navbar (responsive: "Connect Wallet" on desktop, "Connect" on mobile)
 
 **FHE Endpoints Page (client/src/pages/fhe.tsx):**
-- Comprehensive API documentation for production FHE endpoints
+- Comprehensive API documentation for encryption endpoints (AES-256-GCM mockup)
 - Base URL: https://zk-labs.network/fhe
-- Authentication guide with API key header format
+- Authentication guide with X-API-Key header format
 - Three main API endpoints with full documentation:
-  1. POST /encrypt - Encrypt data using FHE
-  2. POST /decrypt - Decrypt FHE-encrypted data
-  3. POST /compute - Perform homomorphic operations (add, sub, mul, div, eq, lt, gt, lte, gte, and, or, xor)
-- Supported encryption types (euint8, euint16, euint32, euint64, ebool)
-- Request/response examples with code snippets
-- Rate limiting tiers (Free: 1K req/day, Pro: 100K req/day, Enterprise: Unlimited)
+  1. POST /encrypt - Encrypt data using AES-256-GCM authenticated encryption
+  2. POST /decrypt - Decrypt AES-256-GCM encrypted data
+  3. POST /compute - Compute operations (DEMO: decrypts server-side, NOT homomorphic)
+- Clear warnings about mockup status (NOT true FHE)
+- Supported encryption types (euint8, euint16, euint32, euint64, ebool) for future FHE integration
+- Request/response examples matching actual backend implementation
+- Rate limiting documentation (production deployment requires proper validation)
 - Error code documentation (400, 401, 429, 500)
 - Mobile-responsive design with tabs for each endpoint
 - Links to DApp, SDK, and examples in footer CTA section
