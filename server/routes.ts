@@ -1,14 +1,17 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { storage } from "./storage";
 import fheRouter from "./routes/fhe";
+import authRouter from "./routes/auth";
+import paymentsRouter from "./routes/payments";
+import oracleRouter from "./routes/oracle";
+import swapsRouter from "./routes/swaps";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // FHE Encryption endpoints
+  app.use("/api/auth", authRouter);
   app.use("/api/fhe", fheRouter);
-
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.use("/api/payments", paymentsRouter);
+  app.use("/api/oracle", oracleRouter);
+  app.use("/api/swaps", swapsRouter);
 
   const httpServer = createServer(app);
 

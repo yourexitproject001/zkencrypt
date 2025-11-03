@@ -1,7 +1,7 @@
 # ZKEncrypt AI - Replit Project Guide
 
 ## Overview
-ZKEncrypt AI is a Web3 DApp platform offering encryption API infrastructure for AI agents on Solana. It comprises a marketing website and a functional DApp built with React, Express, and Solana wallet integration. The project aims to enable privacy-preserving transactions and computations for AI agents through encrypted data, with an architecture designed for future integration of Fully Homomorphic Encryption (FHE). Key capabilities include a production-ready AES-256-GCM encryption mockup, planned x402 micropayments, AI oracle integration, and private swaps. The business vision is to create a secure, private, and efficient ecosystem for AI agents operating on Web3.
+ZKEncrypt AI is a production-ready Web3 DApp platform offering encryption API infrastructure for AI agents on Solana. The platform features a comprehensive backend with PostgreSQL persistence, real-time exchange rates, Solana blockchain integration, and a React-based frontend with interactive architecture visualization. Built for privacy-preserving transactions and computations through encrypted data with architecture designed for Fully Homomorphic Encryption (FHE) integration.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -9,29 +9,112 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend
-The frontend uses React 18 with TypeScript, Vite for bundling, Wouter for routing, and Framer Motion for animations. The UI is built with shadcn/ui and Radix UI primitives, styled with Tailwind CSS in a dark mode, cyberpunk/crypto-tech aesthetic featuring neon green and electric blue accents. Typography uses Roboto. A Three.js animated background visualizes privacy-themed effects, with a CSS gradient fallback. State management employs TanStack Query for server state and React hooks for local state. Solana wallet integration (Phantom, Solflare) is included for Web3 interactions.
+React 18 with TypeScript, Vite bundling, Wouter routing, and Framer Motion animations. UI built with shadcn/ui and Radix UI primitives, styled with Tailwind CSS in cyberpunk/crypto-tech aesthetic (neon green, electric blue). Three.js animated background with CSS gradient fallback. TanStack Query for server state, React hooks for local state. Solana wallet integration (Phantom, Solflare).
 
-The DApp features tab-based navigation for FHE Encryption (using AES-256-GCM with backend API), x402 Payments (UI mockup), AI Oracle (UI mockup), Private Swap (UI mockup), and Receipts. It includes real-time stats tracking, robust validation, payment history tracking, and error handling. An FHE Endpoints page documents the API, while a Privacy Mixer Architecture page provides an interactive SVG-based zoomable diagram using react-zoom-pan-pinch library, featuring a ZKSend-inspired dynamic flowchart layout with 14 scattered components showing multi-chain privacy flow with curved dotted connections, zoom/pan controls, and flow simulation. The entire frontend is designed for comprehensive mobile responsiveness.
+Features tab-based DApp navigation: FHE Encryption (AES-256-GCM with backend API), x402 Payments, AI Oracle, Private Swap, and Receipts. Real-time stats tracking, validation, payment history, error handling. FHE Endpoints documentation page. Privacy Mixer Architecture with interactive SVG zoomable diagram (react-zoom-pan-pinch), ZKSend-inspired flowchart with 14 components showing multi-chain privacy flow. Fully mobile responsive.
 
-### Backend
-The backend is built with Express.js on Node.js using TypeScript. It provides a RESTful API with modular routing and centralized error handling. A production-ready AES-256-GCM encryption service is implemented with `/api/fhe/encrypt`, `/api/fhe/decrypt`, and `/api/fhe/compute` endpoints, featuring API key authentication and secure key derivation. The `compute` endpoint currently performs server-side decryption and re-encryption, acting as a mockup for future true FHE integration with libraries like TFHE-rs or Microsoft SEAL.
+### Backend (Production-Ready)
 
-### Data Storage Solutions
-Currently, in-memory storage is used for user data, with an `IStorage` interface for abstraction. The project is configured for PostgreSQL using Drizzle ORM, with a schema-first approach and Drizzle-Zod for validation. Planned schemas include newsletter subscriptions and contact form submissions.
+**Core Technologies:**
+- Express.js + TypeScript
+- PostgreSQL with Drizzle ORM
+- Solana Web3.js integration
+- Real-time exchange rates (CoinGecko API)
+- bcrypt authentication
+- Zod validation
+
+**Database Schema (11 Tables):**
+1. **users** - User accounts with hashed passwords
+2. **api_keys** - API key management with bcrypt hashing, permissions, expiration
+3. **wallets** - Multi-chain wallet addresses (Solana, Ethereum, Polygon)
+4. **encryption_keys** - FHE key management with rotation support
+5. **ciphertexts** - Encrypted data storage with metadata
+6. **oracle_requests** - AI oracle request tracking
+7. **oracle_jobs** - Computation job queue with status tracking
+8. **payment_channels** - x402 payment channel management
+9. **payment_transactions** - Payment history with Solana tx hashes
+10. **swap_orders** - Cross-chain swap order management
+11. **swap_events** - Swap event tracking
+12. **audit_logs** - Complete audit trail for all operations
+
+**Service Layer:**
+- **AuthService** - API key generation, rotation, bcrypt hashing, HMAC signatures
+- **FHEService** - Production-ready AES-256-GCM encryption (FHE-ready architecture)
+- **PaymentService** - Solana integration, payment channels, x402 micropayments, transaction tracking
+- **OracleService** - AI oracle with job queue, FHE computation, webhook notifications
+- **SwapService** - Cross-chain atomic swaps with real exchange rates (CoinGecko), privacy proofs
+
+**API Endpoints:**
+- `POST /api/auth/register` - User registration with API key generation
+- `POST /api/auth/keys/generate` - Generate new API keys with custom permissions
+- `GET /api/auth/keys` - List all API keys
+- `DELETE /api/auth/keys/:id` - Revoke API key
+- `POST /api/auth/keys/:id/rotate` - Rotate API key
+
+- `POST /api/fhe/encrypt` - Encrypt data with AES-256-GCM
+- `POST /api/fhe/decrypt` - Decrypt data
+- `POST /api/fhe/compute` - Homomorphic computation (FHE mockup)
+
+- `POST /api/payments/channels` - Create payment channel
+- `GET /api/payments/channels` - List user channels
+- `POST /api/payments/channels/:id/pay` - Process payment
+- `POST /api/payments/channels/:id/close` - Close channel
+- `GET /api/payments/transactions` - Payment history
+
+- `POST /api/oracle/requests` - Submit oracle request
+- `GET /api/oracle/requests` - List user requests
+- `GET /api/oracle/requests/:id` - Get request details with jobs
+- `DELETE /api/oracle/requests/:id` - Cancel request
+
+- `POST /api/swaps/orders` - Create swap order with real-time rates
+- `GET /api/swaps/orders` - List swap orders
+- `POST /api/swaps/orders/:id/execute` - Execute swap
+- `DELETE /api/swaps/orders/:id` - Cancel swap
+- `GET /api/swaps/rate/:from/:to` - Get real-time exchange rate
+
+**Security Features:**
+- API key authentication with bcrypt (12 rounds)
+- Permission-based access control
+- Rate limiting (100 req/min for payments, 50 req/min for oracle/swaps)
+- HMAC signature support
+- Comprehensive audit logging
+- Zod schema validation on all endpoints
+
+**Production Configuration Requirements:**
+- DATABASE_URL - PostgreSQL connection (auto-provisioned in Replit)
+- SOLANA_RPC_URL - Solana RPC endpoint (defaults to devnet)
+- FHE_MASTER_KEY - Master encryption key (auto-generated or configured)
+
+### Data Storage
+Full PostgreSQL persistence with Drizzle ORM. Schema-first approach with Drizzle-Zod validation. 11 production tables with proper relationships, indexes, and constraints. Type-safe queries throughout.
 
 ### Key Architectural Decisions
-The project utilizes a monorepo structure with shared schema definitions and TypeScript for full-stack type safety. An atomic design pattern organizes UI components. The styling prioritizes a dark-first design with consistent spacing and an elevation system. Performance is optimized through static asset pre-building, code splitting, and React Query caching. The architecture is designed for future extensibility, allowing easy swapping of storage solutions and future implementation of authentication and other features.
+Monorepo structure with shared schemas. TypeScript full-stack type safety. Atomic design for UI components. Dark-first design with elevation system. Performance optimization via static assets, code splitting, React Query caching. Extensible architecture for storage swapping and feature addition.
 
 ## External Dependencies
 
-### Third-Party UI Libraries
+### Backend Services
+- @neondatabase/serverless - PostgreSQL driver
+- @solana/web3.js - Solana blockchain integration
+- bcrypt - Password and API key hashing
+- drizzle-orm - Type-safe database ORM
+- drizzle-zod - Schema validation
+- express - Web framework
+- nanoid - Unique ID generation
+- zod - Runtime type validation
+
+### Third-Party APIs
+- CoinGecko API - Real-time cryptocurrency exchange rates
+- Solana RPC - Blockchain interaction (devnet/mainnet)
+
+### Frontend UI
 - Radix UI (@radix-ui/react-*)
 - Framer Motion
 - Lucide React
 - Embla Carousel
 - CMDK
 - Vaul
-- react-zoom-pan-pinch (for zoomable SVG diagrams)
+- react-zoom-pan-pinch
 
 ### Development Tools
 - ESBuild
@@ -46,10 +129,6 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 - clsx
 - tailwind-merge
 
-### Database & Session
-- @neondatabase/serverless
-- connect-pg-simple
-
 ### Form Handling
 - React Hook Form
 - @hookform/resolvers
@@ -58,3 +137,13 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 ### Utility Libraries
 - date-fns
 - nanoid
+
+## Recent Changes (November 2025)
+- ✅ Migrated from in-memory to PostgreSQL with 11 comprehensive tables
+- ✅ Implemented complete authentication system with API keys, permissions, rotation
+- ✅ Built production-ready payment service with Solana integration
+- ✅ Created AI Oracle service with job queue and webhook support
+- ✅ Implemented private swap service with real-time exchange rates
+- ✅ Added comprehensive audit logging across all services
+- ✅ Integrated CoinGecko API for real cryptocurrency exchange rates
+- ✅ Updated Privacy Mixer diagram to ZKSend-inspired flowchart layout
