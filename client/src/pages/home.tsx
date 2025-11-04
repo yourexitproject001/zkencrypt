@@ -43,7 +43,7 @@ export default function Home() {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <img src={logoImage} alt="ZKEncrypt AI" className="w-8 h-8 sm:w-10 sm:h-10" data-testid="img-logo-nav" />
-              <span className="hidden lg:inline text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
+              <span className="text-sm sm:text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
             </div>
 
             {/* Left Menu */}
