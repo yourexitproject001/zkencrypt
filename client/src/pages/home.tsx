@@ -17,15 +17,19 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Rotating features cards based on scroll - individual transforms for each card
-  const rotation1 = useTransform(scrollYProgress, [0.3, 0.6], [0, 15]);
-  const rotation2 = useTransform(scrollYProgress, [0.3, 0.6], [0, -15]);
-  const rotation3 = useTransform(scrollYProgress, [0.3, 0.6], [0, 15]);
-  const rotation4 = useTransform(scrollYProgress, [0.3, 0.6], [0, -15]);
-  const rotation5 = useTransform(scrollYProgress, [0.3, 0.6], [0, 15]);
-  const rotation6 = useTransform(scrollYProgress, [0.3, 0.6], [0, -15]);
-  
-  const rotations = [rotation1, rotation2, rotation3, rotation4, rotation5, rotation6];
+  // Calculate rotation based on scroll position for features section
+  const getCardRotation = (index: number) => {
+    const startScroll = 1000; // Start rotating after scrolling 1000px
+    const endScroll = 2000;   // Stop at 2000px
+    const maxRotation = 15;   // Max 15 degrees rotation
+    
+    if (scrollY < startScroll) return 0;
+    if (scrollY > endScroll) return index % 2 === 0 ? maxRotation : -maxRotation;
+    
+    const progress = (scrollY - startScroll) / (endScroll - startScroll);
+    const rotation = progress * maxRotation;
+    return index % 2 === 0 ? rotation : -rotation;
+  };
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden" style={{ fontFamily: 'Share Tech Mono, monospace' }}>
@@ -273,7 +277,8 @@ export default function Home() {
                 key={idx}
                 className="border border-primary/20 p-6 sm:p-8 hover:bg-primary/5 transition-all group relative overflow-hidden"
                 style={{
-                  rotateY: rotations[idx],
+                  transform: `perspective(1000px) rotateY(${getCardRotation(idx)}deg)`,
+                  transformStyle: "preserve-3d",
                 }}
                 data-testid={`card-feature-${idx + 1}`}
               >
