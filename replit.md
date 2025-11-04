@@ -162,9 +162,32 @@ Preferred communication style: Simple, everyday language.
 
 **Component Organization:**
 - Atomic design pattern with reusable UI components in `/client/src/components/ui`
-- Page-level components in `/client/src/pages`
+- Page-level components in `/client/src/pages`:
+  - home.tsx: Main landing page with features, technology sections
+  - dapp.tsx: Functional DApp with FHE encryption and x402 payments
+  - blog.tsx: ZKPaySphere announcement and feature details
+  - docs.tsx: Documentation and guides
 - Custom hooks in `/client/src/hooks`
 - Utility functions in `/client/src/lib`
+
+**Blog Section (client/src/pages/blog.tsx):**
+- Comprehensive article about ZKPaySphere Autonomous Payment Intelligence Platform
+- Hero banner image (Twitter post - 38_1762295098752.png)
+- Detailed content sections:
+  - Introduction to ZKPaySphere as specialized platform on ZKEncrypt AI
+  - SDK Integration features:
+    * Autonomously Negotiate Payments: FHE-encrypted decision models across Solana and multichain bridges
+    * Execute Micropayments: x402 settlements in <400ms with ZK proof verification
+    * Manage Risk in Real-Time: FHE-wrapped analytics for compliance assessment
+  - Key Features:
+    * Privacy-First Routing: Compute payment paths on ciphertexts
+    * Scalable Throughput: 1M+ transactions/day at 128-bit security
+    * Verifiable Settlement: Audit trails on x402scan.com
+  - CTA section with documentation and GitHub links
+- Interactive dot background matching main site aesthetic
+- Mobile-responsive design with break-words
+- All interactive elements have proper data-testid attributes
+- Accessible via /blog route in navbar navigation
 
 **Styling Philosophy:**
 - Dark-first design system with high contrast for accessibility
