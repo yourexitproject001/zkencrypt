@@ -43,7 +43,7 @@ export default function Home() {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <img src={logoImage} alt="ZKEncrypt AI" className="w-8 h-8 sm:w-10 sm:h-10" data-testid="img-logo-nav" />
-              <span className="hidden sm:inline text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
+              <span className="hidden lg:inline text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
             </div>
 
             {/* Left Menu */}
@@ -445,7 +445,7 @@ export default function Home() {
               How It Works
             </h2>
             <p className="text-sm sm:text-base text-white/60 max-w-2xl mx-auto break-words">
-              Secure payment flow with FHE encryption and zero-knowledge proofs
+              Privacy-preserving AI computation with fully homomorphic encryption
             </p>
           </div>
 
@@ -457,12 +457,11 @@ export default function Home() {
                 {/* Connecting Lines */}
                 <svg className="absolute top-12 left-0 w-full h-24 pointer-events-none" viewBox="0 0 100 40" preserveAspectRatio="none" style={{ zIndex: 0 }}>
                   <defs>
-                    {/* Purple to Teal Gradient - Smooth Transition */}
+                    {/* Neon Green Gradient */}
                     <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#9b87f5" stopOpacity="0.8" />
-                      <stop offset="40%" stopColor="#9b87f5" stopOpacity="0.7" />
-                      <stop offset="60%" stopColor="#5eead4" stopOpacity="0.7" />
-                      <stop offset="100%" stopColor="#5eead4" stopOpacity="0.8" />
+                      <stop offset="0%" stopColor="#D2FD84" stopOpacity="0.5" />
+                      <stop offset="50%" stopColor="#D2FD84" stopOpacity="0.7" />
+                      <stop offset="100%" stopColor="#D2FD84" stopOpacity="0.5" />
                     </linearGradient>
                   </defs>
                   {/* Line 1-2 */}
@@ -517,11 +516,11 @@ export default function Home() {
 
                 {/* Step Cards */}
                 {[
-                  { icon: <Send className="w-6 h-6" />, title: "Agent Initiates", subtitle: "Payment Request", color: "#9b87f5" },
-                  { icon: <Database className="w-6 h-6" />, title: "SDK Captures", subtitle: "Risk Signals", color: "#9b87f5" },
-                  { icon: <Shield className="w-6 h-6" />, title: "Trustline Validates", subtitle: "On Solana", color: "#9b87f5" },
-                  { icon: <CheckCircle className="w-6 h-6" />, title: "Payment Executes", subtitle: "If Approved", color: "#5eead4" },
-                  { icon: <FileText className="w-6 h-6" />, title: "Evidence Stored", subtitle: "Dispute Protection", color: "#5eead4" }
+                  { icon: <Lock className="w-6 h-6" />, title: "Data Encryption", subtitle: "Client-side FHE", color: "#D2FD84" },
+                  { icon: <Send className="w-6 h-6" />, title: "Encrypted Transmission", subtitle: "Secure Channel", color: "#D2FD84" },
+                  { icon: <Bot className="w-6 h-6" />, title: "AI Computation", subtitle: "On Encrypted Data", color: "#D2FD84" },
+                  { icon: <Shield className="w-6 h-6" />, title: "ZK Proof Generation", subtitle: "Verifiable Output", color: "#D2FD84" },
+                  { icon: <CheckCircle className="w-6 h-6" />, title: "Result Decryption", subtitle: "Privacy Preserved", color: "#D2FD84" }
                 ].map((step, idx) => (
                   <motion.div
                     key={idx}
@@ -556,11 +555,11 @@ export default function Home() {
             {/* Mobile View: Vertical Flow */}
             <div className="md:hidden space-y-6">
               {[
-                { icon: <Send className="w-6 h-6" />, title: "Agent Initiates", subtitle: "Payment Request", color: "#9b87f5" },
-                { icon: <Database className="w-6 h-6" />, title: "SDK Captures", subtitle: "Risk Signals", color: "#9b87f5" },
-                { icon: <Shield className="w-6 h-6" />, title: "Trustline Validates", subtitle: "On Solana", color: "#9b87f5" },
-                { icon: <CheckCircle className="w-6 h-6" />, title: "Payment Executes", subtitle: "If Approved", color: "#5eead4" },
-                { icon: <FileText className="w-6 h-6" />, title: "Evidence Stored", subtitle: "Dispute Protection", color: "#5eead4" }
+                { icon: <Lock className="w-6 h-6" />, title: "Data Encryption", subtitle: "Client-side FHE", color: "#D2FD84" },
+                { icon: <Send className="w-6 h-6" />, title: "Encrypted Transmission", subtitle: "Secure Channel", color: "#D2FD84" },
+                { icon: <Bot className="w-6 h-6" />, title: "AI Computation", subtitle: "On Encrypted Data", color: "#D2FD84" },
+                { icon: <Shield className="w-6 h-6" />, title: "ZK Proof Generation", subtitle: "Verifiable Output", color: "#D2FD84" },
+                { icon: <CheckCircle className="w-6 h-6" />, title: "Result Decryption", subtitle: "Privacy Preserved", color: "#D2FD84" }
               ].map((step, idx) => (
                 <div key={idx} className="relative" data-testid={`card-step-mobile-${idx + 1}`}>
                   <motion.div
