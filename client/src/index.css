@@ -76,9 +76,9 @@
   --chart-4: 30 90% 35%;
   --chart-5: 340 80% 35%;
 
-  --font-sans: Roboto, sans-serif;
-  --font-serif: Roboto, sans-serif;
-  --font-mono: Roboto, sans-serif;
+  --font-sans: 'Share Tech Mono', 'Courier New', monospace;
+  --font-serif: 'Orbitron', 'Share Tech Mono', monospace;
+  --font-mono: 'Share Tech Mono', 'Courier New', monospace;
   --radius: .5rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.08);
@@ -347,4 +347,69 @@
 
 .animate-pulse-slow {
   animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Cyber/Tech font imports */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap');
+
+/* Grid pattern background */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(210, 253, 132, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210, 253, 132, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Circuit line animations */
+@keyframes circuit-pulse {
+  0%, 100% { 
+    opacity: 0.2; 
+    stroke-dashoffset: 0;
+  }
+  50% { 
+    opacity: 0.8;
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Glitch text effect */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+.text-glitch:hover {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* Tech border */
+.tech-border {
+  position: relative;
+}
+
+.tech-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D2FD84, transparent);
 }
