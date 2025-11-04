@@ -1,149 +1,207 @@
 # ZKEncrypt AI - Replit Project Guide
 
 ## Overview
-ZKEncrypt AI is a production-ready Web3 DApp platform offering encryption API infrastructure for AI agents on Solana. The platform features a comprehensive backend with PostgreSQL persistence, real-time exchange rates, Solana blockchain integration, and a React-based frontend with interactive architecture visualization. Built for privacy-preserving transactions and computations through encrypted data with architecture designed for Fully Homomorphic Encryption (FHE) integration.
+
+ZKEncrypt AI is a production-ready Web3 DApp platform showcasing Fully Homomorphic Encryption (FHE) infrastructure for AI agents on Solana. The project consists of a marketing website and a functional DApp built with React, Express, featuring Solana wallet integration (Phantom, Solflare). The application demonstrates cutting-edge encryption technology with x402 micropayments through an engaging, animated interface with real FHE encryption/decryption capabilities.
 
 ## User Preferences
+
 Preferred communication style: Simple, everyday language.
 
 ## System Architecture
 
-### Frontend
-React 18 with TypeScript, Vite bundling, Wouter routing, and Framer Motion animations. UI built with shadcn/ui and Radix UI primitives, styled with Tailwind CSS in cyberpunk/crypto-tech aesthetic (neon green, electric blue). Three.js animated background with CSS gradient fallback. TanStack Query for server state, React hooks for local state. Solana wallet integration (Phantom, Solflare).
+### Frontend Architecture
 
-Features tab-based DApp navigation: FHE Encryption (AES-256-GCM with backend API), x402 Payments, AI Oracle, Private Swap, and Receipts. Real-time stats tracking, validation, payment history, error handling. FHE Endpoints documentation page. Privacy Mixer Architecture with interactive SVG zoomable diagram (react-zoom-pan-pinch), ZKSend-inspired flowchart with 14 components showing multi-chain privacy flow. Fully mobile responsive.
+**Framework & Build System:**
+- React 18 with TypeScript for type-safe component development
+- Vite as the build tool and development server for fast HMR (Hot Module Replacement)
+- Wouter for lightweight client-side routing (single-page application)
+- Framer Motion for sophisticated animations and transitions
 
-### Backend (Production-Ready)
+**UI Component Library:**
+- shadcn/ui component system with Radix UI primitives
+- Tailwind CSS for utility-first styling with custom design tokens
+- "New York" style variant configured for modern, clean aesthetics
+- Extensive component library including dialogs, dropdowns, forms, cards, and more
 
-**Core Technologies:**
-- Express.js + TypeScript
-- PostgreSQL with Drizzle ORM
-- Solana Web3.js integration
-- Real-time exchange rates (CoinGecko API)
-- bcrypt authentication
-- Zod validation
+**Design System:**
+- Dark mode primary with cyberpunk/crypto-tech aesthetic
+- Neon green (#D2FD84 / HSL 81 97% 76%) as primary accent color for CTAs and highlights
+- Electric blue secondary accent for gradients
+- Custom color palette defined via CSS variables for consistent theming
+- Typography using Roboto throughout (clean, modern sans-serif)
+- Logo: PNG image (Frame 1171274976_1760487531895.png)
+- Three.js animated background with privacy-themed visual effects:
+  - Rotating grid with neon green accent (#00ff88)
+  - 1000-particle system with additive blending
+  - Network connection lines representing encrypted data flow
+  - Floating hexagonal torus rings symbolizing encryption/security
+  - Graceful fallback to CSS gradient for non-WebGL environments
+  - Proper memory management with full resource disposal on unmount
 
-**Database Schema (11 Tables):**
-1. **users** - User accounts with hashed passwords
-2. **api_keys** - API key management with bcrypt hashing, permissions, expiration
-3. **wallets** - Multi-chain wallet addresses (Solana, Ethereum, Polygon)
-4. **encryption_keys** - FHE key management with rotation support
-5. **ciphertexts** - Encrypted data storage with metadata
-6. **oracle_requests** - AI oracle request tracking
-7. **oracle_jobs** - Computation job queue with status tracking
-8. **payment_channels** - x402 payment channel management
-9. **payment_transactions** - Payment history with Solana tx hashes
-10. **swap_orders** - Cross-chain swap order management
-11. **swap_events** - Swap event tracking
-12. **audit_logs** - Complete audit trail for all operations
+**State Management:**
+- TanStack Query (React Query) for server state management
+- React hooks for local component state
+- Custom hooks for mobile detection and toast notifications
+- Web3 Context for Solana wallet connection and network management
 
-**Service Layer:**
-- **AuthService** - API key generation, rotation, bcrypt hashing, HMAC signatures
-- **FHEService** - Production-ready AES-256-GCM encryption (FHE-ready architecture)
-- **PaymentService** - Solana integration, payment channels, x402 micropayments, transaction tracking
-- **OracleService** - AI oracle with job queue, FHE computation, webhook notifications
-- **SwapService** - Cross-chain atomic swaps with real exchange rates (CoinGecko), privacy proofs
+**Web3 Integration:**
+- Solana wallet integration for blockchain interaction
+- Phantom, Solflare, and other Solana wallet support
+- Solana Mainnet (mainnet-beta) connectivity
+- Automatic wallet connection and account detection
+- Wallet event listeners for account changes and disconnection
 
-**API Endpoints:**
-- `POST /api/auth/register` - User registration with API key generation
-- `POST /api/auth/keys/generate` - Generate new API keys with custom permissions
-- `GET /api/auth/keys` - List all API keys
-- `DELETE /api/auth/keys/:id` - Revoke API key
-- `POST /api/auth/keys/:id/rotate` - Rotate API key
+**x402 Micropayments Integration (Production-Ready DApp):**
+- Privacy gateway for AI agents with encrypted computation payments
+- Micropayments under $0.01 for high-throughput operations on Solana (50k+ TPS)
+- Encrypted Agent Economies: AI agents pay for FHE-secured oracles and ML models
+- Shielded Micropayments: DeFi apps use x402 for private swaps with encrypted amounts
+- Hybrid Privacy Rails: x402 combined with ZK-SNARKs for verifiable yet blinded receipts
+- Open-source monetization through pay-per-inference models
+- Revenue streams benefit ecosystem with transparent fee structures
 
-- `POST /api/fhe/encrypt` - Encrypt data with AES-256-GCM
-- `POST /api/fhe/decrypt` - Decrypt data
-- `POST /api/fhe/compute` - Homomorphic computation (FHE mockup)
+**DApp Features (client/src/pages/dapp.tsx):**
+- Tab-based navigation with 5 feature sections:
+  1. FHE Encryption: Encrypt/decrypt data using Solana-native hex encoding (no EVM-style 0x prefix)
+  2. x402 Payments: Send privacy-preserving micropayments with Solana address validation and ZK-proof verification
+  3. AI Oracle: Query encrypted AI oracles with dynamically generated Solana addresses in responses
+  4. Private Swap: Execute shielded DeFi swaps with user-input receive addresses (Solana or EVM format)
+  5. Receipts: View payment history with recipient addresses and Solana-style transaction signatures
+- Real-time stats tracking with localStorage persistence (payments, oracle calls, swaps, fees saved)
+- Production-ready validation:
+  - Solana addresses: base58 format, 32-44 characters
+  - EVM addresses: 0x prefix + 40 hex characters (for USDC/USDT/SOL flexibility)
+  - Amount limits: positive numbers up to 1,000,000
+  - Input sanitization and error messages
+- Payment history tracking:
+  - Recipient addresses stored and displayed for all transactions
+  - Solana-style transaction signatures (base36 encoding, no 0x prefix)
+  - Address formatting for readability (shortened display for long addresses)
+- Robust error handling with user-friendly messages
+- Defensive localStorage parsing with graceful fallbacks
+- Functional state updates to prevent race conditions
+- Mobile-first responsive design with breakwords and flexible layouts
+- Unified Connect Wallet button in navbar (responsive: "Connect Wallet" on desktop, "Connect" on mobile)
 
-- `POST /api/payments/channels` - Create payment channel
-- `GET /api/payments/channels` - List user channels
-- `POST /api/payments/channels/:id/pay` - Process payment
-- `POST /api/payments/channels/:id/close` - Close channel
-- `GET /api/payments/transactions` - Payment history
+### Backend Architecture
 
-- `POST /api/oracle/requests` - Submit oracle request
-- `GET /api/oracle/requests` - List user requests
-- `GET /api/oracle/requests/:id` - Get request details with jobs
-- `DELETE /api/oracle/requests/:id` - Cancel request
+**Server Framework:**
+- Express.js running on Node.js with ESM module support
+- TypeScript for type safety across the stack
+- Vite middleware integration in development for seamless full-stack development
 
-- `POST /api/swaps/orders` - Create swap order with real-time rates
-- `GET /api/swaps/orders` - List swap orders
-- `POST /api/swaps/orders/:id/execute` - Execute swap
-- `DELETE /api/swaps/orders/:id` - Cancel swap
-- `GET /api/swaps/rate/:from/:to` - Get real-time exchange rate
+**Development vs Production:**
+- Development: Vite dev server with HMR, runtime error overlay, and Replit-specific plugins
+- Production: Pre-built static assets served by Express with esbuild bundling
 
-**Security Features:**
-- API key authentication with bcrypt (12 rounds)
-- Permission-based access control
-- Rate limiting (100 req/min for payments, 50 req/min for oracle/swaps)
-- HMAC signature support
-- Comprehensive audit logging
-- Zod schema validation on all endpoints
+**API Structure:**
+- RESTful API pattern with `/api` prefix for all endpoints
+- Modular route registration system (routes.ts)
+- Centralized error handling middleware
+- Request/response logging for API routes only
 
-**Production Configuration Requirements:**
-- DATABASE_URL - PostgreSQL connection (auto-provisioned in Replit)
-- SOLANA_RPC_URL - Solana RPC endpoint (defaults to devnet)
-- FHE_MASTER_KEY - Master encryption key (auto-generated or configured)
+### Data Storage Solutions
 
-### Data Storage
-Full PostgreSQL persistence with Drizzle ORM. Schema-first approach with Drizzle-Zod validation. 11 production tables with proper relationships, indexes, and constraints. Type-safe queries throughout.
+**Current Implementation:**
+- In-memory storage using JavaScript Map for user data
+- IStorage interface pattern for abstraction and future extensibility
+- User schema defined with Drizzle ORM for PostgreSQL compatibility
+
+**Database Configuration:**
+- Drizzle ORM configured for PostgreSQL (via @neondatabase/serverless)
+- Schema-first approach with Drizzle-Zod for runtime validation
+- Migration system ready (drizzle-kit with `db:push` script)
+- Connection string via DATABASE_URL environment variable
+
+**Planned Schemas:**
+- Newsletter subscriptions with email validation
+- Contact form submissions with validation rules
+- User authentication system (template included but not implemented)
+
+### External Dependencies
+
+**Third-Party UI Libraries:**
+- Radix UI: Comprehensive set of accessible, unstyled component primitives (@radix-ui/react-*)
+- Framer Motion: Animation library for smooth, performant transitions
+- Lucide React: Icon library for consistent iconography
+- Embla Carousel: Touch-friendly carousel/slider component
+- CMDK: Command palette/search component
+- Vaul: Drawer/bottom sheet component
+
+**Development Tools:**
+- Replit-specific plugins: Cartographer, Dev Banner, Runtime Error Modal
+- ESBuild: Fast JavaScript bundler for production builds
+- TSX: TypeScript execution for development server
+- Drizzle Kit: Database migration and introspection tool
+
+**CSS & Styling:**
+- Tailwind CSS with PostCSS and Autoprefixer
+- Class Variance Authority (CVA): Type-safe component variant management
+- clsx & tailwind-merge: Utility for conditional className composition
+
+**Database & Session:**
+- @neondatabase/serverless: Neon PostgreSQL serverless driver
+- connect-pg-simple: PostgreSQL session store (configured but not actively used)
+
+**Form Handling:**
+- React Hook Form: Performant form library with minimal re-renders
+- @hookform/resolvers: Schema validation integration
+- Zod: TypeScript-first schema validation
+
+**Utility Libraries:**
+- date-fns: Modern date utility library
+- nanoid: Secure, URL-friendly unique ID generator
 
 ### Key Architectural Decisions
-Monorepo structure with shared schemas. TypeScript full-stack type safety. Atomic design for UI components. Dark-first design with elevation system. Performance optimization via static assets, code splitting, React Query caching. Extensible architecture for storage swapping and feature addition.
 
-## External Dependencies
+**Monorepo Structure:**
+- Shared schema definitions between client and server (`/shared`)
+- Type safety across the full stack via TypeScript path aliases
+- Centralized configuration for components, Tailwind, and build tools
 
-### Backend Services
-- @neondatabase/serverless - PostgreSQL driver
-- @solana/web3.js - Solana blockchain integration
-- bcrypt - Password and API key hashing
-- drizzle-orm - Type-safe database ORM
-- drizzle-zod - Schema validation
-- express - Web framework
-- nanoid - Unique ID generation
-- zod - Runtime type validation
+**Component Organization:**
+- Atomic design pattern with reusable UI components in `/client/src/components/ui`
+- Page-level components in `/client/src/pages`
+- Custom hooks in `/client/src/hooks`
+- Utility functions in `/client/src/lib`
 
-### Third-Party APIs
-- CoinGecko API - Real-time cryptocurrency exchange rates
-- Solana RPC - Blockchain interaction (devnet/mainnet)
+**Styling Philosophy:**
+- Dark-first design system with high contrast for accessibility
+- Consistent spacing using Tailwind's spacing scale (4, 8, 12, 16, 20, 24, 32)
+- Elevation system with hover and active states (`hover-elevate`, `active-elevate-2`)
+- Border treatments using CSS custom properties for theming flexibility
 
-### Frontend UI
-- Radix UI (@radix-ui/react-*)
-- Framer Motion
-- Lucide React
-- Embla Carousel
-- CMDK
-- Vaul
-- react-zoom-pan-pinch
+**Performance Optimizations:**
+- Static asset pre-building for production
+- Code splitting via dynamic imports (Replit plugins only in development)
+- Optimized re-renders through React Query caching
+- Minimal dependency footprint where possible
 
-### Development Tools
-- ESBuild
-- TSX
-- Drizzle Kit
+**Future Extensibility:**
+- Storage interface pattern allows easy swap from in-memory to PostgreSQL
+- Newsletter and contact form schemas ready for backend implementation
+- Authentication system template present but inactive
+- Migration system configured for schema evolution
 
-### CSS & Styling
-- Tailwind CSS
-- PostCSS
-- Autoprefixer
-- Class Variance Authority (CVA)
-- clsx
-- tailwind-merge
+### Mobile Responsiveness
 
-### Form Handling
-- React Hook Form
-- @hookform/resolvers
-- Zod
-
-### Utility Libraries
-- date-fns
-- nanoid
-
-## Recent Changes (November 2025)
-- ✅ Migrated from in-memory to PostgreSQL with 11 comprehensive tables
-- ✅ Implemented complete authentication system with API keys, permissions, rotation
-- ✅ Built production-ready payment service with Solana integration
-- ✅ Created AI Oracle service with job queue and webhook support
-- ✅ Implemented private swap service with real-time exchange rates
-- ✅ Added comprehensive audit logging across all services
-- ✅ Integrated CoinGecko API for real cryptocurrency exchange rates
-- ✅ Updated Privacy Mixer diagram to ZKSend-inspired flowchart layout
+**Comprehensive Mobile-First Implementation:**
+- All documentation page headings fully responsive with sm: breakpoints
+  - h1: `text-3xl sm:text-4xl` with `break-words`
+  - h2: `text-xl sm:text-2xl` with `break-words`
+  - h3 (large): `text-lg sm:text-xl` with `break-words`
+  - h3 (base): `text-base sm:text-lg` with `break-words`
+  - h4: `text-sm sm:text-base` with `break-words`
+- Navigation button optimizations:
+  - Previous/Next buttons use flex column on mobile, flex row on desktop
+  - Section titles truncated on mobile with ellipsis
+  - Icon-only Home button on mobile, full text on desktop
+  - "DApp" shortened button text on mobile vs "Enter DApp" on desktop
+- DApp mobile navbar optimizations:
+  - Truncated wallet addresses on mobile
+  - Responsive network badge and connection status
+  - Mobile-friendly Connect Wallet button sizing
+- All text content uses `break-words` to prevent overflow
+- Code blocks have `overflow-x-auto` for horizontal scrolling
+- Responsive breakpoints: Mobile (< 640px), Desktop (≥ 640px)

@@ -87,9 +87,6 @@ export default function Home() {
               <a href="#features" className="text-sm text-gray-400 hover:text-primary transition-colors" data-testid="link-features">Features</a>
               <a href="#technology" className="text-sm text-gray-400 hover:text-primary transition-colors" data-testid="link-technology">Technology</a>
               <a href="#use-cases" className="text-sm text-gray-400 hover:text-primary transition-colors" data-testid="link-use-cases">Use Cases</a>
-              <Link href="/mixer">
-                <span className="text-sm text-gray-400 hover:text-primary transition-colors cursor-pointer" data-testid="link-mixer">Privacy Mixer</span>
-              </Link>
               <a href="#about" className="text-sm text-gray-400 hover:text-primary transition-colors" data-testid="link-about">About</a>
             </div>
 
@@ -120,9 +117,6 @@ export default function Home() {
                 <a href="#features" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-features">Features</a>
                 <a href="#technology" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-technology">Technology</a>
                 <a href="#use-cases" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-use-cases">Use Cases</a>
-                <Link href="/mixer">
-                  <span className="text-sm text-gray-400 hover:text-primary transition-colors cursor-pointer" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-mixer">Privacy Mixer</span>
-                </Link>
                 <a href="#about" className="text-sm text-gray-400 hover:text-primary transition-colors" onClick={() => setMobileMenuOpen(false)} data-testid="link-mobile-about">About</a>
                 <Link href="/dapp">
                   <Button variant="default" className="w-full gap-2" data-testid="button-mobile-enter-network">
@@ -750,7 +744,6 @@ const result = await client.compute(
               <h3 className="font-semibold mb-4">Resources</h3>
               <ul className="space-y-3 text-gray-400">
                 <li><a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-documentation">Documentation</a></li>
-                <li><Link href="/fhe" className="hover:text-primary transition-colors" data-testid="link-fhe-endpoints">FHE Endpoints</Link></li>
                 <li><a href="https://explorer.web3privacy.info/project/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-whitepaper">Web3Privacy Now</a></li>
                 <li><a href="#" className="hover:text-primary transition-colors" data-testid="link-research">Research</a></li>
                 <li><a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-github-footer">GitHub</a></li>

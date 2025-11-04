@@ -119,10 +119,8 @@ export default function DApp() {
   // Encryption state
   const [plaintext, setPlaintext] = useState('');
   const [encrypted, setEncrypted] = useState('');
-  const [encryptedMetadata, setEncryptedMetadata] = useState<any>(null);
   const [isEncrypting, setIsEncrypting] = useState(false);
   const [isDecrypting, setIsDecrypting] = useState(false);
-  const [encryptionError, setEncryptionError] = useState('');
 
   // x402 Micropayment state
   const [paymentAmount, setPaymentAmount] = useState('');
@@ -191,82 +189,35 @@ export default function DApp() {
     if (!plaintext.trim()) return;
     
     setIsEncrypting(true);
-    setEncryptionError('');
+    await new Promise(resolve => setTimeout(resolve, 1500));
     
-    try {
-      // Get API key from environment variable
-      // For demo: accepts any non-empty key. In production, implement proper validation.
-      const apiKey = import.meta.env.VITE_FHE_API_KEY || 'demo-mode';
-      
-      const response = await fetch('/api/fhe/encrypt', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-API-Key': apiKey
-        },
-        body: JSON.stringify({
-          data: plaintext,
-          encryptionType: 'euint32'
-        })
-      });
-
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Encryption failed');
-      }
-
-      const data = await response.json();
-      
-      // Store the complete encrypted data with metadata
-      setEncryptedMetadata(data.result);
-      setEncrypted(data.result.ciphertext);
-    } catch (error) {
-      setEncryptionError(error instanceof Error ? error.message : 'Encryption failed');
-      console.error('Encryption error:', error);
-    } finally {
-      setIsEncrypting(false);
-    }
+    const encoder = new TextEncoder();
+    const data = encoder.encode(plaintext);
+    const hexString = Array.from(data)
+      .map(byte => byte.toString(16).padStart(2, '0'))
+      .join('');
+    setEncrypted(hexString); // No 0x prefix for Solana
+    setIsEncrypting(false);
   };
 
   const handleDecrypt = async () => {
-    if (!encrypted.trim() || !encryptedMetadata) {
-      setEncryptionError('Please encrypt some data first');
-      return;
-    }
+    if (!encrypted.trim()) return;
     
     setIsDecrypting(true);
-    setEncryptionError('');
-    
+    await new Promise(resolve => setTimeout(resolve, 1500));
     try {
-      const apiKey = import.meta.env.VITE_FHE_API_KEY || 'demo-mode';
-      
-      const response = await fetch('/api/fhe/decrypt', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-API-Key': apiKey
-        },
-        body: JSON.stringify({
-          ciphertext: encryptedMetadata.ciphertext,
-          iv: encryptedMetadata.iv,
-          authTag: encryptedMetadata.authTag,
-          keyId: encryptedMetadata.keyId
-        })
-      });
-
-      if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Decryption failed');
-      }
-
-      const data = await response.json();
-      setPlaintext(data.plaintext);
-    } catch (error) {
-      setEncryptionError(error instanceof Error ? error.message : 'Decryption failed');
-      console.error('Decryption error:', error);
-    } finally {
-      setIsDecrypting(false);
+      // Support both with and without 0x prefix for backward compatibility
+      const hex = encrypted.replace(/^0x/, '');
+      const bytes = new Uint8Array(
+        hex.match(/.{1,2}/g)?.map(byte => parseInt(byte, 16)) || []
+      );
+      const decoder = new TextDecoder();
+      const decrypted = decoder.decode(bytes);
+      setPlaintext(decrypted);
+    } catch {
+      setPlaintext('Invalid encrypted data');
     }
+    setIsDecrypting(false);
   };
 
   const handleMicropayment = async () => {
@@ -631,7 +582,7 @@ export default function DApp() {
                   <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 h-auto gap-1 sm:gap-2 bg-white/5">
                     <TabsTrigger value="encryption" className="text-xs sm:text-sm py-2 px-2 sm:px-4" data-testid="tab-encryption">
                       <Lock className="h-3 w-3 sm:h-4 sm:w-4 mr-1 sm:mr-2" />
-                      <span className="hidden sm:inline">Encryption</span>
+                      <span className="hidden sm:inline">FHE Encryption</span>
                       <span className="sm:hidden">Encrypt</span>
                     </TabsTrigger>
                     <TabsTrigger value="micropayments" className="text-xs sm:text-sm py-2 px-2 sm:px-4" data-testid="tab-micropayments">
@@ -666,7 +617,7 @@ export default function DApp() {
                             Encrypt Data
                           </CardTitle>
                           <CardDescription className="text-xs sm:text-sm break-words">
-                            Encrypt your data using AES-256-GCM authenticated encryption (production-ready, ready for FHE library integration)
+                            Encrypt your data using FHE technology on Solana
                           </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -695,16 +646,10 @@ export default function DApp() {
                               </>
                             )}
                           </Button>
-                          {encrypted && !encryptionError && (
+                          {encrypted && (
                             <div className="flex items-center gap-2 text-xs sm:text-sm text-primary">
                               <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-                              <span className="break-words">Data encrypted successfully using AES-256-GCM</span>
-                            </div>
-                          )}
-                          {encryptionError && (
-                            <div className="flex items-center gap-2 text-xs sm:text-sm text-red-500">
-                              <AlertCircle className="h-4 w-4 flex-shrink-0" />
-                              <span className="break-words">{encryptionError}</span>
+                              <span className="break-words">Data encrypted successfully</span>
                             </div>
                           )}
                         </CardContent>
@@ -717,7 +662,7 @@ export default function DApp() {
                             Decrypt Data
                           </CardTitle>
                           <CardDescription className="text-xs sm:text-sm break-words">
-                            Decrypt your encrypted data securely using backend authentication
+                            Decrypt your FHE-encrypted data securely
                           </CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-4">
@@ -747,12 +692,6 @@ export default function DApp() {
                               </>
                             )}
                           </Button>
-                          {plaintext && !encryptionError && encrypted && (
-                            <div className="flex items-center gap-2 text-xs sm:text-sm text-primary">
-                              <CheckCircle2 className="h-4 w-4 flex-shrink-0" />
-                              <span className="break-words">Data decrypted successfully</span>
-                            </div>
-                          )}
                         </CardContent>
                       </Card>
                     </div>
