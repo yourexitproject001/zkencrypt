@@ -1,14 +1,16 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle } from "lucide-react";
+import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle, Plus, Minus } from "lucide-react";
 import puzzleImage1 from "@assets/download (100)_1762262224326.png";
 import puzzleImage2 from "@assets/download (99)_1762262224327.png";
+import logoImage from "@assets/Frame 1171274983_1762264065341.png";
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
   const { scrollYProgress } = useScroll();
   const featuresRef = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -39,16 +41,17 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-primary/20 bg-black/80 backdrop-blur-lg">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex h-14 items-center justify-between text-xs">
+            {/* Logo */}
+            <div className="flex items-center gap-3">
+              <img src={logoImage} alt="ZKEncrypt AI" className="w-8 h-8 sm:w-10 sm:h-10" data-testid="img-logo-nav" />
+              <span className="hidden sm:inline text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
+            </div>
+
             {/* Left Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
               <a href="#about" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-about">About</a>
               <a href="#technology" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-technology">Technology</a>
               <a href="#features" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-features">Features</a>
-            </div>
-
-            {/* Center Logo/Brand */}
-            <div className="flex-1 lg:flex-none">
-              <span className="text-lg sm:text-xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
             </div>
 
             {/* Right Menu */}
@@ -213,7 +216,18 @@ export default function Home() {
                 transition={{ delay: idx * 0.2 }}
                 data-testid={`card-tech-${idx + 1}`}
               >
-                <div className="text-primary mb-4 group-hover:scale-110 transition-transform">
+                <div 
+                  className="text-primary mb-4 transition-all duration-500"
+                  style={{
+                    transform: 'rotate(0deg)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = `rotate(${idx % 2 === 0 ? '360' : '-360'}deg)`;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'rotate(0deg)';
+                  }}
+                >
                   {tech.icon}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold mb-3 break-words" style={{ fontFamily: 'Orbitron, monospace' }} data-testid={`text-tech-title-${idx + 1}`}>
@@ -267,7 +281,6 @@ export default function Home() {
                   <Shuffle className="w-16 h-16 sm:w-24 sm:h-24 text-primary animate-pulse" />
                 </div>
                 <div className="text-center">
-                  <div className="text-xs text-white/40 mb-2">Coming Soon</div>
                   <h3 className="text-xl sm:text-2xl font-bold text-primary mb-4" style={{ fontFamily: 'Orbitron, monospace' }}>
                     Private Mixing Service
                   </h3>
@@ -434,7 +447,28 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 sm:gap-12">
+          {/* Zoom Controls */}
+          <div className="absolute top-24 left-8 flex flex-col gap-2 z-10">
+            <button
+              onClick={() => setZoom(Math.min(zoom + 0.1, 1.5))}
+              className="w-8 h-8 bg-primary/20 border border-primary hover:bg-primary/40 transition-colors flex items-center justify-center"
+              data-testid="button-zoom-in"
+            >
+              <Plus className="w-4 h-4 text-primary" />
+            </button>
+            <button
+              onClick={() => setZoom(Math.max(zoom - 0.1, 0.7))}
+              className="w-8 h-8 bg-primary/20 border border-primary hover:bg-primary/40 transition-colors flex items-center justify-center"
+              data-testid="button-zoom-out"
+            >
+              <Minus className="w-4 h-4 text-primary" />
+            </button>
+          </div>
+
+          <div 
+            className="grid md:grid-cols-3 gap-8 sm:gap-12 transition-transform duration-300"
+            style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
+          >
             <div className="text-center" data-testid="card-step-1">
               <div className="w-12 h-12 sm:w-16 sm:h-16 bg-primary/20 border-2 border-primary rounded-full flex items-center justify-center mx-auto mb-6">
                 <span className="text-xl sm:text-2xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>1</span>
@@ -506,6 +540,12 @@ export default function Home() {
       {/* Footer */}
       <footer className="relative py-12 sm:py-20 px-4 sm:px-8 border-t border-primary/20">
         <div className="max-w-7xl mx-auto">
+          {/* Logo */}
+          <div className="flex items-center gap-3 mb-8">
+            <img src={logoImage} alt="ZKEncrypt AI" className="w-12 h-12 sm:w-16 sm:h-16" data-testid="img-logo-footer" />
+            <span className="text-xl sm:text-2xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
+          </div>
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-12">
             <div>
               <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-docs">
