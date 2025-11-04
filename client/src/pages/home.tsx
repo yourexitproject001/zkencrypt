@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle, Send, Database, CheckCircle, FileText } from "lucide-react";
 import puzzleImage1 from "@assets/download (100)_1762262224326.png";
@@ -59,6 +60,9 @@ export default function Home() {
 
             {/* Right Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
+              <Link href="/blog">
+                <a className="hover:text-primary cursor-pointer transition-colors" data-testid="link-blog">Blog</a>
+              </Link>
               <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-docs">Documentation</a>
               <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-github-nav">GitHub</a>
             </div>
