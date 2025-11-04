@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Shield, Zap, Lock, Network, Bot, Coins } from "lucide-react";
+import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle } from "lucide-react";
 import puzzleImage1 from "@assets/download (100)_1762262224326.png";
 import puzzleImage2 from "@assets/download (99)_1762262224327.png";
 
@@ -42,9 +41,9 @@ export default function Home() {
           <div className="flex h-14 items-center justify-between text-xs">
             {/* Left Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
-              <span className="hover:text-primary cursor-pointer transition-colors" data-testid="link-zkpass">ZKPass</span>
-              <span className="hover:text-primary cursor-pointer transition-colors" data-testid="link-technologies">Technologies</span>
-              <span className="hover:text-primary cursor-pointer transition-colors" data-testid="link-solutions">Solutions</span>
+              <a href="#about" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-about">About</a>
+              <a href="#technology" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-technology">Technology</a>
+              <a href="#features" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-features">Features</a>
             </div>
 
             {/* Center Logo/Brand */}
@@ -54,18 +53,17 @@ export default function Home() {
 
             {/* Right Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
-              <span className="hover:text-primary cursor-pointer transition-colors" data-testid="link-hybrid">Hybrid ZK</span>
-              <span className="hover:text-primary cursor-pointer transition-colors" data-testid="link-use-cases">Use Cases</span>
-              <span className="hover:text-primary cursor-pointer transition-colors" data-testid="link-resources">Resources</span>
+              <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-docs">Documentation</a>
+              <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-github-nav">GitHub</a>
             </div>
 
             {/* CTA Button */}
-            <Link href="/dapp">
-              <Button className="bg-primary text-black hover:bg-primary/90 text-xs font-bold px-4 sm:px-6" data-testid="button-launch-dapp">
-                <span className="hidden sm:inline">Launch DApp</span>
-                <span className="sm:hidden">DApp</span>
+            <a href="mailto:support@zk-labs.network">
+              <Button className="bg-primary text-black hover:bg-primary/90 text-xs font-bold px-4 sm:px-6" data-testid="button-contact">
+                <span className="hidden sm:inline">Contact Us</span>
+                <span className="sm:hidden">Contact</span>
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </nav>
@@ -93,14 +91,16 @@ export default function Home() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Link href="/dapp">
-                <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-try-dapp">
-                  Try the DApp
+              <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer">
+                <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-learn-more">
+                  Learn More
                 </Button>
-              </Link>
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-learn-more">
-                Learn More
-              </Button>
+              </a>
+              <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-github-hero">
+                  View on GitHub
+                </Button>
+              </a>
             </div>
           </motion.div>
 
@@ -133,7 +133,7 @@ export default function Home() {
       </section>
 
       {/* What is ZKEncrypt Section */}
-      <section className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
+      <section id="about" className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8 sm:gap-16 items-center">
             <div>
@@ -175,7 +175,7 @@ export default function Home() {
       </section>
 
       {/* Core Technologies Section */}
-      <section className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
+      <section id="technology" className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 break-words" style={{ fontFamily: 'Orbitron, monospace' }} data-testid="text-tech-heading">
@@ -228,8 +228,61 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Privacy Mixer Section */}
+      <section className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8 sm:gap-16 items-center">
+            <div>
+              <div className="inline-block bg-primary/20 border border-primary px-3 py-1 text-xs font-bold mb-4 sm:mb-6" data-testid="tag-mixer">
+                Privacy Solution
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold mb-4 sm:mb-6 break-words" style={{ fontFamily: 'Orbitron, monospace' }} data-testid="text-mixer-heading">
+                ZKEncrypt
+                <br />
+                <span className="text-primary">Privacy Mixer</span>
+              </h2>
+              <p className="text-sm sm:text-base text-white/70 leading-relaxed break-words mb-6" data-testid="text-mixer-desc">
+                Our privacy mixer provides complete transaction anonymity by breaking the link between 
+                sender and receiver addresses. Using advanced cryptographic techniques, the mixer ensures 
+                your transactions remain completely private and untraceable on the blockchain.
+              </p>
+              <ul className="text-xs sm:text-sm text-white/60 space-y-3">
+                <li className="flex items-start gap-2">
+                  <Shield className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                  <span>Complete transaction anonymity with FHE</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Shuffle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                  <span>Break on-chain transaction links</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <Lock className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                  <span>Zero-knowledge proof verification</span>
+                </li>
+              </ul>
+            </div>
+            <div className="relative">
+              <div className="bg-primary/10 border border-primary p-8 sm:p-12">
+                <div className="flex items-center justify-center gap-4 mb-8">
+                  <Shuffle className="w-16 h-16 sm:w-24 sm:h-24 text-primary animate-pulse" />
+                </div>
+                <div className="text-center">
+                  <div className="text-xs text-white/40 mb-2">Coming Soon</div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-primary mb-4" style={{ fontFamily: 'Orbitron, monospace' }}>
+                    Private Mixing Service
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/60">
+                    Enhanced privacy for your blockchain transactions
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Rotating Features Section with Scroll */}
-      <section ref={featuresRef} className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
+      <section id="features" ref={featuresRef} className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 break-words" style={{ fontFamily: 'Orbitron, monospace' }} data-testid="text-features-heading">
@@ -433,16 +486,16 @@ export default function Home() {
             <span className="text-primary">Privacy-Preserving AI?</span>
           </h2>
           <p className="text-sm sm:text-base text-white/70 mb-8 sm:mb-12 max-w-2xl mx-auto break-words" data-testid="text-cta-desc">
-            Start building encrypted AI applications today with our production-ready DApp and comprehensive SDK.
+            Start building encrypted AI applications today with our comprehensive SDK and developer tools.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/dapp">
-              <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-launch-dapp-cta">
-                Launch DApp
+            <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer">
+              <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-docs-cta">
+                Read Documentation
               </Button>
-            </Link>
+            </a>
             <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer">
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-github">
+              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-github-cta">
                 View on GitHub
               </Button>
             </a>
@@ -455,39 +508,27 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-12">
             <div>
-              <h4 className="text-xs sm:text-sm font-bold mb-4 text-white/80" data-testid="text-footer-about">About</h4>
-              <ul className="space-y-2 text-xs sm:text-sm">
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-our-story">Our Story</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-team">Team</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-careers">Careers</a></li>
-              </ul>
+              <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-docs">
+                Docs
+              </a>
             </div>
 
             <div>
-              <h4 className="text-xs sm:text-sm font-bold mb-4 text-white/80" data-testid="text-footer-resources">Resources</h4>
-              <ul className="space-y-2 text-xs sm:text-sm">
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-docs">Documentation</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-sdk">SDK</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-api">API</a></li>
-              </ul>
+              <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-github">
+                GitHub
+              </a>
             </div>
 
             <div>
-              <h4 className="text-xs sm:text-sm font-bold mb-4 text-white/80" data-testid="text-footer-support">Support</h4>
-              <ul className="space-y-2 text-xs sm:text-sm">
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-contact">Contact</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-terms">Terms</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-privacy">Privacy</a></li>
-              </ul>
+              <a href="mailto:support@zk-labs.network" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-contact">
+                Contact
+              </a>
             </div>
 
             <div>
-              <h4 className="text-xs sm:text-sm font-bold mb-4 text-white/80" data-testid="text-footer-connect">Connect</h4>
-              <ul className="space-y-2 text-xs sm:text-sm">
-                <li><a href="https://x.com/ZKEncrypt_AI" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-primary transition-colors" data-testid="link-twitter">Twitter</a></li>
-                <li><a href="#" className="text-white/60 hover:text-primary transition-colors" data-testid="link-discord">Discord</a></li>
-                <li><a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-primary transition-colors" data-testid="link-github">GitHub</a></li>
-              </ul>
+              <a href="https://x.com/ZKEncrypt_AI" target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-twitter">
+                Twitter
+              </a>
             </div>
           </div>
 
