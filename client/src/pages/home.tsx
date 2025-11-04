@@ -17,8 +17,15 @@ export default function Home() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Rotating features cards based on scroll
-  const rotationProgress = useTransform(scrollYProgress, [0.3, 0.6], [0, 360]);
+  // Rotating features cards based on scroll - individual transforms for each card
+  const rotation1 = useTransform(scrollYProgress, [0.3, 0.6], [0, 15]);
+  const rotation2 = useTransform(scrollYProgress, [0.3, 0.6], [0, -15]);
+  const rotation3 = useTransform(scrollYProgress, [0.3, 0.6], [0, 15]);
+  const rotation4 = useTransform(scrollYProgress, [0.3, 0.6], [0, -15]);
+  const rotation5 = useTransform(scrollYProgress, [0.3, 0.6], [0, 15]);
+  const rotation6 = useTransform(scrollYProgress, [0.3, 0.6], [0, -15]);
+  
+  const rotations = [rotation1, rotation2, rotation3, rotation4, rotation5, rotation6];
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden" style={{ fontFamily: 'Share Tech Mono, monospace' }}>
@@ -266,8 +273,7 @@ export default function Home() {
                 key={idx}
                 className="border border-primary/20 p-6 sm:p-8 hover:bg-primary/5 transition-all group relative overflow-hidden"
                 style={{
-                  rotateY: scrollY > 800 ? `${(scrollY - 800) * 0.1 * (idx % 2 === 0 ? 1 : -1)}deg` : "0deg",
-                  transformStyle: "preserve-3d",
+                  rotateY: rotations[idx],
                 }}
                 data-testid={`card-feature-${idx + 1}`}
               >
