@@ -5,6 +5,7 @@ import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle, Send, Database, CheckC
 import puzzleImage1 from "@assets/download (100)_1762262224326.png";
 import puzzleImage2 from "@assets/download (99)_1762262224327.png";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
+import InteractiveDots from "@/components/InteractiveDots";
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
@@ -33,6 +34,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden" style={{ fontFamily: 'Share Tech Mono, monospace' }}>
+      {/* Interactive Dot Pattern Background */}
+      <InteractiveDots />
+      
       {/* Grid Pattern Background */}
       <div className="fixed inset-0 grid-pattern opacity-20 pointer-events-none" />
 

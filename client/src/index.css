@@ -361,6 +361,13 @@
   background-size: 50px 50px;
 }
 
+/* Dot pattern background */
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(210, 253, 132, 0.15) 1px, transparent 1px);
+  background-size: 30px 30px;
+  background-position: 0 0;
+}
+
 /* Circuit line animations */
 @keyframes circuit-pulse {
   0%, 100% { 
