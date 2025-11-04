@@ -188,7 +188,7 @@ Preferred communication style: Simple, everyday language.
     * Multi-Chain Compatibility: Native support for heterogeneous blockchain environments (Solana, EVM chains, L2s)
     * Transparent Transaction Verification: Cryptographic audit trails on x402scan.com with selective disclosure
   - CTA section - "COMING SOON" badge:
-    * "Follow Development Updates" button → Twitter link (https://x.com/ZKEncryptAI)
+    * "Follow Development Updates" button → Twitter link (https://x.com/ZKEncrypt_AI)
     * "Join Our Community" button → X Community link (https://x.com/i/communities/1984974913162432927)
 - Interactive dot background matching main site aesthetic
 - Mobile-responsive design with break-words

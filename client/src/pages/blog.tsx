@@ -276,7 +276,7 @@ export default function Blog() {
                 The ZKPaySphere platform is currently in advanced development and testing phases. Our team is working diligently to deliver a production-ready system that meets the highest standards of security, performance, and reliability. Stay connected with our community for the latest updates on the official launch date, early access programs, and developer previews.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="https://x.com/ZKEncryptAI" target="_blank" rel="noopener noreferrer" data-testid="link-cta-twitter">
+                <a href="https://x.com/ZKEncrypt_AI" target="_blank" rel="noopener noreferrer" data-testid="link-cta-twitter">
                   <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-follow-twitter">
                     Follow Development Updates
                   </Button>
