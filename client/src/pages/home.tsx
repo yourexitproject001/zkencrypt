@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle, Plus, Minus } from "lucide-react";
+import { Shield, Zap, Lock, Network, Bot, Coins, Shuffle, Send, Database, CheckCircle, FileText } from "lucide-react";
 import puzzleImage1 from "@assets/download (100)_1762262224326.png";
 import puzzleImage2 from "@assets/download (99)_1762262224327.png";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
@@ -10,7 +10,6 @@ export default function Home() {
   const [scrollY, setScrollY] = useState(0);
   const { scrollYProgress } = useScroll();
   const featuresRef = useRef<HTMLDivElement>(null);
-  const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -439,73 +438,179 @@ export default function Home() {
       </section>
 
       {/* How It Works Section */}
-      <section className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20">
+      <section className="relative py-16 sm:py-32 px-4 sm:px-8 border-t border-primary/20 overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 sm:mb-16">
+          <div className="text-center mb-12 sm:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 break-words" style={{ fontFamily: 'Orbitron, monospace' }} data-testid="text-how-heading">
               How It Works
             </h2>
+            <p className="text-sm sm:text-base text-white/60 max-w-2xl mx-auto break-words">
+              Secure payment flow with FHE encryption and zero-knowledge proofs
+            </p>
           </div>
 
-          {/* Zoom Controls */}
-          <div className="absolute top-24 left-8 flex flex-col gap-2 z-10">
-            <button
-              onClick={() => setZoom(Math.min(zoom + 0.1, 1.5))}
-              className="w-8 h-8 bg-primary/20 border border-primary hover:bg-primary/40 transition-colors flex items-center justify-center"
-              data-testid="button-zoom-in"
-            >
-              <Plus className="w-4 h-4 text-primary" />
-            </button>
-            <button
-              onClick={() => setZoom(Math.max(zoom - 0.1, 0.7))}
-              className="w-8 h-8 bg-primary/20 border border-primary hover:bg-primary/40 transition-colors flex items-center justify-center"
-              data-testid="button-zoom-out"
-            >
-              <Minus className="w-4 h-4 text-primary" />
-            </button>
-          </div>
+          {/* Flow Diagram */}
+          <div className="relative">
+            {/* Desktop/Tablet View: Horizontal Flow */}
+            <div className="hidden md:block">
+              <div className="flex items-start justify-between relative gap-4">
+                {/* Connecting Lines */}
+                <svg className="absolute top-12 left-0 w-full h-24 pointer-events-none" viewBox="0 0 100 40" preserveAspectRatio="none" style={{ zIndex: 0 }}>
+                  <defs>
+                    {/* Purple to Teal Gradient - Smooth Transition */}
+                    <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#9b87f5" stopOpacity="0.8" />
+                      <stop offset="40%" stopColor="#9b87f5" stopOpacity="0.7" />
+                      <stop offset="60%" stopColor="#5eead4" stopOpacity="0.7" />
+                      <stop offset="100%" stopColor="#5eead4" stopOpacity="0.8" />
+                    </linearGradient>
+                  </defs>
+                  {/* Line 1-2 */}
+                  <motion.path
+                    d="M 16 20 L 28 20"
+                    stroke="url(#flowGradient)"
+                    strokeWidth="0.3"
+                    strokeDasharray="1.5 1.5"
+                    fill="none"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.3 }}
+                  />
+                  {/* Line 2-3 */}
+                  <motion.path
+                    d="M 36 20 L 48 20"
+                    stroke="url(#flowGradient)"
+                    strokeWidth="0.3"
+                    strokeDasharray="1.5 1.5"
+                    fill="none"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.6 }}
+                  />
+                  {/* Line 3-4 */}
+                  <motion.path
+                    d="M 56 20 L 68 20"
+                    stroke="url(#flowGradient)"
+                    strokeWidth="0.3"
+                    strokeDasharray="1.5 1.5"
+                    fill="none"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 0.9 }}
+                  />
+                  {/* Line 4-5 */}
+                  <motion.path
+                    d="M 76 20 L 88 20"
+                    stroke="url(#flowGradient)"
+                    strokeWidth="0.3"
+                    strokeDasharray="1.5 1.5"
+                    fill="none"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    whileInView={{ pathLength: 1, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, delay: 1.2 }}
+                  />
+                </svg>
 
-          <div 
-            className="grid md:grid-cols-3 gap-8 sm:gap-12 transition-transform duration-300"
-            style={{ transform: `scale(${zoom})`, transformOrigin: 'center' }}
-          >
-            <div className="text-center" data-testid="card-step-1">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-primary/20 border-2 border-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-xl sm:text-2xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>1</span>
+                {/* Step Cards */}
+                {[
+                  { icon: <Send className="w-6 h-6" />, title: "Agent Initiates", subtitle: "Payment Request", color: "#9b87f5" },
+                  { icon: <Database className="w-6 h-6" />, title: "SDK Captures", subtitle: "Risk Signals", color: "#9b87f5" },
+                  { icon: <Shield className="w-6 h-6" />, title: "Trustline Validates", subtitle: "On Solana", color: "#9b87f5" },
+                  { icon: <CheckCircle className="w-6 h-6" />, title: "Payment Executes", subtitle: "If Approved", color: "#5eead4" },
+                  { icon: <FileText className="w-6 h-6" />, title: "Evidence Stored", subtitle: "Dispute Protection", color: "#5eead4" }
+                ].map((step, idx) => (
+                  <motion.div
+                    key={idx}
+                    className="relative flex-1 max-w-[180px]"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.2 }}
+                    data-testid={`card-step-${idx + 1}`}
+                  >
+                    <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-6 hover:border-primary/40 transition-all">
+                      <div 
+                        className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 mx-auto"
+                        style={{ backgroundColor: `${step.color}20`, border: `1px solid ${step.color}` }}
+                      >
+                        <div style={{ color: step.color }}>
+                          {step.icon}
+                        </div>
+                      </div>
+                      <h3 className="text-sm font-bold mb-1 text-center break-words" style={{ fontFamily: 'Orbitron, monospace' }}>
+                        {step.title}
+                      </h3>
+                      <p className="text-xs text-white/50 text-center break-words">
+                        {step.subtitle}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 break-words" style={{ fontFamily: 'Orbitron, monospace' }}>
-                Encrypt Your Data
-              </h3>
-              <p className="text-xs sm:text-sm text-white/60 leading-relaxed break-words">
-                Use FHE to encrypt your sensitive data locally. The encryption happens on your device, 
-                ensuring your private information never leaves in plaintext.
-              </p>
             </div>
 
-            <div className="text-center" data-testid="card-step-2">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-primary/20 border-2 border-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-xl sm:text-2xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>2</span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 break-words" style={{ fontFamily: 'Orbitron, monospace' }}>
-                Compute on Encrypted Data
-              </h3>
-              <p className="text-xs sm:text-sm text-white/60 leading-relaxed break-words">
-                AI agents and smart contracts perform computations directly on your encrypted data 
-                without ever decrypting it, maintaining privacy throughout.
-              </p>
-            </div>
-
-            <div className="text-center" data-testid="card-step-3">
-              <div className="w-12 h-12 sm:w-16 sm:h-16 bg-primary/20 border-2 border-primary rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-xl sm:text-2xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>3</span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-bold mb-3 break-words" style={{ fontFamily: 'Orbitron, monospace' }}>
-                Verify with ZK-Proofs
-              </h3>
-              <p className="text-xs sm:text-sm text-white/60 leading-relaxed break-words">
-                Receive results with zero-knowledge proofs that verify the computation was performed 
-                correctly, all while your data remains encrypted and private.
-              </p>
+            {/* Mobile View: Vertical Flow */}
+            <div className="md:hidden space-y-6">
+              {[
+                { icon: <Send className="w-6 h-6" />, title: "Agent Initiates", subtitle: "Payment Request", color: "#9b87f5" },
+                { icon: <Database className="w-6 h-6" />, title: "SDK Captures", subtitle: "Risk Signals", color: "#9b87f5" },
+                { icon: <Shield className="w-6 h-6" />, title: "Trustline Validates", subtitle: "On Solana", color: "#9b87f5" },
+                { icon: <CheckCircle className="w-6 h-6" />, title: "Payment Executes", subtitle: "If Approved", color: "#5eead4" },
+                { icon: <FileText className="w-6 h-6" />, title: "Evidence Stored", subtitle: "Dispute Protection", color: "#5eead4" }
+              ].map((step, idx) => (
+                <div key={idx} className="relative" data-testid={`card-step-mobile-${idx + 1}`}>
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.15 }}
+                  >
+                    <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-6 hover:border-primary/40 transition-all">
+                      <div className="flex items-center gap-4">
+                        <div 
+                          className="w-12 h-12 rounded-lg flex items-center justify-center flex-shrink-0"
+                          style={{ backgroundColor: `${step.color}20`, border: `1px solid ${step.color}` }}
+                        >
+                          <div style={{ color: step.color }}>
+                            {step.icon}
+                          </div>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-bold mb-1 break-words" style={{ fontFamily: 'Orbitron, monospace' }}>
+                            {step.title}
+                          </h3>
+                          <p className="text-xs text-white/50 break-words">
+                            {step.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                  {/* Arrow for mobile */}
+                  {idx < 4 && (
+                    <div className="flex justify-center py-2">
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        whileInView={{ opacity: 0.4 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: idx * 0.15 + 0.1 }}
+                      >
+                        <div 
+                          className="w-0.5 h-6"
+                          style={{ 
+                            backgroundColor: step.color,
+                            backgroundImage: `repeating-linear-gradient(0deg, ${step.color}, ${step.color} 4px, transparent 4px, transparent 8px)`
+                          }}
+                        />
+                      </motion.div>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
