@@ -60,8 +60,8 @@ export default function Home() {
 
             {/* Right Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
-              <Link href="/blog">
-                <a className="hover:text-primary cursor-pointer transition-colors" data-testid="link-blog">Blog</a>
+              <Link href="/blog" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-blog">
+                Blog
               </Link>
               <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-docs">Documentation</a>
               <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-github-nav">GitHub</a>

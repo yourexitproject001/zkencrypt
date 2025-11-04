@@ -20,20 +20,18 @@ export default function Blog() {
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex h-14 items-center justify-between text-xs">
             {/* Logo */}
-            <Link href="/">
-              <a className="flex items-center gap-3 cursor-pointer" data-testid="link-home-logo">
-                <img src={logoImage} alt="ZKEncrypt AI" className="w-8 h-8 sm:w-10 sm:h-10" data-testid="img-logo-nav" />
-                <span className="text-sm sm:text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
-              </a>
+            <Link href="/" className="flex items-center gap-3 cursor-pointer" data-testid="link-home-logo">
+              <img src={logoImage} alt="ZKEncrypt AI" className="w-8 h-8 sm:w-10 sm:h-10" data-testid="img-logo-nav" />
+              <span className="text-sm sm:text-lg font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
             </Link>
 
             {/* Left Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
-              <Link href="/">
-                <a className="hover:text-primary cursor-pointer transition-colors" data-testid="link-home">Home</a>
+              <Link href="/" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-home">
+                Home
               </Link>
-              <Link href="/blog">
-                <a className="hover:text-primary cursor-pointer transition-colors text-primary" data-testid="link-blog">Blog</a>
+              <Link href="/blog" className="hover:text-primary cursor-pointer transition-colors text-primary" data-testid="link-blog">
+                Blog
               </Link>
             </div>
 
@@ -44,7 +42,7 @@ export default function Blog() {
             </div>
 
             {/* CTA Button */}
-            <a href="mailto:support@zk-labs.network">
+            <a href="mailto:support@zk-labs.network" data-testid="link-contact-email">
               <Button className="bg-primary text-black hover:bg-primary/90 text-xs font-bold px-4 sm:px-6" data-testid="button-contact">
                 <span className="hidden sm:inline">Contact Us</span>
                 <span className="sm:hidden">Contact</span>
@@ -58,11 +56,9 @@ export default function Blog() {
       <main className="relative pt-20 pb-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Back Button */}
-          <Link href="/">
-            <a className="inline-flex items-center gap-2 text-white/60 hover:text-primary transition-colors mb-8" data-testid="link-back-home">
-              <ArrowLeft className="w-4 h-4" />
-              <span className="text-sm">Back to Home</span>
-            </a>
+          <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-primary transition-colors mb-8" data-testid="link-back-home">
+            <ArrowLeft className="w-4 h-4" />
+            <span className="text-sm">Back to Home</span>
           </Link>
 
           {/* Article Header */}
@@ -246,7 +242,7 @@ export default function Blog() {
                         Verifiable Settlement
                       </h3>
                       <p className="text-white/70 text-sm sm:text-base leading-relaxed break-words" data-testid="text-verifiable-settlement-description">
-                        Audit trails on <a href="https://x402scan.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">x402scan.com</a> for every agentic transaction.
+                        Audit trails on <a href="https://x402scan.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline" data-testid="link-x402scan">x402scan.com</a> for every agentic transaction.
                       </p>
                     </div>
                   </div>
@@ -268,12 +264,12 @@ export default function Blog() {
                 Join the future of autonomous payment intelligence. Integrate ZKPaySphere into your AI agents and unlock privacy-preserving, scalable payment solutions.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer">
+                <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" data-testid="link-cta-docs">
                   <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-read-docs">
                     Read Documentation
                   </Button>
                 </a>
-                <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" data-testid="link-cta-github">
                   <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-github-blog">
                     View on GitHub
                   </Button>
