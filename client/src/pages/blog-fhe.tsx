@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Lock, Cpu, Zap, Shield, Database, CheckCircle } from "lucide-react";
 import { Link } from "wouter";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
-import bannerImage from "@assets/Twitter post - 38_1762295098752.png";
+import bannerImage from "@assets/Twitter post - 44_1762378682157.png";
 import InteractiveDots from "@/components/InteractiveDots";
 
 export default function BlogFHE() {
@@ -102,7 +102,7 @@ export default function BlogFHE() {
                 FHE eliminates this vulnerability entirely by maintaining encryption throughout the entire computational lifecycle. This breakthrough enables the execution of sophisticated artificial intelligence models, complex risk assessment engines, and intricate payment processing logic while operating exclusively on raw ciphertext. The final output reveals itself only at the authorized endpoint, ensuring that sensitive information remains protected from exposure at every intermediate step.
               </p>
               <p className="text-base sm:text-lg text-white/80 leading-relaxed break-words" data-testid="text-intro-3">
-                <span className="text-primary font-bold">ZKEncrypt AI</span> stands as the pioneering production-ready FHE infrastructure built specifically for the Solana blockchain ecosystem. This is not a theoretical framework confined to academic research papers, nor is it a limited proof-of-concept demonstration. Instead, ZKEncrypt AI represents a fully functional, battle-tested system that developers can deploy and integrate into their applications today.
+                <span className="text-primary font-bold">ZKEncrypt AI</span> stands as the pioneering production-ready FHE infrastructure built specifically for the Solana blockchain ecosystem. This is not a theoretical framework confined to academic research papers, nor is it a limited proof-of-concept demonstration. Instead, ZKEncrypt AI represents a comprehensive, battle-tested system currently in advanced development, designed to enable developers to build privacy-preserving applications with unprecedented security guarantees.
               </p>
               <p className="text-base sm:text-lg text-white/80 leading-relaxed break-words" data-testid="text-intro-4">
                 Our platform leverages the high-performance capabilities of Solana's architecture to deliver FHE-based privacy solutions at a scale previously thought impossible in blockchain environments. By combining cutting-edge lattice-based cryptography with Solana's exceptional transaction throughput, ZKEncrypt AI enables privacy-preserving computations that can support real-world production workloads while maintaining the security guarantees that FHE promises.
@@ -302,21 +302,24 @@ export default function BlogFHE() {
               transition={{ delay: 0.6 }}
               className="bg-gradient-to-r from-primary/20 via-primary/10 to-transparent border border-primary/30 rounded-2xl p-8 sm:p-12 text-center space-y-6"
             >
+              <div className="inline-block px-6 py-2 bg-primary/20 border border-primary/40 rounded-full mb-4">
+                <span className="text-primary font-bold text-sm tracking-wider" data-testid="text-coming-soon-badge">COMING SOON</span>
+              </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-white break-words" style={{ fontFamily: 'Orbitron, monospace' }} data-testid="text-cta-title">
-                Ready to Build with Production FHE?
+                Production FHE Launch Timeline
               </h2>
               <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed break-words" data-testid="text-cta-description">
-                Join the revolution in privacy-preserving computation. Start building with ZKEncrypt AI's production-ready FHE infrastructure on Solana today.
+                ZKEncrypt AI's production-ready FHE infrastructure is currently in advanced development and rigorous testing phases. Our team is working to deliver a robust, secure, and scalable system that will revolutionize privacy-preserving computation on Solana. Stay connected with our community for the latest updates on mainnet launch, early access programs, and developer previews.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="https://zkencrypt-ai.gitbook.io/zkencrypt-ai" target="_blank" rel="noopener noreferrer" data-testid="link-cta-docs">
-                  <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-read-docs">
-                    Explore Documentation
+                <a href="https://x.com/ZKEncrypt_AI" target="_blank" rel="noopener noreferrer" data-testid="link-cta-twitter">
+                  <Button className="bg-primary text-black hover:bg-primary/90 px-6 sm:px-8 py-4 sm:py-6 text-sm font-bold w-full sm:w-auto" data-testid="button-follow-twitter">
+                    Follow Development Updates
                   </Button>
                 </a>
-                <a href="https://github.com/ZKEncrypt-AI" target="_blank" rel="noopener noreferrer" data-testid="link-cta-github">
-                  <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-github-fhe">
-                    View on GitHub
+                <a href="https://x.com/i/communities/1984974913162432927" target="_blank" rel="noopener noreferrer" data-testid="link-cta-community">
+                  <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 px-6 sm:px-8 py-4 sm:py-6 text-sm w-full sm:w-auto" data-testid="button-join-community">
+                    Join Our Community
                   </Button>
                 </a>
               </div>

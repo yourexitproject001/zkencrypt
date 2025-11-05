@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
 import zkPaySphereBanner from "@assets/Twitter post - 38_1762295098752.png";
+import fheBanner from "@assets/Twitter post - 44_1762378682157.png";
 import InteractiveDots from "@/components/InteractiveDots";
 
 interface BlogArticle {
@@ -28,7 +29,7 @@ const articles: BlogArticle[] = [
     id: "2",
     title: "ZKEncrypt AI: The First-Mover in Production FHE on Solana",
     description: "Discover how Fully Homomorphic Encryption is revolutionizing privacy technology on Solana, enabling computation on encrypted data without ever decrypting it.",
-    banner: zkPaySphereBanner,
+    banner: fheBanner,
     slug: "fhe-production-solana",
     date: "February 2025"
   }
