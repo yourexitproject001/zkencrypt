@@ -170,30 +170,68 @@ Preferred communication style: Simple, everyday language.
 - Custom hooks in `/client/src/hooks`
 - Utility functions in `/client/src/lib`
 
-**Blog Section (client/src/pages/blog.tsx):**
-- Comprehensive article about ZKPaySphere Autonomous Payment Intelligence Platform
-- Hero banner image (Twitter post - 38_1762295098752.png)
-- Detailed content sections:
-  - Introduction (4 comprehensive paragraphs):
-    * ZKPaySphere as groundbreaking blockchain payment infrastructure
-    * Intelligent intermediary layer for AI agent financial interactions
-    * Self-evolving architecture with machine learning capabilities
-    * Support for emerging autonomous agent economy
-  - SDK Integration features:
-    * Intelligent Cost Optimization: AI agents dynamically evaluate payment routes across blockchains with FHE-encrypted decision models
-    * Lightning-Fast Transaction Processing: x402 settlements in <400ms with zero-knowledge proof validation
-    * Privacy-Preserving Risk Assessment: Real-time compliance monitoring with FHE-encrypted analytical frameworks
-  - Key Features:
-    * Encrypted Payment Pathfinding: Homomorphic computation for optimal routing on encrypted data
-    * Multi-Chain Compatibility: Native support for heterogeneous blockchain environments (Solana, EVM chains, L2s)
-    * Transparent Transaction Verification: Cryptographic audit trails on x402scan.com with selective disclosure
-  - CTA section - "COMING SOON" badge:
-    * "Follow Development Updates" button → Twitter link (https://x.com/ZKEncrypt_AI)
-    * "Join Our Community" button → X Community link (https://x.com/i/communities/1984974913162432927)
-- Interactive dot background matching main site aesthetic
-- Mobile-responsive design with break-words
-- All interactive elements have proper data-testid attributes
-- Accessible via /blog route in navbar navigation
+**Blog Section:**
+- **Blog Listing Page (client/src/pages/blog-listing.tsx):**
+  - Main blog page accessible at /blog route
+  - Grid layout with article cards (2 columns on desktop, 1 on mobile)
+  - Each card displays: banner image, date, title, description, "Read Article" CTA
+  - Hover effects: border color transition, image zoom, spacing changes
+  - Interactive dot background matching main site aesthetic
+  - All cards have proper data-testid attributes for testing
+
+- **ZKPaySphere Article (client/src/pages/blog-zkpaysphere.tsx):**
+  - Accessible at /blog/zkpaysphere
+  - Comprehensive article about ZKPaySphere Autonomous Payment Intelligence Platform
+  - Hero banner image (Twitter post - 38_1762295098752.png)
+  - Detailed content sections:
+    - Introduction (4 comprehensive paragraphs):
+      * ZKPaySphere as groundbreaking blockchain payment infrastructure
+      * Intelligent intermediary layer for AI agent financial interactions
+      * Self-evolving architecture with machine learning capabilities
+      * Support for emerging autonomous agent economy
+    - SDK Integration features:
+      * Intelligent Cost Optimization: AI agents dynamically evaluate payment routes across blockchains with FHE-encrypted decision models
+      * Lightning-Fast Transaction Processing: x402 settlements in <400ms with zero-knowledge proof validation
+      * Privacy-Preserving Risk Assessment: Real-time compliance monitoring with FHE-encrypted analytical frameworks
+    - Key Features:
+      * Encrypted Payment Pathfinding: Homomorphic computation for optimal routing on encrypted data
+      * Multi-Chain Compatibility: Native support for heterogeneous blockchain environments (Solana, EVM chains, L2s)
+      * Transparent Transaction Verification: Cryptographic audit trails on x402scan.com with selective disclosure
+    - CTA section - "COMING SOON" badge:
+      * "Follow Development Updates" button → Twitter link (https://x.com/ZKEncrypt_AI)
+      * "Join Our Community" button → X Community link (https://x.com/i/communities/1984974913162432927)
+
+- **FHE Production Article (client/src/pages/blog-fhe.tsx):**
+  - Accessible at /blog/fhe-production-solana
+  - Article about ZKEncrypt AI as first-mover in production FHE on Solana
+  - Hero banner image (Twitter post - 38_1762295098752.png)
+  - Content sections:
+    - Introduction (4 comprehensive paragraphs):
+      * FHE as pinnacle of cryptographic achievement
+      * Elimination of vulnerability during computation
+      * ZKEncrypt AI as pioneering production-ready FHE infrastructure
+      * High-performance on Solana blockchain
+    - Comparison Table (4 security challenges):
+      * Data exposure during computation: Legacy decrypt→process→re-encrypt vs TFHE-rs lattice operations
+      * Oracle trust dependencies: Plaintext API calls vs FHE-encrypted endpoints
+      * ZK performance limitations: ZK proofs for verification only vs Hybrid FHE-ZK with Groth16
+      * Blockchain scalability: On-chain re-execution vs Off-chain FHE workers
+    - Technical Architecture (4 features):
+      * TFHE-rs Lattice Cryptography with 128-bit security
+      * Hybrid FHE-ZK Verification System with <200ms proof generation
+      * Solana-Native Integration with 1M+ daily operations
+      * Encrypted AI Oracle Infrastructure for OpenAI/Claude/Gemini
+    - CTA section with documentation and GitHub links
+
+- **Navigation Structure:**
+  - /blog → Blog listing page with all article cards
+  - /blog/zkpaysphere → ZKPaySphere article
+  - /blog/fhe-production-solana → FHE production article
+  - Blog listing has "Back to Home" button
+  - Individual articles have "Back to Blog" button
+  - All pages feature consistent navbar and interactive dot backgrounds
+  - Mobile-responsive design with break-words throughout
+  - All interactive elements have proper data-testid attributes
 
 **Styling Philosophy:**
 - Dark-first design system with high contrast for accessibility

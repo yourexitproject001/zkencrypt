@@ -56,9 +56,9 @@ export default function Blog() {
       <main className="relative pt-20 pb-16 px-4 sm:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Back Button */}
-          <Link href="/" className="inline-flex items-center gap-2 text-white/60 hover:text-primary transition-colors mb-8" data-testid="link-back-home">
+          <Link href="/blog" className="inline-flex items-center gap-2 text-white/60 hover:text-primary transition-colors mb-8" data-testid="link-back-blog">
             <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm">Back to Home</span>
+            <span className="text-sm">Back to Blog</span>
           </Link>
 
           {/* Article Header */}
