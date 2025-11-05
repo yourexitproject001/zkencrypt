@@ -175,6 +175,7 @@ Preferred communication style: Simple, everyday language.
   - Main blog page accessible at /blog route
   - Grid layout with article cards (2 columns on desktop, 1 on mobile)
   - Each card displays: banner image, date, title, description, "Read Article" CTA
+  - Banner images: ZKPaySphere uses Twitter post - 38_1762295098752.png, FHE uses Twitter post - 44_1762378682157.png
   - Hover effects: border color transition, image zoom, spacing changes
   - Interactive dot background matching main site aesthetic
   - All cards have proper data-testid attributes for testing
@@ -204,13 +205,13 @@ Preferred communication style: Simple, everyday language.
 - **FHE Production Article (client/src/pages/blog-fhe.tsx):**
   - Accessible at /blog/fhe-production-solana
   - Article about ZKEncrypt AI as first-mover in production FHE on Solana
-  - Hero banner image (Twitter post - 38_1762295098752.png)
+  - Hero banner image (Twitter post - 44_1762378682157.png)
   - Content sections:
     - Introduction (4 comprehensive paragraphs):
       * FHE as pinnacle of cryptographic achievement
       * Elimination of vulnerability during computation
-      * ZKEncrypt AI as pioneering production-ready FHE infrastructure
-      * High-performance on Solana blockchain
+      * ZKEncrypt AI as pioneering production-ready FHE infrastructure currently in advanced development
+      * High-performance on Solana blockchain with comprehensive, battle-tested system design
     - Comparison Table (4 security challenges):
       * Data exposure during computation: Legacy decrypt→process→re-encrypt vs TFHE-rs lattice operations
       * Oracle trust dependencies: Plaintext API calls vs FHE-encrypted endpoints
@@ -221,7 +222,9 @@ Preferred communication style: Simple, everyday language.
       * Hybrid FHE-ZK Verification System with <200ms proof generation
       * Solana-Native Integration with 1M+ daily operations
       * Encrypted AI Oracle Infrastructure for OpenAI/Claude/Gemini
-    - CTA section with documentation and GitHub links
+    - CTA section - "COMING SOON" badge:
+      * "Follow Development Updates" button → Twitter link (https://x.com/ZKEncrypt_AI)
+      * "Join Our Community" button → X Community link (https://x.com/i/communities/1984974913162432927)
 
 - **Navigation Structure:**
   - /blog → Blog listing page with all article cards
@@ -229,6 +232,7 @@ Preferred communication style: Simple, everyday language.
   - /blog/fhe-production-solana → FHE production article
   - Blog listing has "Back to Home" button
   - Individual articles have "Back to Blog" button
+  - Blog link added to home page footer (first item in 5-column grid)
   - All pages feature consistent navbar and interactive dot backgrounds
   - Mobile-responsive design with break-words throughout
   - All interactive elements have proper data-testid attributes
