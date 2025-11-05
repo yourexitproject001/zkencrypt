@@ -8,7 +8,9 @@ import { ThreeBackground } from "@/components/ThreeBackground";
 import Home from "@/pages/home";
 import DApp from "@/pages/dapp";
 import Docs from "@/pages/docs";
-import Blog from "@/pages/blog";
+import BlogListing from "@/pages/blog-listing";
+import BlogZKPaySphere from "@/pages/blog-zkpaysphere";
+import BlogFHE from "@/pages/blog-fhe";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,7 +19,9 @@ function Router() {
       <Route path="/" component={Home}/>
       <Route path="/dapp" component={DApp}/>
       <Route path="/docs" component={Docs}/>
-      <Route path="/blog" component={Blog}/>
+      <Route path="/blog/zkpaysphere" component={BlogZKPaySphere}/>
+      <Route path="/blog/fhe-production-solana" component={BlogFHE}/>
+      <Route path="/blog" component={BlogListing}/>
       <Route component={NotFound} />
     </Switch>
   );
