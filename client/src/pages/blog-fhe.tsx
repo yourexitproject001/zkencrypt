@@ -81,7 +81,7 @@ export default function BlogFHE() {
             {/* Title & Meta */}
             <div className="space-y-4">
               <div className="flex items-center gap-4 text-sm text-white/60">
-                <span data-testid="text-article-date">February 2025</span>
+                <span data-testid="text-article-date">November 2025</span>
                 <span>•</span>
                 <span data-testid="text-article-category">Privacy Technology</span>
               </div>

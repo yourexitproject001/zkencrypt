@@ -23,7 +23,7 @@ const articles: BlogArticle[] = [
     description: "A groundbreaking advancement in blockchain payment infrastructure, specifically engineered as an Autonomous Payment Intelligence Platform built upon the ZKEncrypt AI foundation.",
     banner: zkPaySphereBanner,
     slug: "zkpaysphere",
-    date: "February 2025"
+    date: "November 2025"
   },
   {
     id: "2",
@@ -31,7 +31,7 @@ const articles: BlogArticle[] = [
     description: "Discover how Fully Homomorphic Encryption is revolutionizing privacy technology on Solana, enabling computation on encrypted data without ever decrypting it.",
     banner: fheBanner,
     slug: "fhe-production-solana",
-    date: "February 2025"
+    date: "November 2025"
   }
 ];
 
