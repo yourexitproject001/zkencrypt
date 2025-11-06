@@ -57,12 +57,12 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 ### Brand Assets Page
 
 - **Location**: client/src/pages/brand-assets.tsx
-- **Route**: /brand-assets
+- **Route**: /brand
 - **Purpose**: Official brand resources for consistent brand representation
 
 **Sections:**
 
-1. **Logos**: High-resolution ZKEncrypt AI logos with functional download buttons (PNG format)
+1. **Logos**: High-resolution ZKEncrypt AI logos (PNG format)
 2. **Color Palette**: Official brand colors with HEX and HSL values
    - Primary Green: #D2FD84 (HSL: 81 97% 76%)
    - Background Black: #000000
@@ -78,7 +78,6 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
    - Logo modification restrictions
 
 **Features:**
-- Downloadable logo assets with proper filename
 - Visual color swatches with usage descriptions
 - Font examples with live preview
 - Green/red coded guidelines (Do's vs Don'ts)

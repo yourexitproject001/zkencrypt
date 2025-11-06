@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Download, Check, X } from "lucide-react";
+import { ArrowLeft, Check, X } from "lucide-react";
 import { Link } from "wouter";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
 import InteractiveDots from "@/components/InteractiveDots";
@@ -167,25 +167,13 @@ export default function BrandAssets() {
                 {/* Logo on Dark */}
                 <div className="bg-black border border-primary/30 rounded-xl p-8 sm:p-12 flex flex-col items-center justify-center" data-testid="card-logo-dark">
                   <img src={logoImage} alt="ZKEncrypt AI Logo" className="w-32 h-32 sm:w-40 sm:h-40 mb-6" data-testid="img-logo-dark" />
-                  <p className="text-white/60 text-sm mb-4" data-testid="text-logo-dark-label">Logo on Dark Background</p>
-                  <a href={logoImage} download="zkencrypt-ai-logo.png" data-testid="link-download-logo-dark">
-                    <Button variant="outline" className="border-primary text-primary hover:bg-primary/10 text-sm" data-testid="button-download-logo-dark">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download PNG
-                    </Button>
-                  </a>
+                  <p className="text-white/60 text-sm" data-testid="text-logo-dark-label">Logo on Dark Background</p>
                 </div>
 
                 {/* Logo on Light */}
                 <div className="bg-white border border-primary/30 rounded-xl p-8 sm:p-12 flex flex-col items-center justify-center" data-testid="card-logo-light">
                   <img src={logoImage} alt="ZKEncrypt AI Logo" className="w-32 h-32 sm:w-40 sm:h-40 mb-6" data-testid="img-logo-light" />
-                  <p className="text-black/60 text-sm mb-4" data-testid="text-logo-light-label">Logo on Light Background</p>
-                  <a href={logoImage} download="zkencrypt-ai-logo.png" data-testid="link-download-logo-light">
-                    <Button variant="outline" className="border-black text-black hover:bg-black/10 text-sm" data-testid="button-download-logo-light">
-                      <Download className="w-4 h-4 mr-2" />
-                      Download PNG
-                    </Button>
-                  </a>
+                  <p className="text-black/60 text-sm" data-testid="text-logo-light-label">Logo on Light Background</p>
                 </div>
               </div>
             </div>

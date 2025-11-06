@@ -666,7 +666,7 @@ export default function Home() {
             </div>
 
             <div>
-              <Link href="/brand-assets" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-brand-assets">
+              <Link href="/brand" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-brand-assets">
                 Brand Assets
               </Link>
             </div>

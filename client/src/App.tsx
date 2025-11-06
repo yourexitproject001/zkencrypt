@@ -23,7 +23,7 @@ function Router() {
       <Route path="/blog/zkpaysphere" component={BlogZKPaySphere}/>
       <Route path="/blog/fhe-production-solana" component={BlogFHE}/>
       <Route path="/blog" component={BlogListing}/>
-      <Route path="/brand-assets" component={BrandAssets}/>
+      <Route path="/brand" component={BrandAssets}/>
       <Route component={NotFound} />
     </Switch>
   );
