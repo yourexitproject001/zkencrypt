@@ -658,10 +658,16 @@ export default function Home() {
             <span className="text-xl sm:text-2xl font-bold text-primary" style={{ fontFamily: 'Orbitron, monospace' }}>ZKEncrypt AI</span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 sm:gap-12 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-8 sm:gap-12 mb-12">
             <div>
               <Link href="/blog" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-blog">
                 Blog
+              </Link>
+            </div>
+
+            <div>
+              <Link href="/brand-assets" className="text-white/80 hover:text-primary transition-colors text-sm sm:text-base font-bold block mb-2" data-testid="link-footer-brand-assets">
+                Brand Assets
               </Link>
             </div>
 

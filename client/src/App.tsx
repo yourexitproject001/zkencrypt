@@ -11,6 +11,7 @@ import Docs from "@/pages/docs";
 import BlogListing from "@/pages/blog-listing";
 import BlogZKPaySphere from "@/pages/blog-zkpaysphere";
 import BlogFHE from "@/pages/blog-fhe";
+import BrandAssets from "@/pages/brand-assets";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/blog/zkpaysphere" component={BlogZKPaySphere}/>
       <Route path="/blog/fhe-production-solana" component={BlogFHE}/>
       <Route path="/blog" component={BlogListing}/>
+      <Route path="/brand-assets" component={BrandAssets}/>
       <Route component={NotFound} />
     </Switch>
   );
