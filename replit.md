@@ -51,3 +51,49 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 
 - **date-fns**: Date utility library.
 - **nanoid**: Secure, URL-friendly unique ID generator.
+
+## Pages & Features
+
+### Brand Assets Page
+
+- **Location**: client/src/pages/brand-assets.tsx
+- **Route**: /brand-assets
+- **Purpose**: Official brand resources for consistent brand representation
+
+**Sections:**
+
+1. **Logos**: High-resolution ZKEncrypt AI logos with functional download buttons (PNG format)
+2. **Color Palette**: Official brand colors with HEX and HSL values
+   - Primary Green: #D2FD84 (HSL: 81 97% 76%)
+   - Background Black: #000000
+   - White: #FFFFFF
+   - White/60: Semi-transparent text
+   - Primary/20: Subtle backgrounds and borders
+3. **Typography**: Official fonts with weights and usage guidelines
+   - Orbitron: Headings, logos, accent text (Regular 400, Medium 500, Bold 700, Black 900)
+   - Share Tech Mono: Body text, code, technical content (Regular 400)
+4. **Usage Guidelines**: Do's and Don'ts for brand usage
+   - Clear spacing requirements
+   - Color usage rules
+   - Logo modification restrictions
+
+**Features:**
+- Downloadable logo assets with proper filename
+- Visual color swatches with usage descriptions
+- Font examples with live preview
+- Green/red coded guidelines (Do's vs Don'ts)
+- Mobile-responsive design
+- Consistent dark theme with neon green accents
+
+### Blog Section
+
+- **Blog Listing**: /blog - Grid of article cards with banners and descriptions
+- **ZKPaySphere Article**: /blog/zkpaysphere - Autonomous Payment Intelligence Platform announcement
+- **FHE Article**: /blog/fhe-production-solana - Production FHE on Solana technical overview
+- Both articles dated November 2025
+- All articles feature COMING SOON CTAs with Twitter and Community links
+
+### Navigation
+
+- Footer includes: Blog, Brand Assets, Docs, GitHub, Contact, Twitter (6-column grid)
+- All pages feature consistent navbar with logo and navigation links
