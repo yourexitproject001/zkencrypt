@@ -66,7 +66,7 @@ export default function IQ() {
           {/* Iframe Container */}
           <div className="bg-gradient-to-br from-primary/10 to-transparent border border-primary/40 rounded-xl overflow-hidden shadow-2xl shadow-primary/20" data-testid="container-iframe">
             <iframe
-              src="https://aiden-js-embedding.vercel.app/?apiKey=9c7657be-f569-43c5-b609-c76ae67f096b&customization=eyJzdHlsZXMiOnsiaGVhZGVyQ29sb3IiOiIjZDJmZDg0IiwicHJpbWFyeUNvbG9yIjoiIzAwMDAwMCIsImlucHV0Q29sb3IiOiIjZmZmZmZmIiwiYmFja2dyb3VuZENvbG9yIjoiIzAwMDAwMCIsImNhcmRDb2xvciI6IiMwMDAwMDAiLCJ0ZXh0Q29sb3IiOiIjZDJmZDg0IiwiYm9yZGVyQ29sb3IiOiIjZDJmZDg0IiwiaGVhZGVyVGV4dENvbG9yIjoiIzAwMDAwMCJ9LCJkZWJ1Z09wdGlvbnMiOnsic2NvcGUiOlsiaXEtd2lraSIsImNvaW5nZWNrbyIsImRlZmlsbGFtYSIsImRlYmFuayIsImZyYXgiLCJpcS1kb2NzIiwiYWlkZW4iLCJldGhlcnNjYW4iLCJpY3BBcGkiLCJpcS1haSJdfSwibGFuZ3VhZ2UiOiJlbiJ9"
+              src="https://aiden-js-embedding.vercel.app/?apiKey=9c7657be-f569-43c5-b609-c76ae67f096b&customization=eyJzdHlsZXMiOnsiaGVhZGVyQ29sb3IiOiIjZDJmZDg0IiwicHJpbWFyeUNvbG9yIjoiIzAwMDAwMCIsImlucHV0Q29sb3IiOiIjMDAwMDAwIiwiYmFja2dyb3VuZENvbG9yIjoiIzAwMDAwMCIsImNhcmRDb2xvciI6IiMwMDAwMDAiLCJ0ZXh0Q29sb3IiOiIjZDJmZDg0IiwiYm9yZGVyQ29sb3IiOiIjZDJmZDg0IiwiaGVhZGVyVGV4dENvbG9yIjoiIzAwMDAwMCJ9LCJkZWJ1Z09wdGlvbnMiOnsic2NvcGUiOlsiaXEtd2lraSIsImNvaW5nZWNrbyIsImRlZmlsbGFtYSIsImRlYmFuayIsImZyYXgiLCJpcS1kb2NzIiwiYWlkZW4iLCJldGhlcnNjYW4iLCJpY3BBcGkiLCJpcS1haSJdfSwibGFuZ3VhZ2UiOiJlbiJ9"
               className="w-full h-[350px] sm:h-[450px] md:h-[550px] lg:h-[650px]"
               title="AIDEN Embed"
               style={{ border: 0, overflow: 'hidden' }}
