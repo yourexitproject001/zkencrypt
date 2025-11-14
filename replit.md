@@ -84,6 +84,22 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 - Mobile-responsive design
 - Consistent dark theme with neon green accents
 
+### IQ Page (AI Chatbot)
+
+- **Location**: client/src/pages/iq.tsx
+- **Route**: /iq
+- **Purpose**: AI-powered chatbot interface using AIDEN for answering questions about ZKEncrypt AI
+
+**Features:**
+- Embedded AIDEN chatbot iframe with custom ZKEncrypt AI branding
+- Responsive design: 350px height on mobile, scales up to 650px on desktop
+- Custom color scheme matching brand (neon green #d2fd84 header, black cards)
+- Info card explaining chatbot capabilities
+- Three feature cards highlighting: Real-time Answers, Multi-Source Knowledge, 24/7 Availability
+- Knowledge sources include: IQ Wiki, CoinGecko, DefiLlama, DeBank, Frax, IQ Docs, AIDEN, Etherscan, ICP API, IQ AI
+- Full data-testid coverage for testing
+- Back to Home button for easy navigation
+
 ### Blog Section
 
 - **Blog Listing**: /blog - Grid of article cards with banners and descriptions
@@ -94,5 +110,6 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 
 ### Navigation
 
-- Footer includes: Blog, Brand Assets, Docs, GitHub, Contact, Twitter (6-column grid)
+- **Navbar**: IQ, Blog, Documentation, GitHub links (on large screens)
+- **Footer**: Blog, Brand Assets, Docs, GitHub, Contact, Twitter (6-column grid)
 - All pages feature consistent navbar with logo and navigation links
