@@ -207,7 +207,7 @@ export default function Countdown() {
                 </Link>
               ) : (
                 <>
-                  <a href="https://twitter.com/ZKEncrypt" target="_blank" rel="noopener noreferrer">
+                  <a href="https://x.com/ZKEncrypt_AI" target="_blank" rel="noopener noreferrer">
                     <Button className="bg-primary text-black hover:bg-primary/90 px-8 py-6 text-base font-bold w-full sm:w-auto" data-testid="button-notify">
                       Get Notified on Twitter
                     </Button>
