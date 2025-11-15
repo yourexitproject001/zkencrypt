@@ -4,3 +4,6 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# ZKEncrypt FHE forked repository (separate from main project)
+zkencrypt-fhe/
