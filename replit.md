@@ -103,10 +103,21 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 ### Blog Section
 
 - **Blog Listing**: /blog - Grid of article cards with banners and descriptions
-- **ZKPaySphere Article**: /blog/zkpaysphere - Autonomous Payment Intelligence Platform announcement
-- **FHE Article**: /blog/fhe-production-solana - Production FHE on Solana technical overview
-- Both articles dated November 2025
-- All articles feature COMING SOON CTAs with Twitter and Community links
+
+**Published Articles:**
+1. **ZKEncrypt AI vs Zama** (/blog/zkencrypt-vs-zama) - November 15, 2025
+   - Comprehensive comparison between cryptographic primitives and protocol infrastructure
+   - Details how ZKEncrypt AI extends Zama's TFHE-rs into production-ready Solana infrastructure
+   - Covers technical architecture, market positioning, and ecosystem benefits
+   - Full comparison table showing infrastructure layer advantages
+
+2. **ZKPaySphere Article** (/blog/zkpaysphere) - November 2025
+   - Autonomous Payment Intelligence Platform announcement
+   
+3. **FHE Article** (/blog/fhe-production-solana) - November 2025
+   - Production FHE on Solana technical overview
+
+- All articles feature Twitter and Community CTAs with correct links (@ZKEncrypt_AI)
 
 ### Countdown Page (Dashboard Launch)
 
