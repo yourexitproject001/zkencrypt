@@ -13,12 +13,14 @@ import BlogZKPaySphere from "@/pages/blog-zkpaysphere";
 import BlogFHE from "@/pages/blog-fhe";
 import BrandAssets from "@/pages/brand-assets";
 import IQ from "@/pages/iq";
+import Countdown from "@/pages/countdown";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home}/>
+      <Route path="/app" component={Countdown}/>
       <Route path="/dapp" component={DApp}/>
       <Route path="/docs" component={Docs}/>
       <Route path="/blog/zkpaysphere" component={BlogZKPaySphere}/>
