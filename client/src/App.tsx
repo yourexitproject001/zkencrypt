@@ -11,6 +11,7 @@ import Docs from "@/pages/docs";
 import BlogListing from "@/pages/blog-listing";
 import BlogZKPaySphere from "@/pages/blog-zkpaysphere";
 import BlogFHE from "@/pages/blog-fhe";
+import BlogZKEncryptZama from "@/pages/blog-zkencrypt-zama";
 import BrandAssets from "@/pages/brand-assets";
 import IQ from "@/pages/iq";
 import Countdown from "@/pages/countdown";
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/app" component={Countdown}/>
       <Route path="/dapp" component={DApp}/>
       <Route path="/docs" component={Docs}/>
+      <Route path="/blog/zkencrypt-vs-zama" component={BlogZKEncryptZama}/>
       <Route path="/blog/zkpaysphere" component={BlogZKPaySphere}/>
       <Route path="/blog/fhe-production-solana" component={BlogFHE}/>
       <Route path="/blog" component={BlogListing}/>

@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
 import zkPaySphereBanner from "@assets/Twitter post - 38_1762295098752.png";
 import fheBanner from "@assets/Twitter post - 44_1762378682157.png";
+import zkencryptZamaBanner from "@assets/Twitter post - 51_1763222946840.png";
 import InteractiveDots from "@/components/InteractiveDots";
 
 interface BlogArticle {
@@ -19,6 +20,14 @@ interface BlogArticle {
 const articles: BlogArticle[] = [
   {
     id: "1",
+    title: "ZKEncrypt AI vs Zama: Building the Infrastructure Layer for Encrypted AI on Solana",
+    description: "Understanding the distinction between cryptographic primitives and production infrastructure. How ZKEncrypt AI extends Zama's TFHE technology into deployable, autonomous AI agents.",
+    banner: zkencryptZamaBanner,
+    slug: "zkencrypt-vs-zama",
+    date: "November 15, 2025"
+  },
+  {
+    id: "2",
     title: "Introducing ZKPaySphere: The Autonomous Payment Intelligence Platform",
     description: "A groundbreaking advancement in blockchain payment infrastructure, specifically engineered as an Autonomous Payment Intelligence Platform built upon the ZKEncrypt AI foundation.",
     banner: zkPaySphereBanner,
@@ -26,7 +35,7 @@ const articles: BlogArticle[] = [
     date: "November 2025"
   },
   {
-    id: "2",
+    id: "3",
     title: "ZKEncrypt AI: The First-Mover in Production FHE on Solana",
     description: "Discover how Fully Homomorphic Encryption is revolutionizing privacy technology on Solana, enabling computation on encrypted data without ever decrypting it.",
     banner: fheBanner,
