@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Rocket, Calendar, Clock, Zap } from "lucide-react";
+import { Rocket, Calendar, Clock, Zap, Shield, Lock, Bot } from "lucide-react";
 import logoImage from "@assets/Frame 1171274983_1762264065341.png";
 import InteractiveDots from "@/components/InteractiveDots";
 
@@ -19,7 +19,8 @@ export default function Countdown() {
   
   useEffect(() => {
     const calculateTimeLeft = (): TimeLeft => {
-      const targetDate = new Date('2025-11-17T22:00:00Z').getTime();
+      // Monday, November 17, 2025, 22:00 WIB (UTC+7) = 15:00 UTC
+      const targetDate = new Date('2025-11-17T15:00:00Z').getTime();
       const now = new Date().getTime();
       const difference = targetDate - now;
 
@@ -186,7 +187,7 @@ export default function Countdown() {
                 <div className="hidden sm:block w-px h-6 bg-primary/30" />
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-primary" data-testid="icon-clock" />
-                  <span className="text-sm sm:text-base" data-testid="text-launch-time">10:00 PM UTC</span>
+                  <span className="text-sm sm:text-base" data-testid="text-launch-time">10:00 PM WIB (15:00 UTC)</span>
                 </div>
               </div>
             </motion.div>
@@ -232,17 +233,17 @@ export default function Countdown() {
               {
                 title: "FHE Encryption",
                 description: "Fully homomorphic encryption for AI agents",
-                icon: "🔐"
+                Icon: Lock
               },
               {
                 title: "x402 Payments",
                 description: "Micropayments on Solana blockchain",
-                icon: "⚡"
+                Icon: Zap
               },
               {
                 title: "Private AI",
                 description: "Encrypted computation & verifiable results",
-                icon: "🤖"
+                Icon: Bot
               }
             ].map((feature, index) => (
               <motion.div
@@ -253,7 +254,7 @@ export default function Countdown() {
                 transition={{ delay: 1.4 + index * 0.1 }}
                 data-testid={`feature-${index}`}
               >
-                <div className="text-4xl mb-4" data-testid={`feature-icon-${index}`}>{feature.icon}</div>
+                <feature.Icon className="w-12 h-12 text-primary mb-4" data-testid={`feature-icon-${index}`} />
                 <h3 className="text-lg font-bold text-primary mb-2" style={{ fontFamily: 'Orbitron, monospace' }} data-testid={`feature-title-${index}`}>
                   {feature.title}
                 </h3>
