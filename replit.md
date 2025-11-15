@@ -108,8 +108,33 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 - Both articles dated November 2025
 - All articles feature COMING SOON CTAs with Twitter and Community links
 
+### Countdown Page (Dashboard Launch)
+
+- **Location**: client/src/pages/countdown.tsx
+- **Route**: /app
+- **Purpose**: Live countdown timer for dashboard launch announcement
+
+**Features:**
+- Real-time countdown to Monday, November 17, 2025 at 10:00 PM UTC
+- Four timer segments: Days, Hours, Minutes, Seconds
+- Launch date and time display with Calendar and Clock icons
+- Three feature preview cards: FHE Encryption, x402 Payments, Private AI
+- Animated transitions with Framer Motion
+- Interactive hover effects on timer cards with glow animations
+- Auto-switches to "LIVE NOW" when countdown reaches zero
+- CTA buttons: "Get Notified on Twitter" (pre-launch) / "Launch Dashboard" (post-launch)
+- Mobile-responsive grid layout (2x2 on mobile, 1x4 on desktop)
+- Consistent ZKEncrypt AI branding (neon green accents, dark theme, cyber aesthetic)
+- Full data-testid coverage for testing
+
+**Technical Implementation:**
+- Uses JavaScript Date object for UTC timezone handling
+- setInterval updates every 1000ms for real-time accuracy
+- Conditional rendering based on timeLeft.total value
+- InteractiveDots background component for visual consistency
+
 ### Navigation
 
-- **Navbar**: IQ, Blog, Documentation, GitHub links (on large screens)
+- **Navbar**: Dashboard, IQ, Blog, Documentation, GitHub links (on large screens)
 - **Footer**: Blog, Brand Assets, Docs, GitHub, Contact, Twitter (6-column grid)
 - All pages feature consistent navbar with logo and navigation links

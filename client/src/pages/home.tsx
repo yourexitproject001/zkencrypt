@@ -60,6 +60,9 @@ export default function Home() {
 
             {/* Right Menu */}
             <div className="hidden lg:flex items-center gap-6 text-white/60">
+              <Link href="/app" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-app">
+                Dashboard
+              </Link>
               <Link href="/iq" className="hover:text-primary cursor-pointer transition-colors" data-testid="link-iq">
                 IQ
               </Link>
