@@ -187,7 +187,7 @@ export default function Countdown() {
                 <div className="hidden sm:block w-px h-6 bg-primary/30" />
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-primary" data-testid="icon-clock" />
-                  <span className="text-sm sm:text-base" data-testid="text-launch-time">10:00 PM WIB (15:00 UTC)</span>
+                  <span className="text-sm sm:text-base" data-testid="text-launch-time">15:00 UTC</span>
                 </div>
               </div>
             </motion.div>
@@ -248,13 +248,13 @@ export default function Countdown() {
             ].map((feature, index) => (
               <motion.div
                 key={feature.title}
-                className="bg-black/40 border border-primary/20 rounded-xl p-6 hover:border-primary/60 transition-all duration-300"
+                className="bg-black/40 border border-primary/20 rounded-xl p-6 hover:border-primary/60 transition-all duration-300 text-center"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.4 + index * 0.1 }}
                 data-testid={`feature-${index}`}
               >
-                <feature.Icon className="w-12 h-12 text-primary mb-4" data-testid={`feature-icon-${index}`} />
+                <feature.Icon className="w-12 h-12 text-primary mb-4 mx-auto" data-testid={`feature-icon-${index}`} />
                 <h3 className="text-lg font-bold text-primary mb-2" style={{ fontFamily: 'Orbitron, monospace' }} data-testid={`feature-title-${index}`}>
                   {feature.title}
                 </h3>

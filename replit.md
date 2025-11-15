@@ -115,7 +115,7 @@ The project utilizes a monorepo structure with shared schema definitions and Typ
 - **Purpose**: Live countdown timer for dashboard launch announcement
 
 **Features:**
-- Real-time countdown to Monday, November 17, 2025 at 10:00 PM WIB (15:00 UTC)
+- Real-time countdown to Monday, November 17, 2025 at 15:00 UTC
 - Four timer segments: Days, Hours, Minutes, Seconds
 - Launch date and time display with Calendar and Clock icons
 - Three feature preview cards: FHE Encryption, x402 Payments, Private AI
