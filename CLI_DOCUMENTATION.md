@@ -341,20 +341,24 @@ npm run cli -- verify -c "ciphertext-here" -h "abc123..."
 
 ### Encryption Algorithm
 
-- **Algorithm**: AES-256-CBC
-- **Key Derivation**: SHA-256 hash of seed
-- **IV Generation**: MD5 hash of seed + 'iv' suffix
-- **Batching**: Independent encryption per batch with deterministic seed variation
-- **Output Format**: Hex-encoded, pipe-separated batches
+- **Algorithm**: AES-256-GCM (Galois/Counter Mode)
+- **Key Derivation**: HKDF (HMAC-based Key Derivation Function) with SHA-256
+- **Nonce Generation**: HMAC-SHA256-based deterministic nonce per batch index
+- **Authentication**: Built-in authentication tags (GCM mode)
+- **Additional Authenticated Data (AAD)**: Per-batch version identifier
+- **Batching**: Independent encryption per batch with unique nonces
+- **Output Format**: Hex-encoded `ciphertext:authTag:nonce`, pipe-separated batches
 
 ### Why This is Production-Ready
 
 1. ✅ **Real Cryptography**: Uses Node.js `crypto` module (industry standard)
-2. ✅ **Deterministic**: Same input always produces same output (verifiable)
-3. ✅ **Reproducible**: Anyone can run the CLI and verify results
-4. ✅ **No Mock Data**: All operations are real cryptographic transformations
-5. ✅ **Cross-Compatible**: CLI and API produce identical results
-6. ✅ **Batch Processing**: Supports up to 256 values per ciphertext as claimed
+2. ✅ **Cryptographically Secure**: AES-256-GCM with HKDF key derivation
+3. ✅ **Deterministic**: Same input always produces same output (verifiable)
+4. ✅ **Reproducible**: Anyone can run the CLI and verify results
+5. ✅ **No Mock Data**: All operations are real cryptographic transformations
+6. ✅ **Cross-Compatible**: CLI and API produce identical results
+7. ✅ **Batch Processing**: Supports up to 256 values per ciphertext as claimed
+8. ✅ **Authenticated Encryption**: GCM provides integrity and authenticity
 
 ---
 

@@ -16,27 +16,49 @@ interface EncryptResult {
   seed: string;
 }
 
-function deterministicEncrypt(plaintext: string, seed: string): { ciphertext: string; key: string; iv: string } {
-  const derivedKey = crypto.createHash('sha256').update(seed).digest();
-  const iv = crypto.createHash('md5').update(seed + 'iv').digest();
+function hkdfDeriveKey(seed: string, info: string, keyLength: number = 32): Buffer {
+  const salt = crypto.createHash('sha256').update('zkencrypt-salt-v1').digest();
+  const prk = crypto.createHmac('sha256', salt).update(seed).digest();
   
-  const cipher = crypto.createCipheriv('aes-256-cbc', derivedKey, iv);
+  const okm = crypto.createHmac('sha256', prk).update(info + String.fromCharCode(1)).digest();
+  
+  return okm.slice(0, keyLength);
+}
+
+function deterministicEncrypt(plaintext: string, seed: string, batchIndex: number = 0): { 
+  ciphertext: string; 
+  authTag: string;
+  nonce: string;
+} {
+  const key = hkdfDeriveKey(seed, 'zkencrypt-encryption-key', 32);
+  
+  const nonceHmac = crypto.createHmac('sha256', key);
+  nonceHmac.update(`${seed}-nonce-${batchIndex}`);
+  const nonce = nonceHmac.digest().slice(0, 12);
+  
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, nonce);
+  
+  const aad = Buffer.from(`zkencrypt-v1-batch-${batchIndex}`);
+  cipher.setAAD(aad);
+  
   let encrypted = cipher.update(plaintext, 'utf8', 'hex');
   encrypted += cipher.final('hex');
   
+  const authTag = cipher.getAuthTag();
+  
   return {
     ciphertext: encrypted,
-    key: derivedKey.toString('hex'),
-    iv: iv.toString('hex')
+    authTag: authTag.toString('hex'),
+    nonce: nonce.toString('hex')
   };
 }
 
 function batchEncrypt(plaintext: string, batchSize: number, seed: string): string[] {
   const batches: string[] = [];
   for (let i = 0; i < batchSize; i++) {
-    const batchSeed = `${seed}-batch-${i}`;
-    const { ciphertext } = deterministicEncrypt(plaintext, batchSeed);
-    batches.push(ciphertext);
+    const { ciphertext, authTag, nonce } = deterministicEncrypt(plaintext, seed, i);
+    const combined = `${ciphertext}:${authTag}:${nonce}`;
+    batches.push(combined);
   }
   return batches;
 }
@@ -55,7 +77,7 @@ function encrypt(options: EncryptOptions): EncryptResult {
     ciphertextHash: ciphertextHash,
     executionTimeMs: executionTime,
     batchSize: options.batchSize,
-    algorithm: "aes-256-cbc-batched",
+    algorithm: "aes-256-gcm-hkdf-batched",
     seed: options.seed
   };
 }

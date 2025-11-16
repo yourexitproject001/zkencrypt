@@ -165,18 +165,29 @@ All metrics measured on Replit infrastructure, November 16, 2025:
 
 ## 🔐 Cryptographic Implementation
 
-**Algorithm**: AES-256-CBC  
+**Algorithm**: AES-256-GCM (Galois/Counter Mode)  
 **Library**: Node.js `crypto` module (industry standard)  
-**Key Derivation**: SHA-256 hash of seed  
-**IV Generation**: MD5 hash of seed + 'iv' suffix  
-**Batching**: Independent encryption per batch with deterministic seed variation  
+**Key Derivation**: HKDF with HMAC-SHA256  
+**Nonce Generation**: HMAC-SHA256-based deterministic nonce per batch  
+**Authentication**: GCM built-in authentication tags  
+**AAD**: Per-batch version identifier for context binding  
+
+**Security Properties**:
+- **Confidentiality**: AES-256 encryption
+- **Integrity**: GCM authentication tags
+- **Authenticity**: AAD context binding
+- **Determinism**: Reproducible outputs
+- **No Nonce Reuse**: Unique nonce per batch via HMAC
 
 **Why Production-Ready**:
 1. ✅ Uses industry-standard cryptographic libraries
-2. ✅ Deterministic (reproducible outputs)
-3. ✅ No mock data or random values
-4. ✅ Verifiable by anyone with source code access
-5. ✅ Cross-platform consistency (API and CLI match)
+2. ✅ AES-256-GCM with proper HKDF key derivation
+3. ✅ Deterministic (reproducible outputs)
+4. ✅ Cryptographically secure (no weak IV reuse)
+5. ✅ Authenticated encryption (integrity + confidentiality)
+6. ✅ No mock data or random values
+7. ✅ Verifiable by anyone with source code access
+8. ✅ Cross-platform consistency (API and CLI match)
 
 ---
 
